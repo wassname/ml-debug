@@ -1,44 +1,59 @@
 # wassname's ML Debugging Toolkit
 
-Seven skills for getting a coding agent to debug a machine learning experiment before it recommends the next one. They draw on practical advice collected over a decade from researchers, courses, and conversations.
+```
+   ______________________________________________
+  / If you ever see a plot or a behaviour that   \
+  | just seems weird, chase right after it! Do   |
+  | not - do not - just 'hope it goes away'.     |
+  \                                   — Jones    /
+   ----------------------------------------------
+            \   ,___,
+             \  {o,o}
+                /)_)  🔧
+                 " "
 
-## Why use the skills?
+```
 
-An agent can suggest a lower learning rate without ever opening a training example. The point of `ml-debug` is to make it do the debugging first: read randomly sampled examples as the model sees them, explain how it thinks the system works, and say what it would see if that explanation were wrong. A flat loss with the wrong labels calls for a different next step than a flat loss with the right labels and no parameter updates.
+In an attempt to upskill the machine learning debugging on AI coding assistants (and humans), I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups. This intro is human written, and the below is AI written with human guidance.
 
-The logging skill gives the agent and the person reviewing its work the same [Markdown run log](logging/example_run.md). Write predictions *before* the run and put them beside the measurements they explain. For example: “At step zero the adapter should match the base model because its update is initialized to zero.” Log the two scores together. If they differ, there’s something to debug before training; if they match, the reader can see exactly which check passed.
-<!-- PI/OpenAI: purpose and source history, from wassname’s description. -->
+The advice is from real people, collected over 10 years: courses and talks (e.g. [John Schulman's talk](docs/evidence/joschu_nuts_and_bolts.md), [OpenAI's Spinning Up](docs/evidence/spinningup_researcher.md)) and authors (e.g. [gwern on reddit](docs/evidence/reddit_rl_practical_tips_7s8px9.md)). The [folklore](#folklore) below is only a preview of it.
+<!-- wassname's words from chat, 2026-11-27, spelling corrected; sentence assembled and links added by CLAUDE. -->
 
-## Skills
+## The skills
 
-| What do you need to do? | Start here |
+The intent is to:
+
+- force the agent to think, debug and actually read its data, while holding a mental model
+- log in markdown that both humans and AI can read, with the predictions inline ([example](logging/example_run.md))
+<!-- wassname's words from chat, 2026-11-27, spelling corrected. The table and install lines below are CLAUDE's. -->
+
+| when you | use |
 |---|---|
-| Set up a research repo and smoke-test the real training path on tiny inputs | [ml-debug-setup](setup/SKILL.md) |
-| Write `run.md` so you can compare what happened with what you expected | [ml-debug-logging](logging/SKILL.md) |
-| Choose the next experiment, inspect new data, or diagnose a stuck run | [ml-debug](SKILL.md) |
-| Check a finished or crashed run against its raw records | [ml-debug-audit](audit/SKILL.md) |
-| Record what changed your mind and why in `RESEARCH_JOURNAL.md` | [ml-debug-journal](journal/SKILL.md) |
+| set up a research repo and its smoke test | [ml-debug-setup](setup/SKILL.md) |
+| write the logging code that makes `run.md` | [ml-debug-logging](logging/SKILL.md) |
+| read new data, plan a run, or debug one | [ml-debug](SKILL.md) |
+| check a finished run against its raw records | [ml-debug-audit](audit/SKILL.md) |
+| write up what changed your mind | [ml-debug-journal](journal/SKILL.md) |
+| work on RL | [ml-debug-rl](rl/SKILL.md) |
+| train a PINN, or put a loss on a model's derivative | [ml-debug-pinn](pinn/SKILL.md) |
 
-For reinforcement learning, see [ml-debug-rl](rl/SKILL.md). For physics-informed networks or losses on a model’s derivatives, see [ml-debug-pinn](pinn/SKILL.md).
-
-## Install the skills
+Install all of them. They are links, so `git pull` updates them:
 
 ```sh
 git clone https://github.com/wassname/ml-debug
-cd ml-debug
-./install.sh ~/.claude/skills
+./ml-debug/install.sh ~/.claude/skills   # or your agent's skills directory
 ```
 
-Use your agent’s skills directory in place of `~/.claude/skills`. The installer links each skill separately; keep the checkout so its scripts and references stay available.
+Or paste `SKILL.md` into your system prompt / context when debugging.
 
-## Read the reasoning behind the tools
+## What's here
 
-The [folklore excerpts below](#folklore) are a preview of the material behind the skills. In a [Reddit discussion on practical RL tips](docs/evidence/reddit_rl_practical_tips_7s8px9.md), gwern pointed to [John Schulman’s *Nuts and Bolts of Deep RL Research*](docs/evidence/joschu_nuts_and_bolts.md), and wassname replied with notes on what he learned. The [source archive](docs/evidence/README.md) keeps that exchange alongside guides like [Joshua Achiam’s *Spinning Up as a Deep RL Researcher* at OpenAI](docs/evidence/spinningup_researcher.md). For debugging advice organized by symptom, use the [playbook](PLAYBOOK.md).
-<!-- PI/OpenAI: toolkit introduction, routes and installation. -->
+- **This README** -- the folklore, for humans: verbatim sourced quotes from practitioners
+- **[SKILL.md](SKILL.md)** -- the folklore turned into instructions
+- **[PLAYBOOK.md](PLAYBOOK.md)** -- the synthesized long-form; one-off tricks live in [references/](references/)
+- **[docs/evidence/](docs/evidence/README.md)** -- frozen local copies of source material (blog posts, talks, papers, reddit threads)
 
 ## Folklore
-
-In an attempt to upskill the machine learning debugging on AI coding assistants (and humans), I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups. This intro is human written, and the below is AI written with human guidance.
 
 ### Nine general debugging rules (Agans)
 
@@ -117,6 +132,14 @@ When you're stuck after a diagnostic cycle or two, the generalization of this ad
 
 > What I'm advocating for here is not a blind faith in the buginess of your code, but for dramatically raising the threshold at which you start thinking 'OK, I think this is correct.'[^jones]
 
+```
+    / If it doesn't work, assume there's a bug. \
+    \                 — Achiam                  /
+                     (\_/)
+                     ( •_•)
+                     / >🔧
+```
+
 A bug can also hide, because most ML models have multiple adaptive parts:
 
 > "If one part is broken, the other parts can adapt and still achieve roughly acceptable performance" [^goodfellow],
@@ -127,6 +150,18 @@ and it may not show in the output at all.
 > The default state of the world is that your research is false, because doing research is hard.[^nanda]
 
 > Excitement is evidence of bullshit: Generally, most true results are not exciting, but a fair amount of false results are. So from a Bayesian perspective, if a result is exciting and cool, it's even more likely to be false than normal![^nanda]
+
+```
+   ___________________________________________
+  / Excitement is evidence of bullshit:       \
+  | most true results are not exciting, but a |
+  | fair amount of false results are.         |
+  \                              — Nanda      /
+   -------------------------------------------
+              \   (\__/)
+               \  (o.o )
+                  (")_(")🔍
+```
 
 The cheapest antidote he gives: "Read your data ... Often, the quality of the data is a crucial driver of the results of your experiments. Often, it is quite bad."[^nanda]
 
