@@ -14,7 +14,9 @@
 
 ```
 
-In an attempt to upskill the machine learning debugging on AI coding assistants (and humans), I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups. This intro is human written, and the below is AI written with human guidance.
+In an attempt to help debug machine learning, I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". 
+
+When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups.
 
 The advice is from real people, collected over 10 years: courses and talks (e.g. [John Schulman's talk](docs/evidence/joschu_nuts_and_bolts.md), [OpenAI's Spinning Up](docs/evidence/spinningup_researcher.md)) and authors (e.g. [gwern on reddit](docs/evidence/reddit_rl_practical_tips_7s8px9.md)). The [folklore](#folklore) below is only a preview of it.
 <!-- wassname's words from chat, 2026-11-27, spelling corrected; sentence assembled and links added by CLAUDE. -->
