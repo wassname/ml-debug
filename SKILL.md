@@ -1,7 +1,29 @@
 ---
 name: ml-debug
-description: "Your data is broken and it's no good: look at it in as many diverse places as you can. Your code has bugs and misconceptions and your result is invalid: attack from many perspectives to clarify as you can. ML needs a mental model to spend its GPU time wisely and extract learnings from it. Steps to extract surprises and clues from every single ML run: read the log, it crashed, the loss will not go down, the metric will not move, is this result real, does A beat B, a spike or anything weird in the log, about to queue a run, or about to write that a result looks fine. Find your situation in the table, do its steps, and show each one in your reply. Invoke it yourself for any run or new data."
+description: "ML debugging toolkit: choose a skill by task. Use ml-debug for new data, planning an experiment, a crash or stuck metric, or deciding what a run shows. Routes to skills for repo setup, run logging, result audits, research journals, reinforcement learning and physics-informed networks."
 ---
+
+# ML debugging toolkit
+
+Use this toolkit to check your mental model against the data before choosing the next experiment. Read examples as the model receives them. State what you expect and why, then check the prediction against the records rather than explaining the score after the fact. Write predictions beside the corresponding measurements in `run.md` so a person or another agent can check what surprised you.
+
+## The toolkit
+
+Start with the skill that answers your question.
+
+| Task | Skill |
+|---|---|
+| Set up a research repo, including its smoke test | [ml-debug-setup](setup/SKILL.md) |
+| Write or change the script that produces `run.md` | [ml-debug-logging](logging/SKILL.md) |
+| Inspect new data, plan a run, diagnose it, or decide what to try next | `ml-debug`: [use the situation table below](#what-to-do-now) |
+| Verify a finished run’s headline number from the records that produced it | [ml-debug-audit](audit/SKILL.md) |
+| Record a result, belief update, or decision in `RESEARCH_JOURNAL.md` | [ml-debug-journal](journal/SKILL.md) |
+| Check an RL environment or reward, or diagnose a loss on a model’s derivatives | [ml-debug-rl](rl/SKILL.md) for reinforcement learning; [ml-debug-pinn](pinn/SKILL.md) for derivative losses |
+
+For a task covered by another skill, follow its instructions directly. The steps and reply format below are for `ml-debug` itself.
+<!-- PI/OpenAI: task-based entry to the toolkit. -->
+
+## What to do now
 
 **Be diligent**. Work the problem in full before you write. State the decisive point early, then give
 the derivation, the mechanism, or the log line behind it, so the reader can check it and not just
@@ -12,10 +34,8 @@ take it. Show the work, not only the conclusion.
 
 > Insufficient skepticism doesn't *feel* like insufficient skepticism from the inside. It just feels like doing research. -- Nanda
 
-So do not decide whether you need this. Find your situation and do its steps.
+When working on a run or new data, find your situation and do its steps.
 <!-- CLAUDE: wassname's observation that agents do the work only when a decision tree tells them to and the result is shown to the user. -->
-
-## What to do now
 
 | when | steps, in order |
 |---|---|
@@ -27,7 +47,7 @@ So do not decide whether you need this. Find your situation and do its steps.
 | about to write "works", "A beats B", "no effect" or "found the bug", or to stop a job or discard a method | NULL, CAUSES, FRESH EYES |
 
 If more than one row applies, do the steps of each. Report each step in the block under
-[Your reply](#your-reply). The steps use the practices in [The toolkit](#the-toolkit).
+[Your reply](#your-reply). For timing, job labels and reports, see [Run-time practices](#run-time-practices).
 
 ## The steps
 
@@ -168,20 +188,9 @@ design document. Ask for the conditions under which the run is uninformative (no
 the belief), and for confounds that could produce a positive or a negative result independent of
 the tested mechanism. Add a logged metric for each point you accept.
 
-## The toolkit
+## Run-time practices
 
-Five skills in this repository, for five different times. `./install.sh <skills directory>`
-links all of them.
-
-| when | skill | what it holds |
-|---|---|---|
-| you set up or audit a repository | [setup/SKILL.md](setup/SKILL.md) (`ml-debug-setup`) | Smoke test on a tiny random model with `jaxtyping` and `beartype`; one training script that reads like pseudocode; `AGENTS.md` with the goal, the names and the mental model; `docs/papers/` and `docs/vendor/`; folders for throwaway work. |
-| you write logging code | [logging/SKILL.md](logging/SKILL.md) (`ml-debug-logging`) | The layout of `run.md` with a full example; result tables; `SHOULD`, `TODO validate` and `FIXME` statements. |
-| you queue, run and report | this skill, with [references/running.md](references/running.md) | Order of work, timing pilot, job label, lab report. |
-| a run ended and its result matters | [audit/SKILL.md](audit/SKILL.md) (`ml-debug-audit`) | Read the data behind the result: the whole log, sampled records, the records behind the headline number, recomputed by hand. |
-| a run or an analysis changes a belief | [journal/SKILL.md](journal/SKILL.md) (`ml-debug-journal`) | The journal entry: evidence with its source, nulls, competing explanations with a credence each, the prediction from before the run. |
-
-The run-time practices, each with one example:
+See [references/running.md](references/running.md) for the order of work.
 
 - Timing pilot, in the job label: `50 steps in 5.5 s = 0.11 s/step; 5,000 steps = 9.2 min`.
 - Job label: `why: unsure whether the answer-only loss mask raises exact match vs job 37; resolve:
@@ -218,7 +227,6 @@ The run-time practices, each with one example:
 | [references/sweeps.md](references/sweeps.md) | Confirming mode: paired comparison and cross-seed reliability. |
 | [references/llm_judges.md](references/llm_judges.md) | Before you report any LLM-judged number. Papers: [llm_judge_litreview.md](references/llm_judge_litreview.md). Choosing or configuring a judge: [llm_judge_notes.md](references/llm_judge_notes.md), including [many cheap questions plus one larger-model review](references/llm_judge_notes.md#combining-jev-questions-with-one-larger-model-review). |
 | [metric_stuck.md](references/metric_stuck.md), [loss_surface.md](references/loss_surface.md), [time_series.md](references/time_series.md), [transformers.md](references/transformers.md), [research_taste.md](references/research_taste.md), [checklist.md](references/checklist.md) | By symptom or domain. `transformers.md` lists known-good LoRA and fine-tune configs (Axolotl, Unsloth, Tinker). |
-| [rl/SKILL.md](rl/SKILL.md), [pinn/SKILL.md](pinn/SKILL.md) | Domain skills `ml-debug-rl` and `ml-debug-pinn`. |
 
 ## Your reply
 

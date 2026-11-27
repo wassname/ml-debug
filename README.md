@@ -1,30 +1,44 @@
-# wassname's ML Debugging Folklore
+# wassname's ML Debugging Toolkit
 
-In an attempt to upskill the machine learning debugging on AI coding assistants (and humans), I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups. This intro is human written, and the below is AI written with human guidance.
+Seven skills for getting a coding agent to debug a machine learning experiment before it recommends the next one. They draw on practical advice collected over a decade from researchers, courses, and conversations.
 
-## Use as a Claude skill
+## Why use the skills?
 
+An agent can suggest a lower learning rate without ever opening a training example. The point of `ml-debug` is to make it do the debugging first: read randomly sampled examples as the model sees them, explain how it thinks the system works, and say what it would see if that explanation were wrong. A flat loss with the wrong labels calls for a different next step than a flat loss with the right labels and no parameter updates.
+
+The logging skill gives the agent and the person reviewing its work the same [Markdown run log](logging/example_run.md). Write predictions *before* the run and put them beside the measurements they explain. For example: “At step zero the adapter should match the base model because its update is initialized to zero.” Log the two scores together. If they differ, there’s something to debug before training; if they match, the reader can see exactly which check passed.
+<!-- PI/OpenAI: purpose and source history, from wassname’s description. -->
+
+## Skills
+
+| What do you need to do? | Start here |
+|---|---|
+| Set up a research repo and smoke-test the real training path on tiny inputs | [ml-debug-setup](setup/SKILL.md) |
+| Write `run.md` so you can compare what happened with what you expected | [ml-debug-logging](logging/SKILL.md) |
+| Choose the next experiment, inspect new data, or diagnose a stuck run | [ml-debug](SKILL.md) |
+| Check a finished or crashed run against its raw records | [ml-debug-audit](audit/SKILL.md) |
+| Record what changed your mind and why in `RESEARCH_JOURNAL.md` | [ml-debug-journal](journal/SKILL.md) |
+
+For reinforcement learning, see [ml-debug-rl](rl/SKILL.md). For physics-informed networks or losses on a model’s derivatives, see [ml-debug-pinn](pinn/SKILL.md).
+
+## Install the skills
+
+```sh
+git clone https://github.com/wassname/ml-debug
+cd ml-debug
+./install.sh ~/.claude/skills
 ```
-/skills add https://github.com/wassname/ml-debug
-```
 
-Or paste `SKILL.md` into your system prompt / context when debugging.
+Use your agent’s skills directory in place of `~/.claude/skills`. The installer links each skill separately; keep the checkout so its scripts and references stay available.
 
-## What's here
+## Read the reasoning behind the tools
 
-- **This README** -- the folklore, for humans: verbatim sourced quotes from practitioners, general lessons first, modern transformers and LLM fine-tuning in their own section.
-
-- **[SKILL.md](SKILL.md)** -- what an agent loads: the folklore turned into instructions. A table goes from the situation (a run finished, about to queue a run, about to write "works") to named steps, a bundled script picks the records the agent reads, and the agent shows each step in a short block in its reply. "Assume you have a bug" becomes "send a subagent to find one and quote what it found". The longer exercises and the full audit form are in [references/exercises.md](references/exercises.md). This is a bet that a step shown to the user gets done where a principle gets skipped. The bet is worth making because the folklore version measured no gain (below), and one small test of agent behaviour supports it ([Do agents do the steps?](#do-agents-do-the-steps)). The block has its own failure mode: it gets filled with plausible content that nobody checked.
-<!-- CLAUDE 2026-11-10: rewrote this entry for the shorter SKILL.md; the last sentence and "the bet is worth making" are kept from the earlier text. -->
-
-
-- **[PLAYBOOK.md](PLAYBOOK.md)** -- the synthesized long-form: mental models, practitioner priors, step catalogs, symptom tables, the agent debugging loop, triage, and anti-patterns. Menus of hypotheses distilled from the same sources, not quotes. Deeper one-off tricks (loss-surface analysis, stuck-metric diagnosis, sweep reliability) live in [references/](references/).
-
-- **[Evidence reading guide](docs/evidence/README.md)** -- source copies grouped by topic, with suggested starting points and notes on excerpts, transcripts, and reports. Claims here link back to exact quotes.
-<!-- PI/OpenAI: evidence-guide entry. -->
+The [folklore excerpts below](#folklore) are a preview of the material behind the skills. In a [Reddit discussion on practical RL tips](docs/evidence/reddit_rl_practical_tips_7s8px9.md), gwern pointed to [John Schulman’s *Nuts and Bolts of Deep RL Research*](docs/evidence/joschu_nuts_and_bolts.md), and wassname replied with notes on what he learned. The [source archive](docs/evidence/README.md) keeps that exchange alongside guides like [Joshua Achiam’s *Spinning Up as a Deep RL Researcher* at OpenAI](docs/evidence/spinningup_researcher.md). For debugging advice organized by symptom, use the [playbook](PLAYBOOK.md).
+<!-- PI/OpenAI: toolkit introduction, routes and installation. -->
 
 ## Folklore
 
+In an attempt to upskill the machine learning debugging on AI coding assistants (and humans), I've collected high quality sources on how to debug machine learning projects, focusing on the mindset and the "taste". When I started ML I went searching for discussions on best practices, and started a few discussions of my own and they helped me a lot, over the years I've collected good ones. I hope they can help others, as well as help in auto research setups. This intro is human written, and the below is AI written with human guidance.
 
 ### Nine general debugging rules (Agans)
 
@@ -772,7 +786,7 @@ word for word.
 | 140 lines, table from situation to steps | 3 | 1 | 0 |
 | the same, with the reply block as the last section | 1 | 1 | 0 |
 | the same, with one bundled command that picks the records | 5 | 5 | 5 |
-| rewritten on 2026-11-15: 235 lines, steps headed by source quotes, a toolkit section, two sub-skills (current); pi subagents, 2026-11-16 | 5 | 5 | 5 |
+| rewritten on 2026-11-15: 235 lines, steps headed by source quotes, a toolkit section, two sub-skills; pi subagents, 2026-11-16 | 5 | 5 | 5 |
 | the 164-line version again, same pi protocol, 2026-11-16 | 5 | 5 | 5 |
 
 <sub>The two rows of 2026-11-16 use another protocol: pi subagents told to read the skill file from a path, two Sonnet 5.5, two Haiku 5.5 and one gpt-6.1-sol run per version, on the same task. No agent could start a subagent, so the fresh-eyes step was recorded as skipped in all ten. Scoring script and notes are local.</sub>
