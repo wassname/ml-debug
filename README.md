@@ -64,15 +64,15 @@ sources below were written independently of it; several of them arrive at the sa
 full, from chapter 2:[^agans]
 <!-- CLAUDE (PI, Fable) 2026-11-15: replaces an agent-written sentence that claimed most of this folklore descends from the book; wassname: "no it doesn't". -->
 
-> UNDERSTAND THE SYSTEM
-> MAKE IT FAIL
-> QUIT THINKING AND LOOK
-> DIVIDE AND CONQUER
-> CHANGE ONE THING AT A TIME
-> KEEP AN AUDIT TRAIL
-> CHECK THE PLUG
-> GET A FRESH VIEW
-> IF YOU DIDN'T FIX IT, IT AIN'T FIXED
+> 1. Understand the System
+> 2. Make It Fail
+> 3. Quit Thinking and Look
+> 4. Divide and Conquer
+> 5. Change One Thing at a Time
+> 6. Keep an Audit Trail
+> 7. Check the Plug
+> 8. Get a Fresh View
+> 9. If You Didn't Fix It, It Ain't Fixed
 
 Each rule is worth the full Remember summary at the end of its chapter. The
 ones that map most directly onto agent debugging:
@@ -80,32 +80,32 @@ ones that map most directly onto agent debugging:
 > **Quit Thinking and Look**: You can think up thousands of possible reasons
 > for a failure. You can see only the actual cause.
 >
-> See the failure. The senior engineer saw the real failure and was able to find the cause. The junior guys thought they knew what the failure was and fixed something that wasn't broken.
-> See the details. Don't stop when you hear the pump. Go down to the basement and find out which pump.
-> Build instrumentation in. Use source code debuggers, debug logs, status messages, flashing lights, and rotten egg odors.
-> Add instrumentation on. Use analyzers, scopes, meters, metal detectors, electrocardiography machines, and soap bubbles.
-> Don't be afraid to dive in. So it's production software. It's broken, and you'll have to open it up to fix it.
-> Watch out for Heisenberg. Don't let your instruments overwhelm your system.
-> Guess only to focus the search. Go ahead and guess that the memory timing is bad, but look at it before you build a timing fixer.
+> - See the failure. The senior engineer saw the real failure and was able to find the cause. The junior guys thought they knew what the failure was and fixed something that wasn't broken.
+> - See the details. Don't stop when you hear the pump. Go down to the basement and find out which pump.
+> - Build instrumentation in. Use source code debuggers, debug logs, status messages, flashing lights, and rotten egg odors.
+> - Add instrumentation on. Use analyzers, scopes, meters, metal detectors, electrocardiography machines, and soap bubbles.
+> - Don't be afraid to dive in. So it's production software. It's broken, and you'll have to open it up to fix it.
+> - Watch out for Heisenberg. Don't let your instruments overwhelm your system.
+> - Guess only to focus the search. Go ahead and guess that the memory timing is bad, but look at it before you build a timing fixer.
 
 > **Change One Thing at a Time**: You need some predictability in your life.
 > Remove the changes that didn't do what you expected. They probably did
 > something you didn't expect.
 >
-> Isolate the key factor. Don't change the watering schedule if you're looking for the effect of the sunlight.
-> Grab the brass bar with both hands. If you try to fix the nuke without knowing what's wrong first, you may have an underwater Chernobyl on your hands.
-> Change one test at a time. I knew my VGA capture phase was broken because nothing else was changing.
-> Compare it with a good one. If the bad ones all have something that the good ones don't, you're onto the problem.
-> Determine what you changed since the last time it worked. My friend had changed the cartridge on the turntable, so that was a good place to start.
+> - Isolate the key factor. Don't change the watering schedule if you're looking for the effect of the sunlight.
+> - Grab the brass bar with both hands. If you try to fix the nuke without knowing what's wrong first, you may have an underwater Chernobyl on your hands.
+> - Change one test at a time. I knew my VGA capture phase was broken because nothing else was changing.
+> - Compare it with a good one. If the bad ones all have something that the good ones don't, you're onto the problem.
+> - Determine what you changed since the last time it worked. My friend had changed the cartridge on the turntable, so that was a good place to start.
 
 > **If You Didn't Fix It, It Ain't Fixed**: And now that you have all these
 > techniques, there's no excuse for leaving it unfixed.
 >
-> Check that it's really fixed. Don't assume that it was the wires and send that dirty fuel filter back onto the road.
-> Check that it's really your fix that fixed it. "Wubba!" might not be the thing that did the trick.
-> Know that it never just goes away by itself. Make it come back by using the original Make It Fail methods. If you have to ship it, ship it with a trap to catch it when it happens in the field.
-> Fix the cause. Tear out the useless eight-track deck before you burn out another transformer.
-> Fix the process. Don't settle for just cleaning up the oil. Fix the way you design machines.
+> - Check that it's really fixed. Don't assume that it was the wires and send that dirty fuel filter back onto the road.
+> - Check that it's really your fix that fixed it. "Wubba!" might not be the thing that did the trick.
+> - Know that it never just goes away by itself. Make it come back by using the original Make It Fail methods. If you have to ship it, ship it with a trap to catch it when it happens in the field.
+> - Fix the cause. Tear out the useless eight-track deck before you burn out another transformer.
+> - Fix the process. Don't settle for just cleaning up the oil. Fix the way you design machines.
 
 Full verbatim chapter summaries are in the [evidence notes](docs/evidence/agans_debugging_9_rules.md);
 the complete book text lives in the dlbook repo.
