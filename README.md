@@ -57,6 +57,9 @@ Or paste `SKILL.md` into your system prompt / context when debugging.
 
 ## Folklore
 
+Here are some of the highlights. You can find the original conversations, talks and posts in [docs/evidence/](docs/evidence/README.md), and each quote's footnote links to its source.
+<!-- wassname's sentence from chat, 2026-11-27; completed by CLAUDE. -->
+
 ### Nine general debugging rules (Agans)
 
 A 2002 book on debugging electronics and software states nine rules for any system. The ML
