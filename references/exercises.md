@@ -83,6 +83,13 @@ inputs; a random direction or shuffled labels through the same pipeline; the met
 part removed; the metric on data not used to build the intervention. Say how many seeds. Queue the
 run so its finish wakes you, and use the wait to sharpen the predictions.
 
+#### When the unknown is an internal control signal
+
+1. Name the supplied reference, the measured response, and the **unknown** separately. If the question is what selects an edit, put the intervention upstream of its execution; use the downstream effect as the meter. Estimating gain for a prespecified actuator answers a different question. Record a changed question as a follow-up rather than rewriting a public prediction.
+2. Change one command field while holding the example and scored token IDs fixed. First check that the unpatched commands produce the intended difference on the readout. At aligned earlier positions, record the donor–recipient difference `Δa` at each candidate in its native coordinates; do not assume a residual vector or equate a Q projection with attention routing.
+3. In the recipient replay insert `a ← a + ε_s Δa` at each site, with detached `Δa` and every gate zero. One backward pass of the signed future readout gives `∂y/∂ε_s = ⟨∇_a y, Δa⟩` per site. This screens for local leverage along a change the model actually made. A high score can be a serial relay; a near-zero score can miss a saturated switch. Neither identifies or rules out a manipulated variable.
+4. Freeze ranks before testing. On fresh examples, perform full replacements at shortlisted sites, comparable random sites **and sampled low scorers**; the last group checks what the screen would discard. Cross an independent command field, e.g. swap sign while retaining the recipient's layer address. Score sign and address separately: selective sign transfer differs from copying the donor's entire edit. Even selective transfer shows the site carries usable sign information, not necessarily that it computed the sign. If the claim is about subsequent behavior, test it after releasing the intervention; fixed-token replay alone cannot show it.
+
 ### ex C: second cause for the same number (small)
 
 > What I'm advocating for here is not a blind faith in the buginess of your code, but for dramatically raising the threshold at which you start thinking 'OK, I think this is correct.' -- Jones

@@ -167,6 +167,13 @@ assert (x.grad[0, t+1:] == 0).all(), "leak: position t sees the future"
 # Run in eval mode; dropout and exotic attn kernels can add noise.
 ```
 
+**Screening candidate control signals with gradients**
+
+1. Name the supplied instruction, the unknown signal, and the later quantity used to measure its effect. If the target is *selection*, search upstream of execution: rewriting the measured activation can pass the readout test without selecting anything.
+2. Vary one command attribute in matched replays, keeping the later token IDs fixed. At each candidate's native interface capture the observed difference `delta = (donor - recipient).detach()`. On the recipient run, hook `live + gate[s] * delta` with scalar gates initially zero. Differentiate the signed later readout with respect to all gates together. The score is `grad_readout · delta`: sensitivity in a direction the model actually moved, not generic leverage. Preserve the gradient path through any intervening cache.
+3. Check zero-gate and self-patch identity, then compare a gate derivative with a central finite difference. Freeze rankings on discovery examples. On fresh examples, try full replacements at top sites, matched random sites **and sampled near-zero sites**: saturation can hide a large finite effect behind a tiny local gradient.
+4. Cross a second command attribute on held-out trials. For example, transfer direction from a donor with a different destination. Score donor and recipient destinations separately: a direction change that preserves the recipient destination is different from copying the donor's whole instruction. Report it as evidence for carriage of that attribute; an upstream selector and its downstream relay can both pass. Use a separate behavioral test for claims about freely generated actions.
+
 **Prime dimension trick** [Slavv]
 ```python
 # Use prime/weird numbers for each dimension to catch silent broadcasting.

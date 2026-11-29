@@ -40,7 +40,7 @@ When working on a run or new data, find your situation and do its steps.
 | when | steps, in order |
 |---|---|
 | data you have not read yourself | LOOK |
-| about to queue a run | PREDICT |
+| about to queue a run | PREDICT; in exploring mode, fill and show the [scout form](scout/SKILL.md) for the prediction and decision, rather than writing them twice |
 | about to queue the first run of a new design | PREDICT, FRESH EYES |
 | a run finished or crashed | LOOK, NULL, CAUSES |
 | two consecutive runs without improvement | LOOK, NULL, CAUSES, REFERENCE, FRESH EYES |
@@ -117,6 +117,8 @@ Before seeing the result, record: **What do I want to measure? What will I actua
    parameter movement, each loss term's gradient-norm share and cosine, and the metric with each
    named input permuted across the batch.
 8. Run the smoke test, then the timing pilot.
+
+For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/diagnostics.md#screening-candidate-control-signals-with-gradients).
 <!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. Item 4 is construct validity without the term:
 in one session three inferences had this fault (keyword frequency taken as behaviour change; the
 goal stated in a reply taken as the executed plan; fraction of variance explained taken as
