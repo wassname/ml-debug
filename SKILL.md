@@ -77,7 +77,9 @@ changed first.
 
 > Reserve experiments for once you've fleshed out the hypothesis space as thoroughly as possible and know which pieces of evidence would allow you to best distinguish between the different possibilities. -- Rahtz
 
-Write these before the run.
+#### Preregistration: target, proxy, and belief updates
+
+Before seeing the result, record: **What do I want to measure? What will I actually measure? What else could move that metric, and which control would tell me?** This is the construct validity check. For each plausible outcome, write the observation, your belief before and after, and what you would do next. Include the outcome that would leave the question unresolved.
 
 1. Mode. Exploring: no variant has shown the target effect on an evaluation that you have checked.
    Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Change several things per

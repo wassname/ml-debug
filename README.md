@@ -1,5 +1,7 @@
 # wassname's ML Debugging Toolkit
 
+Before a run: [Preregistration: target, proxy, and belief updates](SKILL.md#preregistration-target-proxy-and-belief-updates) (the **PREDICT** exercise).
+
 ```
    ______________________________________________
   / If you ever see a plot or a behaviour that   \
