@@ -16,6 +16,7 @@ Start with the skill that answers your question.
 | Set up a research repo, including its smoke test | [ml-debug-setup](setup/SKILL.md) |
 | Write or change the script that produces `run.md` | [ml-debug-logging](logging/SKILL.md) |
 | Inspect new data, plan a run, diagnose it, or decide what to try next | `ml-debug`: [use the situation table below](#what-to-do-now) |
+| Scout, debug, and iterate an exploratory run toward the real goal | [ml-debug-scout](scout/SKILL.md) |
 | Verify a finished run’s headline number from the records that produced it | [ml-debug-audit](audit/SKILL.md) |
 | Record a result, belief update, or decision in `RESEARCH_JOURNAL.md` | [ml-debug-journal](journal/SKILL.md) |
 | Check an RL environment or reward, or diagnose a loss on a model’s derivatives | [ml-debug-rl](rl/SKILL.md) for reinforcement learning; [ml-debug-pinn](pinn/SKILL.md) for derivative losses |
@@ -82,8 +83,13 @@ changed first.
 Before seeing the result, record: **What do I want to measure? What will I actually measure? What else could move that metric, and which control would tell me?** This is the construct validity check. For each plausible outcome, write the observation, your belief before and after, and what you would do next. Include the outcome that would leave the question unresolved.
 
 1. Mode. Exploring: no variant has shown the target effect on an evaluation that you have checked.
-   Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Change several things per
-   run, with effects that the logged metrics can distinguish; keep the run under 30 minutes.
+   Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Search the full eligible
+   space rather than a pre-narrowed subset, change several things per run with effects that logged
+   metrics can distinguish, and keep runs short (~15–30 min). Treat a weak or flat result as a
+   trigger to inspect raw records, debug hidden assumptions, and brainstorm the next discriminating
+   run (see [research taste](references/research_taste.md): frmsaul on information value, Nanda on
+   tight feedback loops and putting mass on "something I haven't thought of yet") — do not stop on
+   a poor first result.
    Confirming: a variant shows the effect. Now run the matched baseline, then seeds and ablations,
    one change per run.
 2. Question. The question this run answers, in one sentence, and the run it is compared with. Put
