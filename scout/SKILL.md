@@ -10,16 +10,7 @@ Agree on the goal and budget in chat.
 Get approval for a mock-up: one real input, current output, desired output.
 
 while a goal-directed attempt fits the remaining budget:
-    Brainstorm methods that could produce the approved output.
-    if another perspective would help:
-        Give frontier models a short brief: goal, constraints, observations, contrary evidence.
-        Start each as a fresh subagent. Ask what it would try and why.
-        Leave out your preferred answer and the other models' replies.
-        while a reader misunderstands the task or the replies only echo the brief:
-            Check the facts. Clarify missing context or remove leading language.
-            If no budget remains for a fresh reader, mark the advice unchecked and break.
-            Ask fresh readers. Seek useful ideas, not disagreement for its own sake.
-        Weigh their ideas against the project evidence; do not count votes.
+    Brainstorm methods that could produce the approved output (optional: see appendix).
     Choose the most promising method within budget.
     Write one named training script with evaluation, examples and diagnostic metrics.
     Put probes in that script, not in separate runs. Log to run.md with ml-debug-logging.
@@ -50,5 +41,11 @@ Briefly remind the user of the goal, what you observed, and why no useful attemp
 ```
 
 Use [ml-debug-logging](../logging/SKILL.md) for `run.md` and [ml-debug](../SKILL.md#the-steps) for diagnosis. For run selection, see [Bayesian experimental design](../references/research_taste.md#bayesian-experimental-design); for inline steering measurements, see [causal screens](references/causal-screens.md).
+
+## Appendix: brainstorming with frontier models
+
+1. Give each model the same short brief: goal, constraints, observations and contrary evidence. Ask a fresh subagent from each model family what it would try and why. Withhold your preferred answer and the other replies.
+2. If a reader misunderstands the task, check the facts and clarify the brief. If the replies merely echo your framing, remove leading language. Ask fresh readers if budget permits; otherwise mark the advice unchecked. Agreement alone is not a reason to retry.
+3. Use your project context to check the ideas against the evidence and choose the next attempt. Do not count votes.
 
 <!-- Drafted by PI/OpenAI from wassname's research loop. -->
