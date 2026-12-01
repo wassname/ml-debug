@@ -8,12 +8,8 @@ The run-time practices that the `ml-debug` steps use. Each section has the rule 
 Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Do these only after the
 method works on an evaluation that you have checked.
 
-1. Check the evaluation: the unmodified model completes the task, a null scores at the floor, and
-   you have read sampled outputs.
-2. Make the method work on that evaluation. Change several things per run. Choose changes whose
-   effects are distinguishable in the logged metrics, or in a follow-up run if the method works.
-3. Then the baseline, matched to the working method.
-4. Then seeds, ablations and sweeps ([sweeps.md](sweeps.md)).
+Follow [ml-debug-scout](../scout/SKILL.md) from the approved mock-up to the first working result. Check the evaluation inside each attempt: include a reference output, a null and actual sampled outputs. Show the working result to the user before confirmatory runs ([sweeps.md](sweeps.md)).
+<!-- PI/OpenAI: route exploratory run selection to scout. -->
 
 > If it takes 5 hours to run, we might only get 4 runs a day, so we need to make them as
 > informative as possible. We can't schedule a sweep or ablation of 100+ runs, so we make multiple
@@ -24,7 +20,7 @@ work yet. That measures failures with high precision.
 
 ## Timing pilot
 
-Before a long job, run 50 real steps at the real batch size on the real data path. Put the
+In exploration, measure elapsed time in the actual training script, including evaluation. For a long confirmation job, run 50 real steps at the real batch size on the real data path. Put the
 measured seconds per step and the projected total in the job label. A data-loading bottleneck
 shows in about one minute.
 

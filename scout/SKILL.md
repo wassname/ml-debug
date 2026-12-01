@@ -1,51 +1,38 @@
 ---
 name: ml-debug-scout
-description: "Scout, debug, and iterate ML runs toward the real goal. Use when designing an exploratory run, diagnosing a weak result, brainstorming next hypotheses, or reporting Before/After predictions. Sub-skill of ml-debug."
+description: "Choose the next ML run before a working baseline exists. Agree on a result mock-up, then iterate on the most promising end-to-end attempt within budget. Prefer ten-minute train-and-eval cycles when their outcomes would change the next decision."
 ---
 
-# Scout one experiment
+# Find a working method
 
-> A "theory" also allows you to assign "information value" to different experiments: "what will this experiment teach me?" -- [frmsaul, *The Expensive-Loop Problem*](https://www.lesswrong.com/posts/2mStxuNDMdaWdyHu6/the-expensive-loop-problem)
+## First: show the user what success would look like
 
-> Most of your probability mass should normally be on "something I haven't thought of yet" ... prioritise by information gain per unit time. -- Neel Nanda (see [research_taste.md](../references/research_taste.md))
+In chat, work through one real input together. Show a **mock result, not a measurement**: the input, what the model does now, what the user wants it to do instead, and what evidence would tell the difference. Agree on scope and budget. Get approval for this mock-up before running; reuse an already approved one. Approval is for the goal, not for each iteration.
 
-## First: do the Before / After exercise and show the user
+## Choose the next attempt
 
-Show the completed **Before** block before launching and save it with the run config. Do not wait for approval unless scope or budget requires it. When results arrive, show **After** beside the original prediction. A link to a log does not replace either block.
+Brainstorm complete methods that could produce the approved result. Consider changes to the formulation, data, model and training together; consult an oracle if another perspective would help. Reject a candidate if even its best possible output would only diagnose something. Put that diagnostic inside a candidate that could succeed.
 
-```text
-Before | <question this iteration answers>
-Goal: Observable behavior on which dev examples counts as proof of concept, compared with what. Trace one example from entry point to saved output; every run must have a real path to the full goal plus stage metrics to debug a miss. Lead with any mismatch if a perfect run still would not produce the requested demo.
-Search scope: What full eligible space is screened (all layers, pathways, positions, controls) vs what is intentionally excluded and why. Do not pre-narrow to a tiny subset.
-Run: One command, config change from last attempt, and expected cost. Why this complete method could produce the target behavior.
-Result preview (mock, not observed): Roughly the last 10 lines of the proposed log (named table, plot sketch, or one input with contrasting outputs; placeholders for unknown numbers).
-Prediction: Beside the key row or output, state the claim, confidence %, and reason (`TODO validate:` or `SHOULD [basis]:`).
-If right / if wrong: Two plausible outcomes, how each updates belief, and the exact next change.
-Failure check: What else could produce the same score, and which record in this run's log separates them.
-```
+**Try to get a useful result in ten minutes, training and evaluation included.** Use partial training data, a small representative evaluation or a more tractable formulation that still requires the target behavior. Compare what you would expect to observe if the method works with what you would expect if it doesn't. A noisy difference can change the next decision; if both predict the same output, shortening the run has bought nothing. Choose the attempt with the best prospect of reaching the goal within budget, including what you could try next after seeing its result. An hour costs up to six ten-minute opportunities to update and adapt. Spend it only when it beats that sequence.
+
+Save and show this **Before** block before launch:
 
 ```text
-After | <run ID; resolved config and log paths>
-Observed: Lead with what the model actually did in plain language, then show the measured Before preview with the same rows/inputs. Distinguish what ran from what was compared; mark unmeasured targets `not measured`.
-Update: Which explanation moved, from what % to what %, and what remains unknown.
-Debug / Brainstorm (required when weak, flat, or surprising): List 2-3 hidden assumptions or constraints that could have masked the real effect (narrow search subset, pooling/averaging cancellation, tiny dose, short horizon, prefill-only vs held writes, missing routing/nonlinear path) and the cheapest check that separates them.
-Next: Execute the cheapest discriminating next run within the approved budget; do not end on "the next test would be."
+Target: <approved input → desired output; subset and what it cannot establish>
+Attempt: <named training script and command; changes together; why these could work>
+Budget: <time to evaluated output; if longer than ten minutes, why shorter attempts lose>
+Prediction: <current belief and basis; observations that would raise or lower it; next action for each>
+Failure check: <shortcut or bug that could mimic the result; record that will reveal it>
 ```
 
-## Core discipline
+## Implement, run, diagnose, repeat
 
-- **Every run must have a chance to reach the goal.** Keep the real training, generation, and evaluation path in one entry point, and log stage-by-stage metrics so a miss reveals the first failing link to debug and steer. Do not make a proxy-only pilot a prerequisite unless its outcome changes the next decision; test broad transfers before pruning and look for early "signs of life" on the real task before paying for sweeps or extra seeds (Alex Irpan, quoted in [research_taste.md](../references/research_taste.md#prioritisation-and-speed)).
-- **Search everything, not a pre-narrowed subset.** Screen all eligible layers, pathways, and positions before shortlisting, and log eligible vs screened vs tested so blind spots stay visible.
-- **Keep going diligently until the goal works or the human stops you.** You may run tests that try to disprove the goal, but without a hard, definitive proof that it cannot exist, treat any weak run, null check, or brittle gate as a debugging clue, never a stop signal. Read the raw outputs, test competing explanations against saved records first, and launch the next discriminating experiment inside the approved budget.
-- **Run a real end-to-end smoke before renting compute.** Use tiny random weights through the exact entry point and open its `run.md`: it must show actual untouched and edited outputs and the task metric (even zero). Hook or gradient checks alone are plumbing, not a smoke.
-- **Iterate lean, then confirm.** Change the combination when several fixes are needed together; defer sweeps, extra seeds, and ablations until one variant shows the target behavior on dev.
+1. Give the method one named training script; import shared code where useful. That script trains, generates and evaluates on the real task. Use [ml-debug-logging](../logging/SKILL.md) to write `run.md`: actual examples, stage metrics, and `SHOULD [basis]:` or `TODO validate:` beside each measurement. Put probes, controls and timing **inside the run**, not in a separate quick check, pilot or side experiment.
+2. Run it. Read examples before scores. Use [ml-debug](../SKILL.md#the-steps) to trace an unexpected result from input through training to evaluation. Compare predictions with saved records and update your belief. Look for a bug in the evaluation as well as in the method.
+3. Fix plausible causes together and rerun. Don't ration changes one per run. If three changes work together, keep the working combination; you needn't know which helped yet. No extra seeds, sweeps or ablations before you have a working base.
+4. If this method is exhausted, say which plausible fixes the evidence rules out and return to brainstorming, within budget. A flat score alone does not exhaust a method. If budget is exhausted, report the evidence rather than silently extending it.
+5. When a method works, show the **After** beside the approved mock-up: actual input and output, comparison, evaluation size, and what remains unknown. A subset result is not a full-data claim. Use `annoy-less`: lead with what the model did, link `run.md`, and check with the user before spending time on confirmation or attribution.
 
-## Specialized references
+For the reasoning behind run selection, see [Bayesian experimental design](../references/research_taste.md#bayesian-experimental-design). For choosing inline measurements in mechanistic steering, see [causal screens](references/causal-screens.md).
 
-- For mechanistic steering, manipulated-variable (MV) discovery, lag-resolved screens, gain control, and behavior readouts, read [references/causal-screens.md](references/causal-screens.md).
-- For Bayesian experimental design, Wason 2-4-6 negative testing, and when to repeat runs, read [../references/research_taste.md](../references/research_taste.md) and [../references/research_loop.md](../references/research_loop.md).
-- For clear user-facing summaries, use the `annoy-less` skill.
-
-If blocked, state which field cannot be filled and why. Never reconstruct a prediction after seeing results.
-
-<!-- Drafted by Moltark; tightened into an exercise-first, expert-grounded runbook 2026-11-29. -->
+<!-- Drafted by PI/OpenAI from wassname's exploratory research loop. -->

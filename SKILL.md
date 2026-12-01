@@ -1,6 +1,6 @@
 ---
 name: ml-debug
-description: "ML debugging toolkit: choose a skill by task. Use ml-debug for new data, planning an experiment, a crash or stuck metric, or deciding what a run shows. Routes to skills for repo setup, run logging, result audits, research journals, reinforcement learning and physics-informed networks."
+description: "Predict and diagnose ML runs from their data and logs. Use PREDICT before launch to state what the real evaluation would change; use ml-debug-scout to choose end-to-end attempts before a working baseline exists. Routes crashes, weak results, logging and audits to the relevant steps or skills."
 ---
 
 # ML debugging toolkit
@@ -82,16 +82,8 @@ changed first.
 
 Before seeing the result, record: **What do I want to measure? What will I actually measure? What else could move that metric, and which control would tell me?** This is the construct validity check. For each plausible outcome, write the observation, your belief before and after, and what you would do next. Include the outcome that would leave the question unresolved.
 
-1. Mode. Exploring: no variant has shown the target effect on an evaluation that you have checked.
-   Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Search the full eligible
-   space rather than a pre-narrowed subset, change several things per run with effects that logged
-   metrics can distinguish, and keep runs short (~15–30 min). Treat a weak or flat result as a
-   trigger to inspect raw records, debug hidden assumptions, and brainstorm the next discriminating
-   run (see [research taste](references/research_taste.md): frmsaul on information value, Nanda on
-   tight feedback loops and putting mass on "something I haven't thought of yet") — do not stop on
-   a poor first result.
-   Confirming: a variant shows the effect. Now run the matched baseline, then seeds and ablations,
-   one change per run.
+1. Mode. Exploring: no variant has demonstrated the approved behavior. Use the [scout Before block](scout/SKILL.md#choose-the-next-attempt) for this prediction. Choose a complete attempt, not a side experiment. Try a ten-minute train-and-eval run on a subset where success and failure predict different observations. For a longer run, say why it beats a sequence of shorter attempts with updates in between. Combine promising changes; add diagnostics to the training script. Confirming: show the working result to the user first. If confirmation is wanted, use a matched baseline, seeds or ablations as the claim requires.
+   <!-- PI/OpenAI: exploratory PREDICT follows the approved scout goal. -->
 2. Question. The question this run answers, in one sentence, and the run it is compared with. Put
    the sentence in the job label and in `run.md`.
 3. Belief. Your credence in the claim now, as a %. For each possible outcome, the credence you
@@ -104,8 +96,7 @@ Before seeing the result, record: **What do I want to measure? What will I actua
    word). The control or table row that separates the two. If this proxy and the target have both
    been measured before in this project, state how often they ordered two models the same way. A
    proxy with no such record selects what to test on the target; it does not decide.
-5. Decision rule. For each possible outcome, the action: continue with the method, discard it, or
-   run a specified diagnostic. Define each outcome as an observation in the run report, not as a
+5. Decision rule. For each possible outcome, the action: repair and retry the method, return to brainstorming, or show the working result to the user. In exploration, take diagnostic measurements inside the attempt. Define each outcome as an observation in the run report, not as a
    numeric threshold without a derivation.
 6. Risk table, one row per component that can fail:
 
@@ -122,7 +113,7 @@ Before seeing the result, record: **What do I want to measure? What will I actua
    metric as a diagnostic statement. `scripts/parts.py` computes three metrics for any component:
    parameter movement, each loss term's gradient-norm share and cosine, and the metric with each
    named input permuted across the batch.
-8. Run the smoke test, then the timing pilot.
+8. While exploring, take timing from the real run (including evaluation); do not launch a separate smoke test or timing pilot. For confirmation jobs use the timing guidance below.
 
 For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/diagnostics.md#screening-candidate-control-signals-with-gradients).
 <!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. Item 4 is construct validity without the term:
@@ -176,8 +167,7 @@ List three or more explanations of the observation, each with a %. Include a bug
 code, a bug in the evaluation or the metric, and a confound or shortcut. Assign a % to an unknown
 cause. For each explanation, quote the strongest evidence for it and against it. An explanation
 with no evidence against it is untested. State the cheapest test that separates the two most
-probable explanations, and the result that each predicts. Run that test before you reply. If it
-needs a GPU job or paid API calls, queue it or state its cost.
+probable explanations, and the result that each predicts. While exploring, check the saved records first; if a measurement is missing, add it to the next goal-capable training run. Do not queue a diagnostic-only job. In confirming mode, run the test or state its cost.
 
 ### REFERENCE
 
@@ -202,7 +192,7 @@ the tested mechanism. Add a logged metric for each point you accept.
 
 See [references/running.md](references/running.md) for the order of work.
 
-- Timing pilot, in the job label: `50 steps in 5.5 s = 0.11 s/step; 5,000 steps = 9.2 min`.
+- Timing estimate in the job label (prior run or confirmation pilot): `50 steps in 5.5 s = 0.11 s/step; 5,000 steps = 9.2 min`.
 - Job label: `why: unsure whether the answer-only loss mask raises exact match vs job 37; resolve:
   adopt the mask if exact match is higher and replies are complete`. `pueue` is recommended:
   `pueue add -l "<label>" -- <command>`.
@@ -257,11 +247,10 @@ LOOK        <data file>: 5 of <N> records, look.py seed <seed>, lines <a b c d e
 PREDICT     mode: exploring | confirming; <the question>; compared with <run>
             belief: <claim> <NN>% now; <outcome A> -> <NN>%, <outcome B> -> <NN>%
             target/proxy: <metric> is a proxy for <target quantity>; confound: <mechanism>; control: <row or control>
-            decision: continue if <observation>; discard if <observation>; run <diagnostic> if <observation>
+            decision: retry with <fixes> if <observation>; change method if <observation>; show user <working result>
             risk table: <n> rows; new components: <n> rows, metrics <names>
             question recorded in the job label and run.md: "<the line>" | not yet: <reason>
-            smoke test: <command> gave <output> | not run: <reason>
-            timing: 50 steps gave <s per step>, projected <total> | not run: <reason>
+            timing: <estimated train + eval time and basis; actual time when observed>
 NULL        <metric> <value>, and <value> at chance | for the base model | shuffled (<file:line>)
             (for "A beats B", "equal", "worse":)
             measured against: A and B both <target>, <denominator>, <rows> | differs in <what>; conservative side: <A or B> | not comparable

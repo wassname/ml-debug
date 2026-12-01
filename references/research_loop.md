@@ -33,8 +33,8 @@ until the method works on an evaluation that you have checked. The order of work
 | | exploring: no variant has shown the target effect | confirming: a variant shows it and the setup is fixed |
 |---|---|---|
 | one run | the complete candidate method, several changes together, each new component instrumented | one change against a matched baseline |
-| size | smoke test under 3 minutes; run with its evaluation under 30 minutes; a small evaluation with high variance is accepted | the sample size that the claim requires |
-| baseline | the stored one; rerun it only if a shared reference row (a null, the standard method) no longer matches | rerun beside the candidate |
+| size | aim for ten minutes including real evaluation; use a subset if outcomes would change the next decision | the sample size that the claim requires |
+| baseline | use a stored comparison or log a reference row inside the candidate run | rerun beside the candidate |
 | seeds, sweeps, ablations | none | yes ([sweeps.md](sweeps.md)) |
 | evidence read | per-component diagnostics and sampled outputs first; the headline metric is weak evidence at this sample size | the headline metric with its interval |
 | ends with | a variant that shows the target effect, or an identified cause of failure | a claim with its uncertainty |
@@ -60,11 +60,8 @@ observations. Choose runs by the useful model updates their possible outcomes wo
 relative to GPU time and elapsed time. Include promising architecture changes; do not restrict
 the search to optimiser settings. Use rough judgments, not invented information-gain scores.
 
-Before a costly sweep or ablation, establish a credible learning signal through the real pipeline.
-An earlier targeted comparison is useful when it distinguishes a specific failure or mechanism;
-name that distinction. Otherwise, sweeping a method that does not work mostly compares failures.
-For a probe, state which decision or unknown its outcomes could clarify and why existing inline
-metrics cannot answer it. Prefer adding the check to the real pipeline over a separate script.
+Before a working base exists, select attempts with [ml-debug-scout](../scout/SKILL.md). If a probe would distinguish two explanations, log it inside an attempt that could also deliver the requested behavior. Do not schedule separate probes, sweeps or ablations.
+<!-- PI/OpenAI: exploratory run selection follows scout. -->
 
 A speculative ("Hail Mary") run can be worth its cost even with low confidence of success.
 Use the real run to collect inline probes, sanity checks, and examples at several stages, so
@@ -188,7 +185,7 @@ The raw event trace is the source of truth. Keep JSONL or Inspect records verbat
 `run.md` with a project-relative path and line where possible. Do not summarize away a failed,
 truncated, incoherent, refusing, saturated, or confounded output.
 
-A smoke test before every costly run: execute the real pipeline end to end on a tiny random model
+For repository setup, not as a separate exploratory experiment: execute the real pipeline end to end on a tiny random model
 and small slice of every train, extract, and evaluation stage (2 batches, 2 updates). It is one
 command, takes a minute or two, and runs in the foreground; do not queue it behind real jobs. Use real loaders, I/O, LLM calls,
 and evaluation; reduce scale only. Annotate function inputs and outputs with `jaxtyping`, and
