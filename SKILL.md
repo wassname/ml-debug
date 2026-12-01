@@ -41,7 +41,7 @@ When working on a run or new data, find your situation and do its steps.
 | when | steps, in order |
 |---|---|
 | data you have not read yourself | LOOK |
-| about to queue a run | PREDICT; in exploring mode, fill and show the [scout form](scout/SKILL.md) for the prediction and decision, rather than writing them twice |
+| about to queue a run | PREDICT; when exploring, use the [scout loop](scout/SKILL.md) and record the prediction once |
 | about to queue the first run of a new design | PREDICT, FRESH EYES |
 | a run finished or crashed | LOOK, NULL, CAUSES |
 | two consecutive runs without improvement | LOOK, NULL, CAUSES, REFERENCE, FRESH EYES |
@@ -80,47 +80,13 @@ changed first.
 
 #### Preregistration: target, proxy, and belief updates
 
-Before seeing the result, record: **What do I want to measure? What will I actually measure? What else could move that metric, and which control would tell me?** This is the construct validity check. For each plausible outcome, write the observation, your belief before and after, and what you would do next. Include the outcome that would leave the question unresolved.
-
-1. Mode. Exploring: no variant has demonstrated the approved behavior. Use the [scout Before block](scout/SKILL.md#choose-the-next-attempt) for this prediction. Choose a complete attempt, not a side experiment. Try a ten-minute train-and-eval run on a subset where success and failure predict different observations. For a longer run, say why it beats a sequence of shorter attempts with updates in between. Combine promising changes; add diagnostics to the training script. Confirming: show the working result to the user first. If confirmation is wanted, use a matched baseline, seeds or ablations as the claim requires.
-   <!-- PI/OpenAI: exploratory PREDICT follows the approved scout goal. -->
-2. Question. The question this run answers, in one sentence, and the run it is compared with. Put
-   the sentence in the job label and in `run.md`.
-3. Belief. Your credence in the claim now, as a %. For each possible outcome, the credence you
-   would move to. If no outcome changes the credence, choose a different run. A small or noisy
-   evaluation still moves it: a few points is a valid update, and many such updates decide.
-4. Target and proxy. The target quantity (for example: the fraction of replayed plans that reach
-   the edited goal). The metric used as its proxy (LLM-judge score, relative error, fraction of
-   variance explained). One confound: a mechanism that changes the metric without changing the
-   target (an LLM-judge score for topic relevance increases when the reply repeats the topic
-   word). The control or table row that separates the two. If this proxy and the target have both
-   been measured before in this project, state how often they ordered two models the same way. A
-   proxy with no such record selects what to test on the target; it does not decide.
-5. Decision rule. For each possible outcome, the action: repair and retry the method, return to brainstorming, or show the working result to the user. In exploration, take diagnostic measurements inside the attempt. Define each outcome as an observation in the run report, not as a
-   numeric threshold without a derivation.
-6. Risk table, one row per component that can fail:
-
-   | component | origin | expected if it works | if too weak | if too strong | if it has a bug | metric logged? |
-   |---|---|---|---|---|---|---|
-
-   Origin: copied (`file:line` of working code, or the section of the paper); changed from that
-   reference (state the difference); or new and untested. Instrument in proportion to novelty. A
-   copied component gets one row. A new component gets one row per silent failure mode (a failure
-   that raises no error), each with a logged metric: its parameters do not move from
-   initialisation; ablating it leaves the metric unchanged; its output has low effective rank or
-   variance; it reduces to a trivial function, such as a copy of one input.
-7. Add every metric whose last column is "no" to the run script. Write each expectation beside its
-   metric as a diagnostic statement. `scripts/parts.py` computes three metrics for any component:
-   parameter movement, each loss term's gradient-norm share and cosine, and the metric with each
-   named input permuted across the batch.
-8. While exploring, take timing from the real run (including evaluation); do not launch a separate smoke test or timing pilot. For confirmation jobs use the timing guidance below.
+1. Before a method works, follow the [scout loop](scout/SKILL.md). Once it works, use [matched comparisons](references/sweeps.md) only if the user wants confirmation.
+2. In `run.md`, name the target behavior, what you measure, and a control that would expose a misleading score. For example, could repeating a keyword fool the judge?
+3. Record your current belief, what observations would raise or lower it, and what you would do next. Put each expected observation beside its measurement in the training script's log.
+<!-- PI/OpenAI: the scout loop owns the exploratory procedure. -->
 
 For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/diagnostics.md#screening-candidate-control-signals-with-gradients).
-<!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. Item 4 is construct validity without the term:
-in one session three inferences had this fault (keyword frequency taken as behaviour change; the
-goal stated in a reply taken as the executed plan; fraction of variance explained taken as
-steering efficacy). Item 6: one run's faults were found in about one minute because each new
-component already had its ablation metric, chosen before the run. -->
+
 
 ### NULL
 
@@ -248,7 +214,6 @@ PREDICT     mode: exploring | confirming; <the question>; compared with <run>
             belief: <claim> <NN>% now; <outcome A> -> <NN>%, <outcome B> -> <NN>%
             target/proxy: <metric> is a proxy for <target quantity>; confound: <mechanism>; control: <row or control>
             decision: retry with <fixes> if <observation>; change method if <observation>; show user <working result>
-            risk table: <n> rows; new components: <n> rows, metrics <names>
             question recorded in the job label and run.md: "<the line>" | not yet: <reason>
             timing: <estimated train + eval time and basis; actual time when observed>
 NULL        <metric> <value>, and <value> at chance | for the base model | shuffled (<file:line>)
