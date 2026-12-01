@@ -11,8 +11,15 @@ Get approval for a mock-up: one real input, current output, desired output.
 
 while a goal-directed attempt fits the remaining budget:
     Brainstorm methods that could produce the approved output.
-    if a second opinion would help:
-        Ask another researcher or model to assess the candidate methods.
+    if another perspective would help:
+        Give frontier models a short brief: goal, constraints, observations, contrary evidence.
+        Start each as a fresh subagent. Ask what it would try and why.
+        Leave out your preferred answer and the other models' replies.
+        while a reader misunderstands the task or the replies only echo the brief:
+            Check the facts. Clarify missing context or remove leading language.
+            If no budget remains for a fresh reader, mark the advice unchecked and break.
+            Ask fresh readers. Seek useful ideas, not disagreement for its own sake.
+        Weigh their ideas against the project evidence; do not count votes.
     Choose the most promising method within budget.
     Write one named training script with evaluation, examples and diagnostic metrics.
     Put probes in that script, not in separate runs. Log to run.md with ml-debug-logging.
