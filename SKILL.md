@@ -42,7 +42,7 @@ When working on a run or new data, find your situation and do its steps.
 |---|---|
 | data you have not read yourself | LOOK |
 | about to queue a run | PREDICT; when exploring, use the [scout loop](scout/SKILL.md) and record the prediction once |
-| about to queue the first run of a new design | PREDICT, FRESH EYES |
+| about to queue an expensive run with a new or materially changed design | PREDICT, FRESH EYES before launch; for a cheap exploratory run, skip the design review and run it |
 | a run finished or crashed | LOOK, NULL, CAUSES |
 | two consecutive runs without improvement | LOOK, NULL, CAUSES, REFERENCE, FRESH EYES |
 | about to write "works", "A beats B", "no effect" or "found the bug", or to stop a job or discard a method | NULL, CAUSES, FRESH EYES |
