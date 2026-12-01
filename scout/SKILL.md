@@ -5,15 +5,43 @@ description: "Choose and debug end-to-end ML experiments until a method works. A
 
 # Find a working method
 
-1. Agree on the goal and budget in chat. Show one input, its current output, and a mock-up of the desired output. Ask the user to approve the mock-up.
-2. Brainstorm methods that could produce the approved output. If the user's private `/oracle` skill is available, use it when a second model's assessment would help. Choose the most promising attempt within budget.
-3. Write one named training script that trains and evaluates the method. Reuse shared code as needed. Put examples, probes, controls and diagnostic metrics in the script; do not launch separate checks. Use [ml-debug-logging](../logging/SKILL.md) to write `run.md`.
-4. Aim for 10 minutes to 2 hours, including evaluation. Strongly prefer 10 minutes: use partial data or a simpler formulation if the noisier result can still guide the next attempt on the real task. Two hours buys up to 12 ten-minute iterations, each informed by the last. Choose a longer run only if you expect it to advance the goal more than those shorter attempts. If no useful attempt fits the remaining budget, go to step 8.
-5. Before launch, record what you expect if the method works or fails. Put `SHOULD [basis]:` or `TODO validate:` beside the corresponding metric. Run the script. Read actual outputs before scores and update your belief against those predictions.
-6. If the output meets the approved goal, go to step 7. Otherwise use [ml-debug](../SKILL.md#the-steps) to trace the failure through the saved records. If no promising fix remains, go back to step 2. Otherwise fix plausible causes together and go back to step 4. Defer single-change comparisons, extra seeds, sweeps and ablations until a method works.
-7. Using `annoy-less`, show the actual output beside the mock-up, state which examples were evaluated, and check with the user. Stop.
-8. Report what you observed, what remains unknown, and why the remaining budget is insufficient. Stop.
+```text
+Agree on the goal and budget in chat.
+Get approval for a mock-up: one real input, current output, desired output.
 
-For [Bayesian run selection](../references/research_taste.md#bayesian-experimental-design) or [inline steering measurements](references/causal-screens.md), see the linked references.
+while a goal-directed attempt fits the remaining budget:
+    Brainstorm methods that could produce the approved output.
+    if a second opinion would help:
+        Ask another researcher or model to assess the candidate methods.
+    Choose the most promising method within budget.
+    Write one named training script with evaluation, examples and diagnostic metrics.
+    Put probes in that script, not in separate runs. Log to run.md with ml-debug-logging.
+
+    while this method has a promising attempt within budget:
+        Aim for 10 minutes to 2 hours, training and evaluation included.
+        if a 10-minute subset or simpler formulation still informs the next decision on the real task:
+            Strongly prefer it, even if noisier: two hours allows up to 12 adaptive attempts.
+        else:
+            Choose a longer run if it offers more expected progress than shorter alternatives.
+
+        for each diagnostic metric:
+            Log the prediction beside it: SHOULD [basis]: or TODO validate:.
+        Run the script. Read actual outputs before scores. Update beliefs against predictions.
+        if the output meets the approved goal:
+            Report in one page or less for a tired reader (use annoy-less if available):
+                Remind them of the goal. Show the actual output beside the approved mock-up.
+                Say what the evaluated examples establish and what remains unknown.
+                Ask whether the result meets their goal.
+            return
+
+        Diagnose the failure from saved records with ml-debug.
+        if no promising fix remains:
+            break  # Return to brainstorming.
+        Apply plausible fixes together. Defer single-change comparisons, seeds, sweeps and ablations.
+
+Briefly remind the user of the goal, what you observed, and why no useful attempt fits the budget.
+```
+
+Use [ml-debug-logging](../logging/SKILL.md) for `run.md` and [ml-debug](../SKILL.md#the-steps) for diagnosis. For run selection, see [Bayesian experimental design](../references/research_taste.md#bayesian-experimental-design); for inline steering measurements, see [causal screens](references/causal-screens.md).
 
 <!-- Drafted by PI/OpenAI from wassname's research loop. -->
