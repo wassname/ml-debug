@@ -6,8 +6,10 @@ description: "Choose and debug end-to-end ML experiments until a method works. A
 # Find a working method
 
 ```text
-Agree on the goal and budget in chat.
-Get approval for a mock-up: one real input, current output, desired output.
+Agree on the budget. Even if the goal seems clear, test your understanding in chat:
+    Ask a few questions whose answers could change the experiment.
+    Show a mock result: one real input, the expected output, and what it would show.
+    Ask: “Would this count as success? What’s missing?” Revise until the user agrees.
 
 while a goal-directed attempt fits the remaining budget:
     Brainstorm methods that could produce the approved output (optional: see appendix).
