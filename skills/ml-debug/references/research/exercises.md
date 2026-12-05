@@ -33,7 +33,7 @@ Before you report:
 After a change to `train.py` improves a metric: quote the line that moved and give the mechanism
 by which the change moved it. Agans' ninth rule, "if you didn't fix it, it ain't fixed": an
 improvement you cannot explain means something else is compensating.
-<!-- CLAUDE: Agans (docs/sources/full/agans/02_the_rules.md and 11_if_you_didnt_fix_it.md); the compensation reading is mine,
+<!-- CLAUDE: Agans (docs/sources/excerpts/agans_remember_summaries.md, ch. 11); the compensation reading is mine,
 via Goodfellow's "other parts can adapt" above. -->
 
 Reference search (ex E), external review (ex F), and the blind reads in ex I are
