@@ -139,7 +139,7 @@ Sometimes (rarely) you don't. Schulman:
 
 ## Sources
 
-**Evidence map**: [docs/ml_debug_folklore.argdown](../../docs/ml_debug_folklore.argdown) traces claims to verbatim quotes in [docs/evidence/](../../docs/evidence/). Resolve this `SKILL.md` with `realpath` first if reading it through an install symlink.
+**Evidence map**: [docs/ml_debug_folklore.argdown](../../docs/ml_debug_folklore.argdown) traces claims to verbatim quotes in the [source archive](../../docs/sources/README.md). Resolve this `SKILL.md` with `realpath` first if reading it through an install symlink.
 
 ### Talks
 - Schulman, "Nuts and Bolts of Deep RL Experimentation," Deep RL Bootcamp 2017
@@ -153,8 +153,8 @@ Sometimes (rarely) you don't. Schulman:
 - Alex Irpan, "Deep Reinforcement Learning Doesn't Work Yet" (2018): https://www.alexirpan.com/2018/02/14/rl-hard.html
 - McCandlish & Kaplan, "An Empirical Model of Large-Batch Training" (2018): https://arxiv.org/pdf/1812.06162
 - Slav Ivanov, "37 Reasons why your Neural Network is not working" (2017): https://blog.slavv.com/37-reasons-why-your-neural-network-is-not-working-4020854bd607
-- Huang et al., "The 37 Implementation Details of PPO" (ICLR Blog Track 2022): https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/ ([cache](../../docs/evidence/cleanrl_37_ppo_details.md))
-- Joshua Achiam, "Spinning Up as a Deep RL Researcher" (OpenAI, 2018): https://spinningup.openai.com/en/latest/spinningup/spinningup.html ([cache](../../docs/evidence/spinningup_researcher.md))
+- Huang et al., "The 37 Implementation Details of PPO" (ICLR Blog Track 2022): https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/ ([cache](../../docs/sources/full/training/cleanrl_37_ppo_details.md))
+- Joshua Achiam, "Spinning Up as a Deep RL Researcher" (OpenAI, 2018): https://spinningup.openai.com/en/latest/spinningup/spinningup.html ([cache](../../docs/sources/full/debugging/spinningup_researcher.md))
 
 ### Reference implementations
 - OpenAI Spinning Up: https://github.com/openai/spinningup

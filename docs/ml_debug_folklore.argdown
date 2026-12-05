@@ -45,7 +45,7 @@ model:
     observations via running mean/std, clipping, and rescaling
     rewards without shifting the mean. #observation
     [Schulman 2016 Slides](http://joschu.net/docs/nuts-and-bolts.pdf)
-    [evidence](evidence/joschu_nuts_and_bolts.md#L120-L125)
+    [evidence](sources/unchecked/reinforcement-learning/joschu_nuts_and_bolts.md#L120-L125)
     > (cid:73) If observations have unknown range, standardize
     > (cid:73) Compute running estimate of mean and standard deviation
     > (cid:73) = clip((x −µ)/σ,−10,10)
@@ -55,7 +55,7 @@ model:
 (2) [FSDL Normalize]: FSDL Lecture 7 lists normalizing input data as
     a default step in the 'Start Simple' phase. #observation
     [FSDL Spring 2021 Lecture 7](https://fullstackdeeplearning.com/)
-    [evidence](evidence/fsdl_spring2021_lecture7.md#L334-L338)
+    [evidence](sources/unchecked/course-material/fsdl_spring2021_lecture7.md#L334-L338)
     > The next step is to **normalize the input data**, subtracting the mean
     > and dividing by the variance. Note that for images, it's fine to scale
     > values to 0-1 or -0.5 to 0.5 (for example, by dividing by 255).
@@ -64,7 +64,7 @@ model:
     standardization as item #12 and preprocessing consistency
     as items #14-#15. #observation
     [Slavv 2017 - 37 Reasons](https://blog.slavv.com/37-reasons-why-your-neural-network-is-not-working-4020854bd607)
-    [evidence](evidence/slavv_37_reasons_nn.md#L122-L132)
+    [evidence](sources/full/training/slavv_37_reasons_nn.md#L122-L132)
     > **12. Standardize the features.**
     > Did you standardize your input to have zero mean and unit variance?
     > 13. Do you have too much data augmentation?
@@ -91,7 +91,7 @@ model:
 (1) [CS231n Overfit]: CS231n lists overfitting a tiny subset as the
     most important sanity check before full training. #observation
     [CS231n Neural Networks 3](https://cs231n.github.io/neural-networks-3/)
-    [evidence](evidence/cs231n_neural_networks_3.md#L87-L89)
+    [evidence](sources/unchecked/course-material/cs231n_neural_networks_3.md#L87-L89)
     > **Overfit a tiny subset of data**. Lastly and most importantly, before
     > training on the full dataset try to train on a tiny portion (e.g. 20
     > examples) of your data and make sure you can achieve zero cost. For this
@@ -103,7 +103,7 @@ model:
 (2) [FSDL Overfit]: FSDL positions single-batch overfitting as the
     step immediately after getting the model to run. #observation
     [FSDL Spring 2021 Lecture 7](https://fullstackdeeplearning.com/)
-    [evidence](evidence/fsdl_spring2021_lecture7.md#L433-L451)
+    [evidence](sources/unchecked/course-material/fsdl_spring2021_lecture7.md#L433-L451)
     > After getting your model to run, the next thing you need to do is to
     > **overfit a single batch of data**. This is a heuristic that can catch
     > an absurd number of bugs. This really means that you want to drive your
@@ -116,7 +116,7 @@ model:
 (3) [Goodfellow Overfit]: Goodfellow et al. state that inability to
     fit a single example indicates a software defect. #observation
     [Goodfellow et al. Deep Learning Ch11](https://www.deeplearningbook.org/)
-    [evidence](evidence/goodfellow_ch11_practical_methodology.md#L218)
+    [evidence](sources/unchecked/course-material/goodfellow_ch11_practical_methodology.md#L218)
     > Fit a tiny dataset: If you have high error on the training set,
     > determine whether it is due to genuine underfitting or due to a
     > software defect. **Usually even small models can be guaranteed to be
@@ -140,7 +140,7 @@ model:
 (1) [Jones Bug]: Andy Jones argues that RL practitioners are reluctant
     to admit bugs, but bugs are the most common cause of failure. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L174-L182)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L174-L182)
     > When their RL implementation doesn't work, people are often keen to
     > either (a) adjust their network architecture or (b) adjust their
     > hyperparameters. On the other hand, they're reluctant to say they've
@@ -153,7 +153,7 @@ model:
 (2) [Goodfellow Bug Mask]: Goodfellow et al. warn that neural net
     components can adapt to compensate for bugs, masking them. #observation
     [Goodfellow et al. Deep Learning Ch11](https://www.deeplearningbook.org/)
-    [evidence](evidence/goodfellow_ch11_practical_methodology.md#L194-L206)
+    [evidence](sources/unchecked/course-material/goodfellow_ch11_practical_methodology.md#L194-L206)
     > When a machine learning system performs poorly, it is usually difficult
     > to tell whether the poor performance is intrinsic to the algorithm
     > itself or whether there is a bug in the implementation of the
@@ -167,7 +167,7 @@ model:
     don't localize errors and are therefore a red herring for
     debugging. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L184-L188)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L184-L188)
     > When someone's RL implementation isn't working, they *luuuuuurv* to
     > copy-paste a screenshot of their loss curve to you. The problem with
     > using the loss curve as an indicator of correctness is somewhat that
@@ -194,7 +194,7 @@ model:
     algorithms on 7 MuJoCo tasks were actually the same algorithm
     with different random seeds. #observation
     [Schulman 2017 Bootcamp Talk](https://www.youtube.com/watch?v=8EcdaCk9KaQ)
-    [evidence](evidence/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L377-L412)
+    [evidence](sources/unchecked/reinforcement-learning/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L377-L412)
     > you can see seven different tasks these are the Jim Moo Joko tasks
     > like half cheetah and hopper and so on and you have three different
     > algorithms here the red one the green one and the blue one... but as
@@ -210,7 +210,7 @@ model:
     with different seeds produce statistically different learning
     curves on standard benchmarks. #observation
     [Henderson et al. 2018 - Deep RL That Matters](https://arxiv.org/abs/1709.06560)
-    [evidence](evidence/henderson_2018_deep_rl_matters.md#L233-L235)
+    [evidence](sources/unchecked/reinforcement-learning/henderson_2018_deep_rl_matters.md#L233-L235)
     > We perform 10 experiment trials, for the same hyperparameter
     > configuration, only varying the random seed across all 10 trials. We
     > then split the trials into two sets of 5 and average these two
@@ -225,7 +225,7 @@ model:
     across 10 seeds with identical hyperparameters, and notes
     that this would be considered a bug in supervised learning. #observation
     [Alex Irpan - RL Hard](https://www.alexirpan.com/2018/02/14/rl-hard.html)
-    [evidence](evidence/alexirpan_rl_hard.md#L651-L678)
+    [evidence](sources/unchecked/reinforcement-learning/alexirpan_rl_hard.md#L651-L678)
     > Here is a plot of performance, after I fixed all the bugs. Each line
     > is the reward curve from one of 10 independent runs. Same
     > hyperparameters, the only difference is the random seed. **Seven of
@@ -254,7 +254,7 @@ model:
     cause noise to overwhelm signal, citing his own TRPO debugging
     experience needing 100K timesteps per batch. #observation
     [Schulman 2017 Bootcamp Talk](https://www.youtube.com/watch?v=8EcdaCk9KaQ)
-    [evidence](evidence/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L279-L307)
+    [evidence](sources/unchecked/reinforcement-learning/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L279-L307)
     > sometimes you should use more samples than you think you're going
     > to need because usually things just work better when you have more
     > samples almost always... if you want to just get something working at
@@ -265,7 +265,7 @@ model:
 (2) [Schulman Batch Slides]: Schulman's slides give specific batch
     size numbers for TRPO and DQN on Atari. #observation
     [Schulman 2016 Slides](http://joschu.net/docs/nuts-and-bolts.pdf)
-    [evidence](evidence/joschu_nuts_and_bolts.md#L61-L72)
+    [evidence](sources/unchecked/reinforcement-learning/joschu_nuts_and_bolts.md#L61-L72)
     > Run with More Samples Than Expected. **Early in tuning process, may
     > need huge number of samples.** Don't be deterred by published work.
     > Examples: TRPO on Atari: 100K timesteps per batch for KL=0.01.
@@ -275,7 +275,7 @@ model:
     batch size that predicts speed/efficiency tradeoffs, finding
     it grows during training as gradients shrink. #observation
     [McCandlish et al. 2018](https://arxiv.org/abs/1812.06162)
-    [evidence](evidence/mccandlish_2018_large_batch.md#L180-L196)
+    [evidence](sources/unchecked/training/mccandlish_2018_large_batch.md#L180-L196)
     > Equation 2.7 nevertheless predicts the dependence of training speed
     > on batch size remarkably well, even for full training runs that range
     > over many points in the loss landscape. **By averaging Equation 2.7
@@ -299,7 +299,7 @@ model:
     changes the agent's 'will to live' -- how long it wants to
     survive -- thereby changing the problem. #observation
     [Schulman 2017 Bootcamp Talk](https://www.youtube.com/watch?v=8EcdaCk9KaQ)
-    [evidence](evidence/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L513-L519)
+    [evidence](sources/unchecked/reinforcement-learning/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L513-L519)
     > for the rewards I'd recommend rescaling it but not shifting them
     > because **that affects the agents will to live so if you shift the
     > mean reward that'll affect whether how long it wants to survive
@@ -309,7 +309,7 @@ model:
     most common issue for RL newbies, and warns against adaptive
     reward scaling as extra nonstationarity. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L115-L119)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L115-L119)
     > The single most common issue for newbies writing custom RL
     > implementations is that the targets arriving at their neural net
     > aren't [-1, +1]. Actually, anything [-.1, +.1]ish to [-10, +10]ish
@@ -323,7 +323,7 @@ model:
     rewards by a scalar causes significant performance differences
     in DDPG, with inconsistent effects across environments. #observation
     [Henderson et al. 2018 - Deep RL That Matters](https://arxiv.org/abs/1709.06560)
-    [evidence](evidence/henderson_2018_deep_rl_matters.md#L181)
+    [evidence](sources/unchecked/reinforcement-learning/henderson_2018_deep_rl_matters.md#L181)
     > Reward rescaling has been used in several recent works (Duan et al .
     > 2016; Gu et al . 2016) to improve results for DDPG. This involves
     > simply multiplying the rewards gen-erated from an environment by some
@@ -351,7 +351,7 @@ model:
     catastrophically self-sabotaging thing you can do' as a
     newcomer. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L153-L165)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L153-L165)
     > **If you're new to reinforcement learning, writing things from scratch
     > is the most catastrophically self-sabotaging thing you can do.** There
     > is an alluring masochism in writing things from scratch. There's
@@ -365,7 +365,7 @@ model:
     found that even small normalization bugs can hide for months,
     supporting the case for starting from reference code. #observation
     [Matthew Rahtz - Reproducing Deep RL](http://amid.fish/reproducing-deep-rl)
-    [evidence](evidence/amid_fish_reproducing_deep_rl.md#L36-L52)
+    [evidence](sources/unchecked/reinforcement-learning/amid_fish_reproducing_deep_rl.md#L36-L52)
     > reinforcement learning turned out to be a lot trickier than expected.
     > A big part of it is that right now, reinforcement learning is really
     > sensitive. There are a lot of details to get just right, and **if you
@@ -389,7 +389,7 @@ model:
 (1) [Jones Anomaly]: Jones recommends chasing anomalies immediately,
     calling it 'one of the most powerful ways to debug'. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L101-L109)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L101-L109)
     > If you ever see a plot or a behaviour that just *seems weird*, chase
     > right after it! Do not - do *not* - just 'hope it goes away'.
     > **Chasing anomalies is one of the most powerful ways to debug your
@@ -404,7 +404,7 @@ model:
     advice, calling it 'noticing confusion' -- following confusion
     led to finding a normalization bug. #observation
     [Matthew Rahtz - Reproducing Deep RL](http://amid.fish/reproducing-deep-rl)
-    [evidence](evidence/amid_fish_reproducing_deep_rl.md#L77-L102)
+    [evidence](sources/unchecked/reinforcement-learning/amid_fish_reproducing_deep_rl.md#L77-L102)
     > A corollary is to **try and be as sensitive as possible in noticing
     > confusion**. There were a lot of points in this project where the
     > only clues came from noticing some small thing that didn't make sense.
@@ -429,7 +429,7 @@ model:
 (1) [Rahtz Log]: Rahtz recommends logging all metrics you can to
     maximize diagnostic evidence per run. #observation
     [Matthew Rahtz - Reproducing Deep RL](http://amid.fish/reproducing-deep-rl)
-    [evidence](evidence/amid_fish_reproducing_deep_rl.md#L197-L201)
+    [evidence](sources/unchecked/reinforcement-learning/amid_fish_reproducing_deep_rl.md#L197-L201)
     > First, adopting an attitude of **log all the metrics you can** to
     > maximise the amount of evidence you gather on each run. There are
     > obvious metrics like training/validation accuracy, but it might also
@@ -441,7 +441,7 @@ model:
     activation and gradient statistics collected over many
     training iterations. #observation
     [Goodfellow et al. Deep Learning Ch11](https://www.deeplearningbook.org/)
-    [evidence](evidence/goodfellow_ch11_practical_methodology.md#L238)
+    [evidence](sources/unchecked/course-material/goodfellow_ch11_practical_methodology.md#L238)
     > **It is often useful to visualize statistics of neural network
     > activations and gradients, collected over a large amount of training
     > iterations.** The preactivation value of hidden units can tell us if
@@ -464,7 +464,7 @@ model:
     random search is more efficient than grid search for
     hyperparameter optimization. #observation
     [CS231n Neural Networks 3](https://cs231n.github.io/neural-networks-3/)
-    [evidence](evidence/cs231n_neural_networks_3.md#L306-L312)
+    [evidence](sources/unchecked/course-material/cs231n_neural_networks_3.md#L306-L312)
     > **Prefer random search to grid search.** As argued by Bergstra and
     > Bengio in Random Search for Hyper-Parameter Optimization, "randomly
     > chosen trials are more efficient for hyper-parameter optimization
@@ -476,7 +476,7 @@ model:
 (2) [Schulman Random]: Schulman endorses random sampling + human
     regression as his preferred HP search method. #observation
     [Schulman 2017 Bootcamp Talk](https://www.youtube.com/watch?v=8EcdaCk9KaQ)
-    [evidence](evidence/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L995-L1013)
+    [evidence](sources/unchecked/reinforcement-learning/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L995-L1013)
     > favorite hyper parameter optimization framework... I just like to
     > use the **uniform random sampling yeah that works really well I mean
     > you just run a bunch of experiments with random hyper parameters and
@@ -501,7 +501,7 @@ model:
     that progressively isolate value network, backprop, reward
     discounting, and policy errors. #observation
     [Andy Jones - RL Debugging](https://andyljones.com/posts/rl-debugging.html)
-    [evidence](evidence/andyljones_rl_debugging.md#L204-L221)
+    [evidence](sources/unchecked/reinforcement-learning/andyljones_rl_debugging.md#L204-L221)
     > Instead, construct environments that do localise errors. In a recent
     > project, I used 1. **One action, zero observation, one timestep long,
     > +1 reward every timestep**: This isolates the value network. 2. **One
@@ -532,7 +532,7 @@ model:
     carefully: dropping too fast means premature determinism,
     not dropping means no learning. #observation
     [Schulman 2017 Bootcamp Talk](https://www.youtube.com/watch?v=8EcdaCk9KaQ)
-    [evidence](evidence/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L631-L652)
+    [evidence](sources/unchecked/reinforcement-learning/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md#L631-L652)
     > look at the entropy really carefully if your entropy is going down too
     > fast that means your policy is becoming deterministic and it's not
     > going to explore anything... also if it's not going down your policy is

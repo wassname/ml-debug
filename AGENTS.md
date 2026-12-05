@@ -24,4 +24,4 @@ Quoting them is grounding data; rewording them injects assistant bias.
 <!-- PI/OpenAI -->
 - `skills/<installed-name>/SKILL.md` is the entry point for each skill.
 - Put scripts an agent runs and references or examples it reads under the skill that uses them. Put copyable templates in that skill’s `assets/`.
-- `docs/evidence/` is the source archive; `examples/` holds standalone demos; root `scripts/` is for repository-wide maintenance.
+- `docs/sources/` separates full texts, excerpts, and unchecked copies; `examples/` holds standalone demos; root `scripts/` is for repository-wide maintenance.

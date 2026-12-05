@@ -17,7 +17,7 @@ and the run-time practices (order of work, timing pilot, job label, lab report) 
 > experiment so that the opposite result would also have been visible if it were true.** A clean
 > answer to a question designed only to confirm your initial expectation is worth less than a
 > messy, honest answer to a question you set up fairly.
-> -- CS 2881 AI Safety, Homework Zero, Fall 2026 (Barak et al.), [course page](https://boazbk.github.io/mltheoryseminar/hw0-2026/) ([cache](../../../../docs/evidence/cs2881_hw0_2026.md))
+> -- CS 2881 AI Safety, Homework Zero, Fall 2026 (Barak et al.), [course page](https://boazbk.github.io/mltheoryseminar/hw0-2026/) ([cache](../../../../docs/sources/excerpts/cs2881_hw0_2026.md))
 
 ## Two modes: exploring and confirming
 
