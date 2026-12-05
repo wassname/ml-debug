@@ -273,10 +273,10 @@ Most relevant sources cached for this reference:
 - Chris Olah, [Research Taste Exercises](../../../../docs/sources/full/research-practice/olah_research_taste_exercises.md): proxy feedback, mentor ratings, research intimacy.
 - Jacob Steinhardt, [Research as a Stochastic Decision Process](../../../../docs/sources/full/research-practice/steinhardt_research_stochastic_decision_process.md): information rate, de-risking, ceilings, baselines.
 - Joshua Achiam / OpenAI Spinning Up, [cache](../../../../docs/sources/full/debugging/spinningup_researcher.md): RL apprenticeship, fair comparisons, seeds, preregistration, ablations. The page's own reading list is in that cache; the one item it sends you to that we do not cache is Rocktaschel et al., [Advice for Short-term Machine Learning Research Projects](https://rockt.github.io/2018/08/29/msc-advice.html).
-- Matthew Rahtz, [Lessons Learned Reproducing a Deep RL Paper](../../../../docs/sources/unchecked/reinforcement-learning/amid_fish_reproducing_deep_rl.md): confusion, long iteration times, think more before expensive runs.
-- Henderson et al., [Deep Reinforcement Learning that Matters](../../../../docs/sources/unchecked/reinforcement-learning/henderson_2018_deep_rl_matters.md): seed variance, implementation differences, reproducibility reporting.
-- John Schulman, [Nuts and Bolts of Deep RL Research](../../../../docs/sources/unchecked/reinforcement-learning/joschu_nuts_and_bolts.md): small test problems, health indicators, multiple seeds, ablations.
-- Alex Irpan, [Deep Reinforcement Learning Doesn't Work Yet](../../../../docs/sources/unchecked/reinforcement-learning/alexirpan_rl_hard.md): realistic expectations, sample inefficiency, seed variance.
+- Matthew Rahtz, [Lessons Learned Reproducing a Deep RL Paper](../../../../docs/sources/full/reinforcement-learning/amid_fish_reproducing_deep_rl.md): confusion, long iteration times, think more before expensive runs.
+- Henderson et al., [Deep Reinforcement Learning that Matters](../../../../docs/sources/full/reinforcement-learning/henderson_2018_deep_rl_matters.md): seed variance, implementation differences, reproducibility reporting.
+- John Schulman, [Nuts and Bolts of Deep RL Research](../../../../docs/sources/full/reinforcement-learning/joschu_nuts_and_bolts.md): small test problems, health indicators, multiple seeds, ablations.
+- Alex Irpan, [Deep Reinforcement Learning Doesn't Work Yet](../../../../docs/sources/full/reinforcement-learning/alexirpan_rl_hard.md): realistic expectations, sample inefficiency, seed variance.
 
 Less central but useful:
 
@@ -294,8 +294,8 @@ Less central but useful:
 [^olah-taste]: Chris Olah, "Research Taste Exercises" (2021-01-09) - https://colah.github.io/notes/taste/ ([cache](../../../../docs/sources/full/research-practice/olah_research_taste_exercises.md)).
 [^steinhardt]: Jacob Steinhardt, "Research as a Stochastic Decision Process" - https://cs.stanford.edu/~jsteinhardt/ResearchasaStochasticDecisionProcess.html ([cache](../../../../docs/sources/full/research-practice/steinhardt_research_stochastic_decision_process.md)).
 [^spinningup]: Joshua Achiam, "Spinning Up as a Deep RL Researcher" (OpenAI, 2018-10-13) - https://spinningup.openai.com/en/latest/spinningup/spinningup.html ([cache](../../../../docs/sources/full/debugging/spinningup_researcher.md)).
-[^rahtz]: Matthew Rahtz, "Lessons Learned Reproducing a Deep Reinforcement Learning Paper" (2018) - http://amid.fish/reproducing-deep-rl ([cache](../../../../docs/sources/unchecked/reinforcement-learning/amid_fish_reproducing_deep_rl.md)).
-[^henderson]: Henderson et al., "Deep Reinforcement Learning that Matters" (AAAI 2018) - https://arxiv.org/pdf/1709.06560 ([cache](../../../../docs/sources/unchecked/reinforcement-learning/henderson_2018_deep_rl_matters.md)).
-[^schulman]: John Schulman, "Nuts and Bolts of Deep RL Research" (2016) - http://joschu.net/docs/nuts-and-bolts.pdf ([cache](../../../../docs/sources/unchecked/reinforcement-learning/joschu_nuts_and_bolts.md)).
+[^rahtz]: Matthew Rahtz, "Lessons Learned Reproducing a Deep Reinforcement Learning Paper" (2018) - http://amid.fish/reproducing-deep-rl ([cache](../../../../docs/sources/full/reinforcement-learning/amid_fish_reproducing_deep_rl.md)).
+[^henderson]: Henderson et al., "Deep Reinforcement Learning that Matters" (AAAI 2018) - https://arxiv.org/pdf/1709.06560 ([cache](../../../../docs/sources/full/reinforcement-learning/henderson_2018_deep_rl_matters.md)).
+[^schulman]: John Schulman, "Nuts and Bolts of Deep RL Research" (2016) - http://joschu.net/docs/nuts-and-bolts.pdf ([cache](../../../../docs/sources/full/reinforcement-learning/joschu_nuts_and_bolts.md)).
 [^jiao]: Jo Jiao, "Research Lessons I Learned at MATS & Redwood" (LessWrong, 2026-10-12) - https://www.lesswrong.com/posts/Q4rcvgjbgjTwmn8Xa/research-lessons-i-learned-at-mats-and-redwood
-[^irpan]: Alex Irpan, "Deep Reinforcement Learning Doesn't Work Yet" (2018) - https://www.alexirpan.com/2018/02/14/rl-hard.html ([cache](../../../../docs/sources/unchecked/reinforcement-learning/alexirpan_rl_hard.md)).
+[^irpan]: Alex Irpan, "Deep Reinforcement Learning Doesn't Work Yet" (2018) - https://www.alexirpan.com/2018/02/14/rl-hard.html ([cache](../../../../docs/sources/full/reinforcement-learning/alexirpan_rl_hard.md)).

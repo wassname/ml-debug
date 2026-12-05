@@ -1,4 +1,4 @@
-# Debugging: The 9 Indispensable Rules
+# Debugging: The 9 Indispensable Rules — Chapter 1: Introduction
 
 David J. Agans
 

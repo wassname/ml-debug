@@ -221,7 +221,7 @@ for conf, pred, true, idx in errors[:10]:
 # Inspect the actual inputs for these indices. Pattern = systematic bug.
 ```
 
-**Parameter-update ratio check** [adapted from Karpathy nn-zero-to-hero Lec 4; evidence: karpathy_nn_zero_to_hero_lec4_diagnostics.md]
+**Parameter-update ratio check** (adapted from [Karpathy's notebook](../../../../docs/sources/full/training/karpathy_nn_zero_to_hero_lec4_diagnostics.md); see the [reading notes](source_notes.md))
 ```python
 ud = []
 parameters_before = {

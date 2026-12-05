@@ -277,7 +277,7 @@ ConFIG and UPGrad are both reasonable candidates when the losses cannot be repla
 > When the PINN fails on hard PDE regimes (high convection coefficient, strong reaction), don't start there. Start with easy parameters (small coefficient), train to convergence, then warm-start and increase to the target regime. 1-2 orders of magnitude improvement over naive training.
 > "The curriculum training approach achieves significantly better errors, as well as lower variance in the error." (From Figure E.2 showing 10 seeds)
 > Source: https://arxiv.org/pdf/2109.01050, Sections 5.1 and Figure 4
-> Evidence: [Krishnapriyan et al.](../../docs/sources/unchecked/pinn/krishnapriyan2021_failure_modes.md)
+> Evidence: [Krishnapriyan et al.](../../docs/sources/full/papers/pinn/krishnapriyan2021_failure_modes.md)
 
 **6. Sequence-to-sequence (time-marching)** (Krishnapriyan et al. 2021, credence ~75%):
 > For time-dependent PDEs: train on a short time window, predict next state, step forward. Don't train on full space-time at once. "Posing the problem as seq2seq learning results in significantly lower error. The difference is particularly striking for reaction and reaction-diffusion cases, where seq2seq decreases error by almost two orders of magnitude."
@@ -290,7 +290,7 @@ ConFIG and UPGrad are both reasonable candidates when the losses cannot be repla
 > Fix: weight each temporal residual point by wi = exp(-epsilon * sum_j<i R_j(theta)), where R_j is the accumulated residual before time i. This forces earlier times to converge first before the loss "turns on" at later times.
 > "10-100x improvements in accuracy compared to competing approaches. First time PINNs succeeded on chaotic Lorenz, Kuramoto-Sivashinsky, and 2D Navier-Stokes in turbulent regime."
 > Source: https://arxiv.org/pdf/2203.07404, Abstract and Section 3
-> Evidence: [Wang et al., causal training](../../docs/sources/unchecked/pinn/wang2022_causal_training.md)
+> Evidence: [Wang et al., causal training](../../docs/sources/full/papers/pinn/wang2022_causal_training.md)
 > Key difference from seq2seq/curriculum: causal weighting works within a single continuous training, without requiring separate time windows or changing the PDE coefficients. Can be combined with seq2seq for further gains.
 > Sensitivity: epsilon controls the steepness of the causal weights. Too small = residuals at later times turn on too early. Too large = training stalls on early time steps. Anneal epsilon during training.
 
@@ -299,7 +299,7 @@ ConFIG and UPGrad are both reasonable candidates when the losses cannot be repla
 > "We eliminate modeling error associated with the satisfaction of boundary conditions. The sole contribution to the loss function is from the residual error at interior collocation points."
 > "The proposed approach consistently outperforms a standard PINN-based collocation method."
 > Source: https://arxiv.org/pdf/2104.08426, Abstract and Section 1
-> Evidence: [Sukumar and Srivastava](../../docs/sources/unchecked/pinn/sukumar2022_exact_bc_distance.md)
+> Evidence: [Sukumar and Srivastava](../../docs/sources/full/papers/pinn/sukumar2022_exact_bc_distance.md)
 > Domain-specific failure modes and hard BC examples: see [references/heat_exchanger.md](references/heat_exchanger.md).
 
 ---
@@ -451,7 +451,7 @@ network, a simulator's sensitivities, measured slopes. The equation-residual sec
 apply to the optimisation; what differs is that the derivative now has labels, with their own noise,
 units and coverage. Source: Czarnecki et al. 2017, "Sobolev Training for Neural Networks", NeurIPS,
 https://arxiv.org/abs/1706.04859; full text in
-[Czarnecki et al., *Sobolev Training*](../../docs/sources/unchecked/pinn/czarnecki2017_sobolev_training.md).
+[Czarnecki et al., *Sobolev Training*](../../docs/sources/full/papers/pinn/czarnecki2017_sobolev_training.md).
 Line-break hyphens of the PDF are removed in the quotations.
 
 **What it is, and the cheap form with random projections** (Section 2):

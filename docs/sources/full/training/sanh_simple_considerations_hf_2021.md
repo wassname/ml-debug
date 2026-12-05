@@ -4,9 +4,7 @@
 **URL:** https://huggingface.co/blog/simple-considerations
 **Author:** Victor Sanh (Hugging Face research scientist, author of DistilBERT)
 **Fetched-via:** raw post markdown from https://raw.githubusercontent.com/huggingface/blog/main/simple-considerations.md, 2026-08-15. r.jina.ai returns HTTP 403 for huggingface.co and markitdown returns the page buried in HF site chrome. (CLAUDE agent)
-**Fetch-status:** full post text. Supersedes the earlier quote-and-bullet excerpt. The skill-authored survey of the post's outbound links is kept at the end. (CLAUDE agent)
-
-Why it matters here: a practitioner restatement of the Karpathy recipe, plus tokenizer-output checking and a list of the implementation errors that bite most often.
+**Fetch-status:** full post text. Supersedes the earlier quote-and-bullet excerpt. (CLAUDE agent)
 
 ---
 
@@ -105,13 +103,3 @@ A few related pointers to complete your reading:
 *   [Checklist for debugging neural networks](https://towardsdatascience.com/checklist-for-debugging-neural-networks-d8b2a9434f21) from Cecelia Shao
 *   [How to unit test machine learning code](https://medium.com/@keeper6928/how-to-unit-test-machine-learning-code-57cf6fd81765) from Chase Roberts
 *   [A recipe for Training Neural Networks](http://karpathy.github.io/2019/04/25/recipe/) from Andrej Karpathy
-
----
-
-# Skill-authored appendix: the outbound links in this post
-
-- **Cecelia Shao, "Checklist for Debugging Neural Networks"** (2019, KDnuggets/Towards Data Science): 5-section checklist (start simple, confirm loss, check intermediate outputs, diagnose parameters, track work). Thin; largely overlaps with Karpathy recipe and Slavv. Not captured separately -- see those sources instead.
-- **Chase Roberts, "How to unit test machine learning code"** (2017, Medium, 4 min): Focuses on software unit testing practices applied to ML models -- testing gradient flow, output shapes, that outputs change when weights change. Spawned `mltest` library. Not a full debugging guide. Main insight: "The code never crashes, the loss still goes down, it just converges to poor results."
-- **Joel Grus, "Reproducibility in ML as engineering best practices"** (ICLR 2019, 82 slides): A software engineering / reproducibility talk, not a debugging guide. Core: reproducibility forces good SE practices (source control, unit tests, code reviews, config files, Docker). Key quote: "The best time to find mistakes is before you run your experiments." Unit test template: tiny known dataset → check model runs → check output shape → check output has reasonable values. All already covered in SKILL.md.
-- **Grus + Gardner + Neumann, "Writing Code for NLP Research"** (EMNLP 2018 tutorial): Research code organization, not a debugging guide. Mostly about frameworks, prototyping workflow, AllenNLP architecture. One specific bug worth noting: Adam + sparse embedding gradients -- "Embeddings have sparse gradients (only some embeddings are updated), but the momentum coefficients from Adam are calculated for the whole embedding every time" -- gradient appears 2 orders of magnitude different. Fix: use sparse-aware Adam. Minimal testing advice: test data processing + simple model tests on small fixtures; "makes sure data processing works consistently, tensor operations run, gradients are non-zero."
-- **A recipe for Training Neural Networks** -- Karpathy (captured in full: karpathy_recipe_training_nn_2019.md)
