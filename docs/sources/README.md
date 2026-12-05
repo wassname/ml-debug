@@ -33,7 +33,7 @@ For LLM-based evaluation, start with [judge guidance](../../skills/ml-debug/refe
 - [Andrew Ng, *Machine Learning Yearning*](full/ng_ml_yearning_error_analysis.md): categorize real errors before deciding what to improve.
 - [Vincent Warmerdam, *Bad Labels*](full/debugging/koaning_bad_labels.md): inspect label errors, including validation labels.
 - [Michael Lones, *How to avoid machine learning pitfalls*](full/papers/lones_2021_ml_pitfalls.md) and [Pedro Domingos, *A Few Useful Things to Know about Machine Learning*](full/papers/domingos_2012_few_useful_things.md): experimental design, overfitting, contamination, and common methodological errors.
-- [Evan Miller, *Adding Error Bars to Evals*](excerpts/miller_2024_error_bars_evals.md): repeat draws, paired comparisons, and sources of evaluation uncertainty. PDF-derived equations need checking against the original.
+- [Evan Miller, *Adding Error Bars to Evals*](full/papers/miller_2024_error_bars_evals.md): [resampling](full/papers/miller_2024_error_bars_evals.md#31-resampling), [sampling temperature](full/papers/miller_2024_error_bars_evals.md#33-dont-touch-the-thermostat), [paired comparisons](full/papers/miller_2024_error_bars_evals.md#42-paired-analysis), and [power analysis](full/papers/miller_2024_error_bars_evals.md#5-power-analysis).
 - [LLM judge biases](excerpts/llm_judge_biases.md): mixed paper excerpts and practitioner notes on position, verbosity, self-preference, and related biases. Read its provenance warning; it is not one primary source. More recent source discussion is in the [judge literature review](../../skills/ml-debug/references/judges/llm_judge_litreview.md).
 - [Gwern, *The Neural Net Tank Legend*](full/debugging/gwern_tank.md): a warning about appealing shortcut-learning stories whose historical evidence is weak.
 
@@ -46,7 +46,7 @@ Use [ml-debug-rl](../../skills/ml-debug-rl/SKILL.md) for probe environments, pol
 - John Schulman, *Nuts and Bolts of Deep RL Research*: [2017 Bootcamp full talk transcript](full/talks/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md), [December 2016 slides](full/reinforcement-learning/joschu_nuts_and_bolts.md), and [Falcon's notes](full/project-readmes/williamfalcon_deeprl_hacks.md).
 - [Henderson et al., *Deep Reinforcement Learning that Matters*](full/reinforcement-learning/henderson_2018_deep_rl_matters.md) and [Alex Irpan, *Deep Reinforcement Learning Doesn't Work Yet*](full/reinforcement-learning/alexirpan_rl_hard.md): seeds, implementation sensitivity, and limits on interpreting failed runs.
 - [Huang et al., *The 37 Implementation Details of PPO*](full/training/cleanrl_37_ppo_details.md): implementation details linked to reference code.
-- Practitioner discussions: [debugging tips](full/discussions/reddit_rl_debugging_tips_9sh77q.md), [practical tips](excerpts/reddit_rl_practical_tips_7s8px9.md), and [roadblocks](full/discussions/reddit_rl_roadblocks_bzg3l2.md). These are community reports, not controlled studies. Other Reddit files collect talk/resource discussions.
+- Practitioner discussions: [debugging tips](full/discussions/reddit_rl_debugging_tips_9sh77q.md), [practical tips](full/discussions/reddit_rl_practical_tips_7s8px9.md), and [roadblocks](full/discussions/reddit_rl_roadblocks_bzg3l2.md). These are community reports, not controlled studies. Other Reddit files collect talk/resource discussions.
 
 ## Transformers, fine-tuning, and steering
 
