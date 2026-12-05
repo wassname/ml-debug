@@ -17,5 +17,11 @@ Quoting them is grounding data; rewording them injects assistant bias.
   block preserves the author's reasoning.
 - Put lower-relevance sources in "See also" rather than forcing a synthetic
   narrative around them.
-- In `SKILL.md`, link to reference docs like `references/research_taste.md` instead
-  of copying a long assistant-written summary.
+- In `SKILL.md`, link to focused references instead of copying a long assistant-written summary.
+
+## Where files go
+
+<!-- PI/OpenAI -->
+- `skills/<installed-name>/SKILL.md` is the entry point for each skill.
+- Put scripts an agent runs and references or examples it reads under the skill that uses them. Put copyable templates in that skill’s `assets/`.
+- `docs/evidence/` is the source archive; `examples/` holds standalone demos; root `scripts/` is for repository-wide maintenance.

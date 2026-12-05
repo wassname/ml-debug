@@ -8,16 +8,16 @@ description: "Choose and debug end-to-end ML experiments until a method works. A
 1. [Clarify](#clarify) the goal and budget. Ask questions that could change the experiment. Show a mock result and revise it until the user agrees it would count as success.
 2. **While** a promising attempt fits the remaining budget:
    1. [Brainstorm](#brainstorm) methods that could produce the approved result. Choose the most promising one.
-   2. Write one named training script with the evaluation, examples, probes and diagnostic metrics inside it. Use [ml-debug-logging](../logging/SKILL.md) to write `run.md`; do not launch separate checks.
+   2. Write one named training script with the evaluation, examples, probes and diagnostic metrics inside it. Use [ml-debug-logging](../ml-debug-logging/SKILL.md) to write `run.md`; do not launch separate checks.
    3. **While** this method has a promising attempt within budget:
       1. Choose the run size: **10 minutes to 2 hours**, including evaluation. Strongly prefer 10 minutes if a subset or simpler formulation still informs the next decision, even if noisier. Two hours allows up to 12 shorter attempts, each informed by the last. Go longer only if you expect more progress.
       2. Record predictions beside their metrics: `SHOULD [basis]:` or `TODO validate:`. **If** the design is new or materially changed and the run is expensive, [Review](#review) the design before launch. For a cheap run, just run it.
       3. Run the script. Read actual outputs before scores. Update your beliefs against the predictions.
       4. **If** the result appears to meet the goal, [Review](#review) the evidence with a fresh subagent from another model family. If the evidence holds, [Report](#report) the result beside the mock-up, check with the user, and **return**.
-      5. Otherwise, [diagnose](../SKILL.md#the-steps) the failure from the saved records. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
+      5. Otherwise, [diagnose](../ml-debug/SKILL.md#the-steps) the failure from the saved records. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
 3. [Report](#report) what the evidence shows and why no useful attempt fits the remaining budget.
 
-For run selection, see [Bayesian experimental design](../references/research_taste.md#bayesian-experimental-design); for inline steering measurements, see [causal screens](references/causal-screens.md).
+For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design); for inline steering measurements, see [causal screens](references/causal-screens.md).
 
 ## Appendix: how to do each step
 

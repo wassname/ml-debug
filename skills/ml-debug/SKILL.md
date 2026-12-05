@@ -13,15 +13,16 @@ Start with the skill that answers your question.
 
 | Task | Skill |
 |---|---|
-| Set up a research repo, including its smoke test | [ml-debug-setup](setup/SKILL.md) |
-| Write or change the script that produces `run.md` | [ml-debug-logging](logging/SKILL.md) |
+| Set up a research repo, including its smoke test | [ml-debug-setup](../ml-debug-setup/SKILL.md) |
+| Write or change the script that produces `run.md` | [ml-debug-logging](../ml-debug-logging/SKILL.md) |
 | Inspect new data, plan a run, diagnose it, or decide what to try next | `ml-debug`: [use the situation table below](#what-to-do-now) |
-| Scout, debug, and iterate an exploratory run toward the real goal | [ml-debug-scout](scout/SKILL.md) |
-| Verify a finished run’s headline number from the records that produced it | [ml-debug-audit](audit/SKILL.md) |
-| Record a result, belief update, or decision in `RESEARCH_JOURNAL.md` | [ml-debug-journal](journal/SKILL.md) |
-| Check an RL environment or reward, or diagnose a loss on a model’s derivatives | [ml-debug-rl](rl/SKILL.md) for reinforcement learning; [ml-debug-pinn](pinn/SKILL.md) for derivative losses |
+| Scout, debug, and iterate an exploratory run toward the real goal | [ml-debug-scout](../ml-debug-scout/SKILL.md) |
+| Verify a finished run’s headline number from the records that produced it | [ml-debug-audit](../ml-debug-audit/SKILL.md) |
+| Record a result, belief update, or decision in `RESEARCH_JOURNAL.md` | [ml-debug-journal](../ml-debug-journal/SKILL.md) |
+| Check an RL environment or reward, or diagnose a loss on a model’s derivatives | [ml-debug-rl](../ml-debug-rl/SKILL.md) for reinforcement learning; [ml-debug-pinn](../ml-debug-pinn/SKILL.md) for derivative losses |
 
 For a task covered by another skill, follow its instructions directly. The steps and reply format below are for `ml-debug` itself.
+If installed as a symlink, run `realpath` on this `SKILL.md` before following links back to the repository’s README or source archive.
 <!-- PI/OpenAI: task-based entry to the toolkit. -->
 
 ## What to do now
@@ -41,7 +42,7 @@ When working on a run or new data, find your situation and do its steps.
 | when | steps, in order |
 |---|---|
 | data you have not read yourself | LOOK |
-| about to queue a run | PREDICT; when exploring, use the [scout loop](scout/SKILL.md) and record the prediction once |
+| about to queue a run | PREDICT; when exploring, use the [scout loop](../ml-debug-scout/SKILL.md) and record the prediction once |
 | about to queue an expensive run with a new or materially changed design | PREDICT, FRESH EYES before launch; for a cheap exploratory run, skip the design review and run it |
 | a run finished or crashed | LOOK, NULL, CAUSES |
 | two consecutive runs without improvement | LOOK, NULL, CAUSES, REFERENCE, FRESH EYES |
@@ -56,7 +57,7 @@ If more than one row applies, do the steps of each. Report each step in the bloc
 
 > The first step to training a neural net is to not touch any neural net code at all and instead begin by thoroughly inspecting your data. -- Karpathy
 
-Run `scripts/look.py` (in this skill's directory) on the run directory, or on the data and log
+Run [scripts/look.py](scripts/look.py) (in this skill's directory) on the run directory, or on the data and log
 files, before any other step. It draws the records at random and prints the seed, so the sample is
 not your selection.
 
@@ -80,12 +81,12 @@ changed first.
 
 #### Preregistration: target, proxy, and belief updates
 
-1. Before a method works, follow the [scout loop](scout/SKILL.md). Once it works, use [matched comparisons](references/sweeps.md) only if the user wants confirmation.
+1. Before a method works, follow the [scout loop](../ml-debug-scout/SKILL.md). Once it works, use [matched comparisons](references/research/sweeps.md) only if the user wants confirmation.
 2. In `run.md`, name the target behavior, what you measure, and a control that would expose a misleading score. For example, could repeating a keyword fool the judge?
 3. Record your current belief, what observations would raise or lower it, and what you would do next. Put each expected observation beside its measurement in the training script's log.
 <!-- PI/OpenAI: the scout loop owns the exploratory procedure. -->
 
-For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/diagnostics.md#screening-candidate-control-signals-with-gradients).
+For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/debugging/diagnostics.md#screening-candidate-control-signals-with-gradients).
 
 
 ### NULL
@@ -156,7 +157,7 @@ the tested mechanism. Add a logged metric for each point you accept.
 
 ## Run-time practices
 
-See [references/running.md](references/running.md) for the order of work.
+See [references/running.md](references/research/running.md) for the order of work.
 
 - Timing estimate in the job label (prior run or confirmation pilot): `50 steps in 5.5 s = 0.11 s/step; 5,000 steps = 9.2 min`.
 - Job label: `why: unsure whether the answer-only loss mask raises exact match vs job 37; resolve:
@@ -168,7 +169,7 @@ See [references/running.md](references/running.md) for the order of work.
   `TODO validate (60%): exact match is higher with the answer-only mask`. Your stated expectations are wrong more often than you estimate, so
   do not write `SHOULD` without a basis and do not predict a number without a derivation.
 - Lab report: one journal entry per run that changes a belief, in the format of
-  [journal/SKILL.md](journal/SKILL.md) (`ml-debug-journal`). [Example](examples/toolkit/lab_report.md).
+  [ml-debug-journal](../ml-debug-journal/SKILL.md). [Example](../ml-debug-journal/references/lab_report.md).
 
 ## Rules
 
@@ -185,14 +186,14 @@ See [references/running.md](references/running.md) for the order of work.
 
 | read | when |
 |---|---|
-| [references/exercises.md](references/exercises.md) | A step gives a result you cannot explain. For a complete audit, use [audit/SKILL.md](audit/SKILL.md). PREDICT is ex A and B, NULL is G and H, CAUSES is C, I and J, REFERENCE is E, FRESH EYES is F. |
-| [references/research_loop.md](references/research_loop.md) | Runs of an hour or more, a novel method, or an overnight agent: the two modes, choosing experiments, turning evidence into a decision, `MENTAL_MODEL.md`. |
-| [PLAYBOOK.md](PLAYBOOK.md) | Mental models, component isolation, baseline ladder, what to log, symptom tables. |
-| [references/diagnostics.md](references/diagnostics.md), [references/static_analysis.md](references/static_analysis.md) | Initial loss, overfit one batch, gradient flow, NaN hooks, leakage tracer; grep patterns for silent bugs. |
-| [references/engineering_lit_review.md](references/engineering_lit_review.md) | Before you copy a method from a paper, or when it works for the authors and not for you: papers as markdown, vendored code, `jargon.md`, and the implementation details that papers omit. |
-| [references/sweeps.md](references/sweeps.md) | Confirming mode: paired comparison and cross-seed reliability. |
-| [references/llm_judges.md](references/llm_judges.md) | Before you report any LLM-judged number. Papers: [llm_judge_litreview.md](references/llm_judge_litreview.md). Choosing or configuring a judge: [llm_judge_notes.md](references/llm_judge_notes.md), including [many cheap questions plus one larger-model review](references/llm_judge_notes.md#combining-jev-questions-with-one-larger-model-review). |
-| [metric_stuck.md](references/metric_stuck.md), [loss_surface.md](references/loss_surface.md), [time_series.md](references/time_series.md), [transformers.md](references/transformers.md), [research_taste.md](references/research_taste.md), [checklist.md](references/checklist.md) | By symptom or domain. `transformers.md` lists known-good LoRA and fine-tune configs (Axolotl, Unsloth, Tinker). |
+| [Exercises](references/research/exercises.md) | A step gives a result you cannot explain. For a complete audit, use [ml-debug-audit](../ml-debug-audit/SKILL.md). PREDICT is ex A and B, NULL is G and H, CAUSES is C, I and J, REFERENCE is E, FRESH EYES is F. |
+| [references/research_loop.md](references/research/research_loop.md) | Runs of an hour or more, a novel method, or an overnight agent: the two modes, choosing experiments, turning evidence into a decision, `MENTAL_MODEL.md`. |
+| [Debugging playbook](references/playbook.md) | Mental models, component isolation, baseline ladder, what to log, symptom tables. |
+| [references/diagnostics.md](references/debugging/diagnostics.md), [references/static_analysis.md](references/debugging/static_analysis.md) | Initial loss, overfit one batch, gradient flow, NaN hooks, leakage tracer; grep patterns for silent bugs. |
+| [references/engineering_lit_review.md](references/research/engineering_lit_review.md) | Before you copy a method from a paper, or when it works for the authors and not for you: papers as markdown, vendored code, `jargon.md`, and the implementation details that papers omit. |
+| [references/sweeps.md](references/research/sweeps.md) | Confirming mode: paired comparison and cross-seed reliability. |
+| [references/llm_judges.md](references/judges/llm_judges.md) | Before you report any LLM-judged number. Papers: [llm_judge_litreview.md](references/judges/llm_judge_litreview.md). Choosing or configuring a judge: [llm_judge_notes.md](references/judges/llm_judge_notes.md), including [many cheap questions plus one larger-model review](references/judges/llm_judge_notes.md#combining-jev-questions-with-one-larger-model-review). |
+| [metric_stuck.md](references/debugging/metric_stuck.md), [loss_surface.md](references/debugging/loss_surface.md), [time_series.md](references/debugging/time_series.md), [transformers.md](references/debugging/transformers.md), [research_taste.md](references/research/research_taste.md), [checklist.md](references/debugging/checklist.md) | By symptom or domain. `transformers.md` lists known-good LoRA and fine-tune configs (Axolotl, Unsloth, Tinker). |
 
 ## Your reply
 
@@ -254,6 +255,6 @@ If no mistake stands out, joke about what's still untested. The cat is not evide
 ```
 <!-- PI/OpenAI: wassname asked for the cat to step back fully and voice the likely misconception or misunderstanding. -->
 
-Sources and frozen copies of every quotation: [README.md](README.md). Paragraphs signed
+Sources and frozen copies of every quotation: [README.md](../../README.md). Paragraphs signed
 "- wassname" are his. Text with a `CLAUDE:` comment is Claude's wording, with the source of the
 point stated. Curated by [wassname](https://github.com/wassname).

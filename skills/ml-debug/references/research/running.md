@@ -8,7 +8,7 @@ The run-time practices that the `ml-debug` steps use. Each section has the rule 
 Do not run 3 seeds. Do not run an ablation. Do not rerun the baseline. Do these only after the
 method works on an evaluation that you have checked.
 
-Follow [ml-debug-scout](../scout/SKILL.md) from the approved mock-up to the first working result. Check the evaluation inside each attempt: include a reference output, a null and actual sampled outputs. Show the working result to the user before confirmatory runs ([sweeps.md](sweeps.md)).
+Follow [ml-debug-scout](../../../ml-debug-scout/SKILL.md) from the approved mock-up to the first working result. Check the evaluation inside each attempt: include a reference output, a null and actual sampled outputs. Show the working result to the user before confirmatory runs ([sweeps.md](sweeps.md)).
 <!-- PI/OpenAI: route exploratory run selection to scout. -->
 
 > If it takes 5 hours to run, we might only get 4 runs a day, so we need to make them as
@@ -74,5 +74,5 @@ Then read the whole of `run.md`, not its tail, before you report (the LOOK step)
 
 One entry in `RESEARCH_JOURNAL.md` per run that changes a belief, appended at the end; a
 correction is a new entry. The format, with the competing explanations and the prediction
-written before the run, is the [ml-debug-journal](../journal/SKILL.md) skill. Full example:
-[examples/toolkit/lab_report.md](../examples/toolkit/lab_report.md).
+written before the run, is the [ml-debug-journal](../../../ml-debug-journal/SKILL.md) skill. Full example:
+[examples/toolkit/lab_report.md](../../../ml-debug-journal/references/lab_report.md).

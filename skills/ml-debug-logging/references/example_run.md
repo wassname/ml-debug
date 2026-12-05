@@ -86,6 +86,6 @@ Table: held-out exact match after 600 steps, 200 problems, seed 0. Higher is bet
 | *full-sequence loss (stored run)* | *0.445* | 0.48 |
 | *base model (floor)* | *0.215* | 2.41 |
 
-Records: [all 200 replies](records.jsonl).
+Records: `records.jsonl` (all 200 replies; example path).
 
 outputs/20260301T1140_answer_mask_s0/run.md

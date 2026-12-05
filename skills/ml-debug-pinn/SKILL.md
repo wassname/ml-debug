@@ -62,7 +62,7 @@ Do this after each run. Put the numbers in the run report, not in a side script.
    separates two causes that look the same in a combined run: the form cannot fit this term, or
    the terms compete for the same weights.
 2. For each term, the gradient norm on the weights that the terms share, and the cosine between
-   the terms' gradients, at several steps (`scripts/parts.py`, `grad_share`). A term with under 1%
+   the terms' gradients, at several steps ([`scripts/parts.py`](scripts/parts.py), `grad_share`). A term with under 1%
    of the gradient has not been tried yet.
 3. Every loss weight that changes during training, logged as a curve. A rule that balances terms
    by a slow average of their gradient norms gives a wrong weight for as long as the average lags.

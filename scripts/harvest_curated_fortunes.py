@@ -6,11 +6,11 @@ from pathlib import Path
 
 SOURCES = (
     Path("README.md"),
-    Path("SKILL.md"),
-    Path("rl/SKILL.md"),
-    Path("pinn/SKILL.md"),
-    Path("references/llm_judges.md"),
-    Path("references/llm_judge_litreview.md"),
+    Path("skills/ml-debug/SKILL.md"),
+    Path("skills/ml-debug-rl/SKILL.md"),
+    Path("skills/ml-debug-pinn/SKILL.md"),
+    Path("skills/ml-debug/references/judges/llm_judges.md"),
+    Path("skills/ml-debug/references/judges/llm_judge_litreview.md"),
 )
 
 METADATA = re.compile(r"^(Source|Evidence|Credence|Code|Implication):")

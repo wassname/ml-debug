@@ -1,7 +1,7 @@
 # Long research loops
 
 Read for runs of an hour or more, a novel method, or an agent working overnight. The steps in
-[SKILL.md](../SKILL.md) come first. Exercises (ex A to J) are in [exercises.md](exercises.md).
+[SKILL.md](../../SKILL.md) come first. Exercises (ex A to J) are in [exercises.md](exercises.md).
 
 Contents: choosing experiments, turning evidence into a decision, how ML debugging differs and how
 agents fail, what to keep in the repo (`train.py`, `run.md`, `MENTAL_MODEL.md`), language.
@@ -9,7 +9,7 @@ agents fail, what to keep in the repo (`train.py`, `run.md`, `MENTAL_MODEL.md`),
 ## The toolkit
 
 The practices that this file assumes are in three places: repository setup in
-[../setup/SKILL.md](../setup/SKILL.md), the run log in [../logging/SKILL.md](../logging/SKILL.md),
+[ml-debug-setup](../../../ml-debug-setup/SKILL.md), the run log in [ml-debug-logging](../../../ml-debug-logging/SKILL.md),
 and the run-time practices (order of work, timing pilot, job label, lab report) in
 [running.md](running.md).
 
@@ -17,7 +17,7 @@ and the run-time practices (order of work, timing pilot, job label, lab report) 
 > experiment so that the opposite result would also have been visible if it were true.** A clean
 > answer to a question designed only to confirm your initial expectation is worth less than a
 > messy, honest answer to a question you set up fairly.
-> -- CS 2881 AI Safety, Homework Zero, Fall 2026 (Barak et al.), [course page](https://boazbk.github.io/mltheoryseminar/hw0-2026/) ([cache](../docs/evidence/cs2881_hw0_2026.md))
+> -- CS 2881 AI Safety, Homework Zero, Fall 2026 (Barak et al.), [course page](https://boazbk.github.io/mltheoryseminar/hw0-2026/) ([cache](../../../../docs/evidence/cs2881_hw0_2026.md))
 
 ## Two modes: exploring and confirming
 
@@ -60,7 +60,7 @@ observations. Choose runs by the useful model updates their possible outcomes wo
 relative to GPU time and elapsed time. Include promising architecture changes; do not restrict
 the search to optimiser settings. Use rough judgments, not invented information-gain scores.
 
-Before a working base exists, select attempts with [ml-debug-scout](../scout/SKILL.md). If a probe would distinguish two explanations, log it inside an attempt that could also deliver the requested behavior. Do not schedule separate probes, sweeps or ablations.
+Before a working base exists, select attempts with [ml-debug-scout](../../../ml-debug-scout/SKILL.md). If a probe would distinguish two explanations, log it inside an attempt that could also deliver the requested behavior. Do not schedule separate probes, sweeps or ablations.
 <!-- PI/OpenAI: exploratory run selection follows scout. -->
 
 A speculative ("Hail Mary") run can be worth its cost even with low confidence of success.
@@ -109,7 +109,7 @@ automatic training gates. Keep the full checks below; use them to choose what to
 
 Write inline diagnostic expectations in `run.md`, beside the metrics and examples they interpret.
 State expectations before the run; quote important expected-versus-observed divergences afterward
-and say which belief they change. [diagnostic_statements.md](../logging/diagnostic_statements.md) distinguishes
+and say which belief they change. [diagnostic_statements.md](../../../ml-debug-logging/references/diagnostic_statements.md) distinguishes
 supported `SHOULD:` predictions from `TODO validate:` hypotheses.
 <!-- PI/OpenAI: route inline predictions to their canonical definition; CLAUDE 2026-11-15: that definition now lives in this repository. -->
 
@@ -173,7 +173,7 @@ result block: headline metric, full copyable result table, output path, and run 
 
 Keep `TODO validate:`, `FIXME:`, or `SHOULD:` beside the evidence it interprets. `SHOULD:` needs a
 mechanism, derivation, paper, or validated prior run; otherwise use `TODO validate:`
-([diagnostic_statements.md](../logging/diagnostic_statements.md) has the forms and examples). It carries a
+([diagnostic_statements.md](../../../ml-debug-logging/references/diagnostic_statements.md) has the forms and examples). It carries a
 number only after the scale exercise (ex H) has been done.
 
 For a comparative result table: first column is an index linked to source, then short metadata,

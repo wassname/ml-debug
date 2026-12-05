@@ -48,7 +48,7 @@ Decision (wassname): "<his words>". Next: job 42, `why: ...; resolve: ...`.
 -- PI/Claude
 ````
 
-A complete example: [examples/toolkit/lab_report.md](../examples/toolkit/lab_report.md).
+A complete example: [examples/toolkit/lab_report.md](references/lab_report.md).
 
 Evidence:
 

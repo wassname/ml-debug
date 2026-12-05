@@ -1,6 +1,6 @@
 # 6.2 Diagnostic code snippets
 
-Part of the [ML Debugging skill](../SKILL.md), section 6.2.
+Part of the [ML Debugging skill](../../SKILL.md), section 6.2.
 
 Here are various idea's on how to cheaply diagnose parts of your ML pipeline.
 
@@ -167,7 +167,7 @@ assert (x.grad[0, t+1:] == 0).all(), "leak: position t sees the future"
 # Run in eval mode; dropout and exotic attn kernels can add noise.
 ```
 
-**Screening candidate control signals with gradients**
+### Screening candidate control signals with gradients
 
 1. Name the supplied instruction, the unknown signal, and the later quantity used to measure its effect. If the target is *selection*, search upstream of execution: rewriting the measured activation can pass the readout test without selecting anything.
 2. Vary one command attribute in matched replays, keeping the later token IDs fixed. At each candidate's native interface capture the observed difference `delta = (donor - recipient).detach()`. On the recipient run, hook `live + gate[s] * delta` with scalar gates initially zero. Differentiate the signed later readout with respect to all gates together. The score is `grad_readout · delta`: sensitivity in a direction the model actually moved, not generic leverage. Preserve the gradient path through any intervening cache.

@@ -1,6 +1,6 @@
 # Time-series evaluation and problem properties
 
-Appendix to the [ML Debugging skill](../SKILL.md).
+Appendix to the [ML Debugging skill](../../SKILL.md).
 
 Use this for two separate questions:
 
@@ -146,12 +146,12 @@ usually more precise than saying the market personally moves against the model.
 
 ## Sources
 
-[^fpp3-predictability]: Rob J. Hyndman and George Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed., ["What can be forecast?"](https://otexts.com/fpp3/what-can-be-forecast.html) ([local book](../docs/evidence/fpp3/01-getting-started.md#11-what-can-be-forecast)). This is the authors' own organizing framework, with residential electricity demand and currency exchange rates as contrasting examples.
-[^fpp3-accuracy]: Hyndman and Athanasopoulos, ["Evaluating point forecast accuracy"](https://otexts.com/fpp3/accuracy.html) ([local book](../docs/evidence/fpp3/05-forecasters-toolbox.md#58-evaluating-point-forecast-accuracy)).
-[^fpp3-tscv]: Hyndman and Athanasopoulos, ["Time series cross-validation"](https://otexts.com/fpp3/tscv.html) ([local book](../docs/evidence/fpp3/05-forecasters-toolbox.md#510-time-series-cross-validation)).
+[^fpp3-predictability]: Rob J. Hyndman and George Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed., ["What can be forecast?"](https://otexts.com/fpp3/what-can-be-forecast.html) ([local book](../../../../docs/evidence/fpp3/01-getting-started.md#11-what-can-be-forecast)). This is the authors' own organizing framework, with residential electricity demand and currency exchange rates as contrasting examples.
+[^fpp3-accuracy]: Hyndman and Athanasopoulos, ["Evaluating point forecast accuracy"](https://otexts.com/fpp3/accuracy.html) ([local book](../../../../docs/evidence/fpp3/05-forecasters-toolbox.md#58-evaluating-point-forecast-accuracy)).
+[^fpp3-tscv]: Hyndman and Athanasopoulos, ["Time series cross-validation"](https://otexts.com/fpp3/tscv.html) ([local book](../../../../docs/evidence/fpp3/05-forecasters-toolbox.md#510-time-series-cross-validation)).
 [^cerqueira]: Vitor Cerqueira, Luis Torgo, and Igor Mozetic, ["Evaluating time series forecasting models: an empirical study on performance estimation methods"](https://arxiv.org/pdf/1905.11744), *Machine Learning* 109 (2020), 1997-2028. This is empirical evidence across real and synthetic series, not a universal proof that one split is always best.
-[^fpp3-missing]: Hyndman and Athanasopoulos, ["Dealing with outliers and missing values"](https://otexts.com/fpp3/missing-outliers.html) ([local book](../docs/evidence/fpp3/13-practical-issues.md#139-dealing-with-outliers-and-missing-values)).
-[^fpp3-stationarity]: Hyndman and Athanasopoulos, ["Stationarity and differencing"](https://otexts.com/fpp3/stationarity.html) ([local book](../docs/evidence/fpp3/09-arima-models.md#91-stationarity-and-differencing)).
-[^fpp3-long]: Hyndman and Athanasopoulos, ["Very long and very short time series"](https://otexts.com/fpp3/long-short-ts.html) ([local book](../docs/evidence/fpp3/13-practical-issues.md#137-very-long-and-very-short-time-series)).
+[^fpp3-missing]: Hyndman and Athanasopoulos, ["Dealing with outliers and missing values"](https://otexts.com/fpp3/missing-outliers.html) ([local book](../../../../docs/evidence/fpp3/13-practical-issues.md#139-dealing-with-outliers-and-missing-values)).
+[^fpp3-stationarity]: Hyndman and Athanasopoulos, ["Stationarity and differencing"](https://otexts.com/fpp3/stationarity.html) ([local book](../../../../docs/evidence/fpp3/09-arima-models.md#91-stationarity-and-differencing)).
+[^fpp3-long]: Hyndman and Athanasopoulos, ["Very long and very short time series"](https://otexts.com/fpp3/long-short-ts.html) ([local book](../../../../docs/evidence/fpp3/13-practical-issues.md#137-very-long-and-very-short-time-series)).
 [^lorenz]: Edward N. Lorenz, ["Deterministic Nonperiodic Flow"](https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2), *Journal of the Atmospheric Sciences* 20.2 (1963), 130-141. Primary paper behind the weather/chaos example; the finite-horizon interpretation is the synthesis here.
 [^rare]: Paul Embrechts, Marius Hofert, and Valerie Chavez-Demoulin, ["The Modeling of Extreme Events"](https://doi.org/10.1017/9781009299794.011), in *Risk Revealed* (Cambridge University Press, 2024). The chapter frames rare events as the target of extreme-value methods; the sparse-support implication is statistical reasoning rather than a direct quote.

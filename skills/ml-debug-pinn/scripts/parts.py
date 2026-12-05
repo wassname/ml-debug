@@ -7,7 +7,7 @@ For every new part, three questions have a mechanical answer:
 
 Each function returns rows; table() prints them as Markdown with the statement that says how to
 read them. Call them at evaluation steps and write the result into run.md beside the other numbers.
-Demo and self-test: python3 scripts/parts.py
+Demo and self-test: python3 parts.py
 """
 from __future__ import annotations
 

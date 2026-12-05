@@ -1,8 +1,8 @@
 # How to avoid machine learning pitfalls: checklist
 
-Appendix to the [ML Debugging skill](../SKILL.md).
+Appendix to the [ML Debugging skill](../../SKILL.md).
 
-This is the full do/don't list from Michael A. Lones, ["How to avoid machine learning pitfalls: a guide for academic researchers"](https://arxiv.org/pdf/2108.02497) (v5, updated annually). Read the paper for the reasoning and examples behind each item; the local evidence excerpt is [here](../docs/evidence/lones_2021_ml_pitfalls.md).
+This is the full do/don't list from Michael A. Lones, ["How to avoid machine learning pitfalls: a guide for academic researchers"](https://arxiv.org/pdf/2108.02497) (v5, updated annually). Read the paper for the reasoning and examples behind each item; the local evidence excerpt is [here](../../../../docs/evidence/lones_2021_ml_pitfalls.md).
 
 > Mistakes in machine learning practice are commonplace, and can result in a loss of confidence in the findings and products of machine learning.
 
@@ -69,7 +69,7 @@ Two especially common leak routes:
 Slav Ivanov's "37 Reasons why your Neural Network is not working" drew a reply from
 wassname (u/tinkerWithoutSink) with further checks. Ivanov asked "Do you mind if I add
 them to the article?" and never did, so this is the only place they live. Quoted from
-[the thread cache](../docs/evidence/reddit_37_reasons_nn_6pfsyk.md); the numbers refer
+[the thread cache](../../../../docs/evidence/reddit_37_reasons_nn_6pfsyk.md); the numbers refer
 to items in the original article.
 
 > - I. Sample size: you can work out the minimum sample size by graphing the cumulative mean or std and seeing when it stabilized. It it converges on 256, then that's probably a good batch (not sure about this and batches). And the minimum size for your training data.

@@ -8,7 +8,7 @@ description: "Write the run log of an ML training or evaluation script: one Mark
 <!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. The practices are wassname's, from his logging skill; the wording and the examples are Claude's unless quoted. Example values are illustrative, not measurements. -->
 
 The training script writes `run.md`. It is the log and the result page, so it must be valid
-Markdown. Full example: [example_run.md](example_run.md).
+Markdown. Full example: [example_run.md](references/example_run.md).
 
 - First lines: the question, the run it is compared with, and what resolves it; then `argv` and
   the resolved config as a `setting | value` table.
@@ -104,7 +104,7 @@ When blocks are identical across variants, show the block once and say so.
 
 A diagnostic statement is a prediction, written before the observation, placed beside the metric
 it concerns. It makes a later mismatch visible and states what the mismatch would indicate. Full
-rules and harmful examples: [diagnostic_statements.md](diagnostic_statements.md).
+rules and harmful examples: [diagnostic_statements.md](references/diagnostic_statements.md).
 
 Models state expectations with more confidence than their record supports, and a later reader
 debugs around a wrong `SHOULD`. So the default is `TODO validate:`.
@@ -124,7 +124,7 @@ debugs around a wrong `SHOULD`. So the default is `TODO validate:`.
 
 ## Read when needed
 
-- [python_recipes.md](python_recipes.md): the resolved config table, stage headings, `tqdm`,
+- [python_recipes.md](references/python_recipes.md): the resolved config table, stage headings, `tqdm`,
   failure handling, and a table that streams one row per step.
-- [llm_traces.md](llm_traces.md): logging prompts, chosen and rejected examples, calibration and
+- [llm_traces.md](references/llm_traces.md): logging prompts, chosen and rejected examples, calibration and
   generations with their special tokens; red-team text; cropping many long generations for a page.

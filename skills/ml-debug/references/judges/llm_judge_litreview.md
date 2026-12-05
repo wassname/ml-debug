@@ -1,6 +1,6 @@
 # LLM-as-a-judge: 2026 literature review (varglite)
 
-Quote-anchored evidence for the operational rules of thumb in [llm_judges.md](llm_judges.md). Every `>` block is copy-pasteable from the cited source (ctrl-F-able); each was fetched from the raw HTML/README this turn unless flagged otherwise. Assembled 2026-07-23 (CLAUDE agent). Bare-quote cache with more sources (incl. summarizer-extracted numbers not safe to quote verbatim) lives in [../docs/evidence/llm_judge_biases.md](../docs/evidence/llm_judge_biases.md).
+Quote-anchored evidence for the operational rules of thumb in [llm_judges.md](llm_judges.md). Every `>` block is copy-pasteable from the cited source (ctrl-F-able); each was fetched from the raw HTML/README this turn unless flagged otherwise. Assembled 2026-07-23 (CLAUDE agent). Bare-quote cache with more sources (incl. summarizer-extracted numbers not safe to quote verbatim) lives in [../docs/evidence/llm_judge_biases.md](../../../../docs/evidence/llm_judge_biases.md).
 
 Verify: **current LLM judges carry large, size-dependent biases (order, self-preference) and degrade on long inputs and over-long reasoning, so read outputs, swap order, cap reasoning to the task, and keep N small.**
 
@@ -116,7 +116,7 @@ URLs resolve (checked by subagent via WebFetch); I have not curled every dataset
 
 ## Provider quality and structured output
 
-Added by PI/OpenAI from wassname's requested sources. These are a leaderboard, an empirical benchmark and a test tool, rather than three research papers. They inform provider selection; they do not directly measure judge accuracy or isolate quantisation as the cause of provider differences. The [2026-10-13 lookup report](../slop/research/20261013_tool_and_judge_accuracy.md) adds actual per-model provider BFCL scores, quantization evidence and moral-evaluator comparisons.
+Added by PI/OpenAI from wassname's requested sources. These are a leaderboard, an empirical benchmark and a test tool, rather than three research papers. They inform provider selection; they do not directly measure judge accuracy or isolate quantisation as the cause of provider differences. The [2026-10-13 lookup report](../../../../slop/research/20261013_tool_and_judge_accuracy.md) adds actual per-model provider BFCL scores, quantization evidence and moral-evaluator comparisons.
 
 ### Artificial Analysis — [provider leaderboard](https://artificialanalysis.ai/leaderboards/providers), [Endpoint Accuracy Index methodology](https://artificialanalysis.ai/methodology/endpoint-accuracy-index)
 

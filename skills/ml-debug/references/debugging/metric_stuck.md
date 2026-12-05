@@ -1,6 +1,6 @@
 # Why won't this metric move?
 
-Appendix to the [ML Debugging skill](../SKILL.md). When a quantity you're optimizing plateaus, these are ideas for telling *why*, not a flowchart to obey. They apply to most training setups, but they're suggestions; your project may not fit them.
+Appendix to the [ML Debugging skill](../../SKILL.md). When a quantity you're optimizing plateaus, these are ideas for telling *why*, not a flowchart to obey. They apply to most training setups, but they're suggestions; your project may not fit them.
 
 The useful split is three questions, cheapest first.
 

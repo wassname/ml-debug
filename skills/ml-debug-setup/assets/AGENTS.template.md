@@ -46,7 +46,7 @@ Update it after every run that changes a belief. -->
 <!-- Quoted from the reference papers and code as generous blocks, with file and line. Include the
 facts about the baseline that agents keep getting wrong, each checked against the reference code. -->
 
-> "<two to four sentences from the paper, the key one in bold>" -- [<paper>:<line>](docs/papers/<file>.md)
+> "<two to four sentences from the paper, the key one in bold>" -- `<paper>:<line>` in `docs/papers/`
 
 ## Gotchas and lessons
 

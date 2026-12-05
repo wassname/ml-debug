@@ -5,7 +5,7 @@ description: "Set up or audit an ML research repository so that every run is che
 
 # Repository setup for ML research
 
-Do these once per repository. Each section has the rule and a short example to copy.
+Do these once per ML research project. To install the agent skills, run the toolkit’s `install.sh` instead.
 <!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. The practices are wassname's, from his repository-setup skill; the wording and the examples are Claude's unless quoted. Example values are illustrative, not measurements. -->
 
 ## Smoke test
@@ -134,12 +134,12 @@ EVAL_VERSION = "v3"   # v3: new judge model, held-out split added
 Answer: higher by 5 problems of 200 on one seed; not yet separable from seed variance.
 ```
 
-The long example and the script that builds the page: [results_page.md](results_page.md).
+The long example and the script that builds the page: [results_page.md](references/results_page.md).
 
 ## Mental model and names in AGENTS.md
 
 `AGENTS.md` is read at the start of every session; other files are not. Put in it the names in
-daily use and the current mental model, each under 20 lines ([template](AGENTS.template.md)).
+daily use and the current mental model, each under 20 lines ([template](assets/AGENTS.template.md)).
 The full name list is `docs/JARGON.md`. Take names from the latest one or two reference papers
 and their code. A coined name is unique and long enough to signpost: "token-edit pair", not
 "twin". Enforce banned terms with a lint on the files that agents write; agents do not open
@@ -174,6 +174,6 @@ entry point needs it.
 
 ## Read when needed
 
-- [justfile.md](justfile.md): a `justfile` with the smoke recipe, sweep recipes and `just results`.
-- [runbook.md](runbook.md): one page with `run.py`, the `justfile`, a marimo report and the order of work.
-- [results_page.md](results_page.md): `docs/results.md` by question, the evaluation version, and the script that builds it.
+- [justfile.md](references/justfile.md): a `justfile` with the smoke recipe, sweep recipes and `just results`.
+- [runbook.md](references/runbook.md): one page with `run.py`, the `justfile`, a marimo report and the order of work.
+- [results_page.md](references/results_page.md): `docs/results.md` by question, the evaluation version, and the script that builds it.

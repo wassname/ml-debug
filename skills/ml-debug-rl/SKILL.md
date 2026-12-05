@@ -5,7 +5,7 @@ description: "RL-specific debugging: probe environments, reward engineering, dia
 
 # RL-Specific Debugging
 
-Everything in the [parent ml_debug skill](../SKILL.md) applies, plus RL has unique challenges:
+Everything in [ml-debug](../ml-debug/SKILL.md) applies, plus RL has unique challenges:
 
 - **Errors aren't local**: actor -> learner -> actor loop smears bugs everywhere
 - **Performance is noisy**: a bug-free implementation can fail due to hyperparameters; a buggy one might seem to work [Irpan 2018: "If my reinforcement learning code does no better than random, I have no idea if it's a bug, if my hyperparameters are bad, or if I simply got unlucky."]
@@ -139,7 +139,7 @@ Sometimes (rarely) you don't. Schulman:
 
 ## Sources
 
-**Evidence map**: [docs/ml_debug_folklore.argdown](../docs/ml_debug_folklore.argdown) traces claims to verbatim quotes in [docs/evidence/](../docs/evidence/).
+**Evidence map**: [docs/ml_debug_folklore.argdown](../../docs/ml_debug_folklore.argdown) traces claims to verbatim quotes in [docs/evidence/](../../docs/evidence/). Resolve this `SKILL.md` with `realpath` first if reading it through an install symlink.
 
 ### Talks
 - Schulman, "Nuts and Bolts of Deep RL Experimentation," Deep RL Bootcamp 2017
@@ -153,8 +153,8 @@ Sometimes (rarely) you don't. Schulman:
 - Alex Irpan, "Deep Reinforcement Learning Doesn't Work Yet" (2018): https://www.alexirpan.com/2018/02/14/rl-hard.html
 - McCandlish & Kaplan, "An Empirical Model of Large-Batch Training" (2018): https://arxiv.org/pdf/1812.06162
 - Slav Ivanov, "37 Reasons why your Neural Network is not working" (2017): https://blog.slavv.com/37-reasons-why-your-neural-network-is-not-working-4020854bd607
-- Huang et al., "The 37 Implementation Details of PPO" (ICLR Blog Track 2022): https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/ ([cache](../docs/evidence/cleanrl_37_ppo_details.md))
-- Joshua Achiam, "Spinning Up as a Deep RL Researcher" (OpenAI, 2018): https://spinningup.openai.com/en/latest/spinningup/spinningup.html ([cache](../docs/evidence/spinningup_researcher.md))
+- Huang et al., "The 37 Implementation Details of PPO" (ICLR Blog Track 2022): https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/ ([cache](../../docs/evidence/cleanrl_37_ppo_details.md))
+- Joshua Achiam, "Spinning Up as a Deep RL Researcher" (OpenAI, 2018): https://spinningup.openai.com/en/latest/spinningup/spinningup.html ([cache](../../docs/evidence/spinningup_researcher.md))
 
 ### Reference implementations
 - OpenAI Spinning Up: https://github.com/openai/spinningup

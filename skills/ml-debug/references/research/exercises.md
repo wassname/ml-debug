@@ -1,8 +1,8 @@
 # Exercises A to J
 
-The steps in [SKILL.md](../SKILL.md) are what you do every time. This file is the same work at
+The steps in [SKILL.md](../../SKILL.md) are what you do every time. This file is the same work at
 depth: the routing that says which exercise applies, and the exercises. A complete audit of a run
-is the [ml-debug-audit](../audit/SKILL.md) skill.
+is the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill.
 
 ## Routing
 
@@ -15,7 +15,7 @@ Before a run:
   review (ex F, small; the review is delegated)
 
 After a run (finished or crashed):
-- for a complete audit: the [ml-debug-audit](../audit/SKILL.md) skill
+- for a complete audit: the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill
 - always: second cause for the same number (ex C, small)
 - if it failed: reproduce it, same seed then a different seed, before diagnosing. A failure
   that does not reproduce is a different problem; write that down

@@ -1,6 +1,6 @@
 # Transformer and LLM debugging folklore
 
-Appendix to the [ML Debugging skill](../SKILL.md). This collects transformer-specific quotes, primary sources, and technical reports; start with the general debugging folklore first.
+Appendix to the [ML Debugging skill](../../SKILL.md). This collects transformer-specific quotes, primary sources, and technical reports; start with the general debugging folklore first.
 
 ## Start from a known-good config for the exact model
 
@@ -126,26 +126,26 @@ For experiment design, keep the [Google Deep Learning Tuning Playbook](https://d
 
 ## Sources
 
-[^hfcourse]: Hugging Face LLM Course, ["Debugging the training pipeline"](https://huggingface.co/learn/llm-course/chapter8/4) ([cache](../docs/evidence/hf_llm_course_ch8_4_debugging_pipeline.md))
-[^axolotl-stability]: Axolotl, ["Training Stability"](https://docs.axolotl.ai/docs/training_stability.html) ([cache](../docs/evidence/axolotl_training_stability.md))
-[^unsloth]: Unsloth, ["Troubleshooting & FAQs"](https://docs.unsloth.ai/basics/troubleshooting-and-faqs) ([cache](../docs/evidence/unsloth_troubleshooting_faqs.md))
+[^hfcourse]: Hugging Face LLM Course, ["Debugging the training pipeline"](https://huggingface.co/learn/llm-course/chapter8/4) ([cache](../../../../docs/evidence/hf_llm_course_ch8_4_debugging_pipeline.md))
+[^axolotl-stability]: Axolotl, ["Training Stability"](https://docs.axolotl.ai/docs/training_stability.html) ([cache](../../../../docs/evidence/axolotl_training_stability.md))
+[^unsloth]: Unsloth, ["Troubleshooting & FAQs"](https://docs.unsloth.ai/basics/troubleshooting-and-faqs) ([cache](../../../../docs/evidence/unsloth_troubleshooting_faqs.md))
 [^goyal]: Goyal et al., ["Accurate, Large Minibatch SGD"](https://arxiv.org/pdf/1706.02677)
 [^super-convergence]: Smith and Topin, ["Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates"](https://arxiv.org/pdf/1708.07120)
 [^wsd]: Wen et al., ["Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective"](https://arxiv.org/pdf/2410.05192)
-[^nanochat]: Karpathy, [nanochat experiment log](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md) ([cache](../docs/evidence/karpathy_nanochat_experiments.md))
-[^karpathy-recipe]: Karpathy, ["A Recipe for Training Neural Networks"](https://karpathy.github.io/2019/04/25/recipe/) ([cache](../docs/evidence/karpathy_recipe_training_nn_2019.md))
+[^nanochat]: Karpathy, [nanochat experiment log](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md) ([cache](../../../../docs/evidence/karpathy_nanochat_experiments.md))
+[^karpathy-recipe]: Karpathy, ["A Recipe for Training Neural Networks"](https://karpathy.github.io/2019/04/25/recipe/) ([cache](../../../../docs/evidence/karpathy_recipe_training_nn_2019.md))
 [^nanochat-optimizer]: Karpathy, [`nanochat`](https://github.com/karpathy/nanochat) (`optim.py`: AdamW + Muon)
 [^optimizer-benchmark]: Wen et al., ["Fantastic Pretraining Optimizers and Where to Find Them"](https://arxiv.org/pdf/2509.02046) (ICLR 2026)
 [^tuning-playbook]: Google Developers, ["Deep Learning Tuning Playbook"](https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook)
-[^bekman]: Stas Bekman, [`DebugUnderflowOverflow`](https://github.com/huggingface/transformers/blob/main/src/transformers/debug_utils.py) ([cache](../docs/evidence/bekman_debug_utils_transformers.md))
+[^bekman]: Stas Bekman, [`DebugUnderflowOverflow`](https://github.com/huggingface/transformers/blob/main/src/transformers/debug_utils.py) ([cache](../../../../docs/evidence/bekman_debug_utils_transformers.md))
 [^eval-awareness]: Chaudhary et al., ["Evaluation Awareness Scales Predictably in Open-Weights Large Language Models"](https://arxiv.org/pdf/2509.13333)
 [^steering-reliability]: Braun et al., ["Understanding (Un)Reliability of Steering Vectors in Language Models"](https://arxiv.org/pdf/2505.22637)
-[^olmo3-report]: OLMo Team, ["Olmo 3"](https://arxiv.org/pdf/2512.13961) ([cache](../docs/evidence/reports/olmo3_technical_report.md); [OLMo-core](https://github.com/allenai/OLMo-core), [cache](../docs/evidence/reports/code/olmo_core_readme.md))
-[^mai-thinking-report]: Microsoft AI Team, ["MAI-Thinking-1: Building a Hill-Climbing Machine"](https://microsoft.ai/pdf/mai-thinking-1.pdf) ([cache](../docs/evidence/reports/mai_thinking_1_technical_report.md))
-[^hermes4-report]: Nous Research, ["Hermes 4 Technical Report"](https://arxiv.org/pdf/2508.18255) ([cache](../docs/evidence/reports/hermes4_technical_report.md); [Atropos](https://github.com/NousResearch/atropos), [cache](../docs/evidence/reports/code/nous_atropos_readme.md))
-[^deepseek-v3-report]: DeepSeek-AI, ["DeepSeek-V3 Technical Report"](https://arxiv.org/pdf/2412.19437) ([cache](../docs/evidence/reports/deepseek_v3_technical_report.md))
-[^qwen3-report]: Qwen Team, ["Qwen3 Technical Report"](https://arxiv.org/pdf/2505.09388) ([cache](../docs/evidence/reports/qwen3_technical_report.md))
-[^llama3-report]: Meta AI, ["The Llama 3 Herd of Models"](https://arxiv.org/pdf/2407.21783) ([cache](../docs/evidence/reports/llama3_herd_technical_report.md))
-[^opt175b-report]: Zhang et al., ["OPT: Open Pre-trained Transformer Language Models"](https://arxiv.org/pdf/2205.01068) ([cache](../docs/evidence/reports/opt175b_technical_report.md))
+[^olmo3-report]: OLMo Team, ["Olmo 3"](https://arxiv.org/pdf/2512.13961) ([cache](../../../../docs/evidence/reports/olmo3_technical_report.md); [OLMo-core](https://github.com/allenai/OLMo-core), [cache](../../../../docs/evidence/reports/code/olmo_core_readme.md))
+[^mai-thinking-report]: Microsoft AI Team, ["MAI-Thinking-1: Building a Hill-Climbing Machine"](https://microsoft.ai/pdf/mai-thinking-1.pdf) ([cache](../../../../docs/evidence/reports/mai_thinking_1_technical_report.md))
+[^hermes4-report]: Nous Research, ["Hermes 4 Technical Report"](https://arxiv.org/pdf/2508.18255) ([cache](../../../../docs/evidence/reports/hermes4_technical_report.md); [Atropos](https://github.com/NousResearch/atropos), [cache](../../../../docs/evidence/reports/code/nous_atropos_readme.md))
+[^deepseek-v3-report]: DeepSeek-AI, ["DeepSeek-V3 Technical Report"](https://arxiv.org/pdf/2412.19437) ([cache](../../../../docs/evidence/reports/deepseek_v3_technical_report.md))
+[^qwen3-report]: Qwen Team, ["Qwen3 Technical Report"](https://arxiv.org/pdf/2505.09388) ([cache](../../../../docs/evidence/reports/qwen3_technical_report.md))
+[^llama3-report]: Meta AI, ["The Llama 3 Herd of Models"](https://arxiv.org/pdf/2407.21783) ([cache](../../../../docs/evidence/reports/llama3_herd_technical_report.md))
+[^opt175b-report]: Zhang et al., ["OPT: Open Pre-trained Transformer Language Models"](https://arxiv.org/pdf/2205.01068) ([cache](../../../../docs/evidence/reports/opt175b_technical_report.md))
 [^tinker-dpo]: Thinking Machines, [tinker-cookbook recipes/preference/dpo README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/dpo)
 [^tinker-rlhf]: Thinking Machines, [tinker-cookbook recipes/preference/rlhf README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/rlhf)
