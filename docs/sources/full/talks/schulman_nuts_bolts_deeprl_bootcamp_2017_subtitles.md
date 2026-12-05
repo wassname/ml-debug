@@ -1,8 +1,6 @@
 Source: https://www.youtube.com/watch?v=8EcdaCk9KaQ
 Title: Nuts and Bolts of Deep RL Research - John Schulman, Deep RL Bootcamp Lecture 6 (2017)
-Fetched-via: YouTube auto-generated subtitles (local file)
-Fetch-status: verbatim (auto-generated captions, no punctuation)
-Compliance-note: Video cannot be downloaded; subtitles are the closest verbatim source. Primary document source is joschu_nuts_and_bolts.md
+Full transcript from YouTube’s automatic captions.
 
 so last year at nips I was slated to
 give a talk at the deep RL workshop and

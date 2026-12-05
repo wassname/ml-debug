@@ -1,6 +1,6 @@
 # Notes on Steve Brunton’s physics-informed ML talks
 
-The [introductory talk transcript](../unconfirmed/pinn_intro_transcript.md) is separate. The summaries below are notes, not transcripts. <!-- PI/OpenAI -->
+The [introductory talk transcript](../full/talks/pinn_intro_transcript.md) is separate. The summaries below are notes, not transcripts. <!-- PI/OpenAI -->
 
 ## Introductory talk
 

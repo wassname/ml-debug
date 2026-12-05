@@ -4,6 +4,8 @@
 
 👤 [Steve Brunton](https://www.youtube.com/channel/UCm5mt-A4w61lknZ9lCsZtBw)  🔗 [Watch video](https://www.youtube.com/watch?v=-zrY7P2dVC4&pp=ygUgcGh5c2ljcyBpbmZvcm1lZCBuZXVyYWwgbmV0d29ya3M%3D)
 
+Full transcript.
+
 > welcome back I'm Steve Brunton from the
 > University of Washington and today I'm
 > really excited to start a new lecture

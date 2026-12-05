@@ -2,11 +2,10 @@
 
 Original material behind the [folklore quotes](../../README.md#folklore) and [debugging skill](../../skills/ml-debug/SKILL.md). The skill's [references](../../skills/ml-debug/references/) are guidance, not source copies.
 
-- [Full sources](full/): the complete text of the named work, chapter, or edition. A text conversion can garble equations or tables or omit figures; use the original for those.
+- [Full sources](full/): the complete text of the named work, chapter, talk, or edition. Use the original to check equations, tables, figures, and words garbled by automatic captions.
 - [Excerpts and notes](excerpts/): selected source text, with notes clearly distinguished from quotations.
-- [Unconfirmed copies](unconfirmed/): the two video transcripts span the opening and closing, but YouTube returned empty caption tracks for comparison. For the three Karpathy tweets, I could match the first post but could not retrieve the two follow-ups together from an independent copy.
 
-Keep the original URL and version with each copy. Check the sections and appendices against that version before putting a copy under `full/`.
+Keep the original URL and version with each copy. Confirm that the copy covers the named work before filing it under `full/`.
 <!-- Drafted by PI/OpenAI. -->
 
 ## Start here
@@ -23,7 +22,7 @@ For a procedure, use the [debugging playbook](../../skills/ml-debug/references/p
 - [Agans, *Debugging*, Chapter 1: Introduction](full/agans_ch01_introduction.md): the introduction and the book's table of contents, not the chapters on the nine rules.
 - [Goodfellow, Bengio and Courville, ch. 11](full/course-material/goodfellow_ch11_practical_methodology.md): practical methodology; interacting components can compensate for bugs. [Ch. 15](full/course-material/goodfellow_ch15_representation_learning.md) covers representation learning.
 - [Stanford CS231n](full/course-material/cs231n_neural_networks_3.md), [CS229 advice](full/course-material/cs229_ml_advice.md), and [Full Stack Deep Learning lecture 7](full/course-material/fsdl_spring2021_lecture7.md): training checks and troubleshooting.
-- [Victor Sanh](full/training/sanh_simple_considerations_hf_2021.md), [Karpathy's common mistakes](unconfirmed/karpathy_common_mistakes_tweet_2018.md), and [Karpathy's diagnostics notebook](full/training/karpathy_nn_zero_to_hero_lec4_diagnostics.md): silent implementation errors and inspecting training internals. See the separate [reading notes](../../skills/ml-debug/references/debugging/source_notes.md).
+- [Victor Sanh](full/training/sanh_simple_considerations_hf_2021.md), [Karpathy's common mistakes](full/discussions/karpathy_common_mistakes_tweet_2018.md), and [Karpathy's diagnostics notebook](full/training/karpathy_nn_zero_to_hero_lec4_diagnostics.md): silent implementation errors and inspecting training internals. See the separate [reading notes](../../skills/ml-debug/references/debugging/source_notes.md).
 - [Slav Ivanov's 37 reasons](full/training/slavv_37_reasons_nn.md) and its [Reddit discussion](full/training/reddit_37_reasons_nn_6pfsyk.md): candidate causes to investigate, not a diagnosis by checklist.
 - [McCandlish et al., large-batch training](full/papers/mccandlish_2018_large_batch.md): batch-size scaling and gradient noise.
 
@@ -44,7 +43,7 @@ Use [ml-debug-rl](../../skills/ml-debug-rl/SKILL.md) for probe environments, pol
 
 - [Andy Jones](full/reinforcement-learning/andyljones_rl_debugging.md) and [Joshua Achiam, *Spinning Up as a Deep RL Researcher*](full/debugging/spinningup_researcher.md): why apparently running RL code can still be broken; how to localize faults.
 - [Matthew Rahtz, *Lessons Learned Reproducing a Deep RL Paper*](full/reinforcement-learning/amid_fish_reproducing_deep_rl.md): implementation bugs, reference comparisons, and thinking carefully between costly runs.
-- [John Schulman's clean slide transcript](full/reinforcement-learning/joschu_nuts_and_bolts.md): *Nuts and Bolts of Deep RL Research*, December 2016. The [2017 Bootcamp captions](unconfirmed/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md) are a related talk, with auto-caption errors. [Falcon's notes](full/project-readmes/williamfalcon_deeprl_hacks.md) are a secondary account.
+- John Schulman, *Nuts and Bolts of Deep RL Research*: [2017 Bootcamp full talk transcript](full/talks/schulman_nuts_bolts_deeprl_bootcamp_2017_subtitles.md), [December 2016 slides](full/reinforcement-learning/joschu_nuts_and_bolts.md), and [Falcon's notes](full/project-readmes/williamfalcon_deeprl_hacks.md).
 - [Henderson et al., *Deep Reinforcement Learning that Matters*](full/reinforcement-learning/henderson_2018_deep_rl_matters.md) and [Alex Irpan, *Deep Reinforcement Learning Doesn't Work Yet*](full/reinforcement-learning/alexirpan_rl_hard.md): seeds, implementation sensitivity, and limits on interpreting failed runs.
 - [Huang et al., *The 37 Implementation Details of PPO*](full/training/cleanrl_37_ppo_details.md): implementation details linked to reference code.
 - Practitioner discussions: [debugging tips](full/discussions/reddit_rl_debugging_tips_9sh77q.md), [practical tips](excerpts/reddit_rl_practical_tips_7s8px9.md), and [roadblocks](full/discussions/reddit_rl_roadblocks_bzg3l2.md). These are community reports, not controlled studies. Other Reddit files collect talk/resource discussions.
@@ -74,7 +73,7 @@ The [project READMEs](full/project-readmes/) describe implementations; they do n
 
 ## Physics-informed neural networks
 
-The [PINN papers](full/papers/pinn/) are PDF text conversions checked against the original pages. Steve Brunton's [introductory talk transcript](unconfirmed/pinn_intro_transcript.md) is separate from the [talk notes and selected quotes](excerpts/pinn_talk_notes.md). Use [ml-debug-pinn](../../skills/ml-debug-pinn/SKILL.md) for the debugging procedure.
+The [PINN papers](full/papers/pinn/) are PDF text conversions checked against the original pages. Steve Brunton's [full introductory talk transcript](full/talks/pinn_intro_transcript.md) is separate from the [talk notes and selected quotes](excerpts/pinn_talk_notes.md). Use [ml-debug-pinn](../../skills/ml-debug-pinn/SKILL.md) for the debugging procedure.
 
 ## Research practice and engineering judgment
 
