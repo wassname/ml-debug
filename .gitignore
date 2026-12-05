@@ -1,9 +1,9 @@
 __pycache__
-# Personal notes
-docs/wassname.md
 
-# Internal dev specs
-docs/spec/
+# Local working material, harness state, throwaway downloads
+.local/
+.pi/
+_trash/
 
 /docs/dlbooks
 *_log.md
