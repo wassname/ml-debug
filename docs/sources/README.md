@@ -60,7 +60,7 @@ Start with [transformer/LLM guidance](../../skills/ml-debug/references/debugging
 - [Unsloth troubleshooting](full/training/documentation/unsloth_troubleshooting_faqs.md), [Axolotl debugging](full/training/documentation/axolotl_debugging.md), and [Axolotl stability](full/training/documentation/axolotl_training_stability.md): chat templates, label masks, caches, learning rate, and training diagnostics. Version-dependent practitioner documentation.
 - [Karpathy's nanochat experiment log](full/training/karpathy_nanochat_experiments.md): actual changes, comparisons, and failures while developing a transformer. A development log, not a controlled benchmark of every choice.
 - [Bekman's underflow/overflow debugger](full/training/documentation/bekman_debug_utils_transformers.md) and [ML Engineering instability notes](full/debugging/bekman_ml_engineering_instabilities.md): numerical failures and the steps preceding a loss spike.
-- [Phil Wang's x-transformers README](full/project-readmes/lucidrains_x_transformers_readme.md): implementation recipes, normalization, and stability techniques.
+- [Phil Wang's x-transformers README](full/project-readmes/lucidrains_x_transformers_readme.md): implementation recipes, normalization, and stability techniques. [His issue replies](excerpts/lucidrains_issue_replies.md) are the only place he says whether a surprising line is a bug, a constraint, or a scale artefact.
 
 ## Disclosed model-training recipes
 
