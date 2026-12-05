@@ -116,7 +116,7 @@ URLs resolve (checked by subagent via WebFetch); I have not curled every dataset
 
 ## Provider quality and structured output
 
-Added by PI/OpenAI from wassname's requested sources. These are a leaderboard, an empirical benchmark and a test tool, rather than three research papers. They inform provider selection; they do not directly measure judge accuracy or isolate quantisation as the cause of provider differences. The [2026-10-13 lookup report](../../../../slop/research/20261013_tool_and_judge_accuracy.md) adds actual per-model provider BFCL scores, quantization evidence and moral-evaluator comparisons.
+Added by PI/OpenAI from wassname's requested sources. These are a leaderboard, an empirical benchmark and a test tool, rather than three research papers. They inform provider selection; they do not directly measure judge accuracy or isolate quantisation as the cause of provider differences.
 
 ### Artificial Analysis — [provider leaderboard](https://artificialanalysis.ai/leaderboards/providers), [Endpoint Accuracy Index methodology](https://artificialanalysis.ai/methodology/endpoint-accuracy-index)
 
