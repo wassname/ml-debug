@@ -139,7 +139,7 @@ Sometimes (rarely) you don't. Schulman:
 
 ## Sources
 
-**Evidence map**: [docs/ml_debug_folklore.argdown](../../docs/ml_debug_folklore.argdown) traces claims to verbatim quotes in the [source archive](../../docs/sources/README.md). Resolve this `SKILL.md` with `realpath` first if reading it through an install symlink.
+See the [source archive](../../docs/sources/README.md) for local copies. Resolve this `SKILL.md` with `realpath` first if reading it through an install symlink.
 
 ### Talks
 - Schulman, "Nuts and Bolts of Deep RL Experimentation," Deep RL Bootcamp 2017

@@ -45,12 +45,15 @@ The intent is to:
 
 ### Install the skills
 
+With [Just](https://just.systems/) installed:
+
 ```sh
 git clone https://github.com/wassname/ml-debug
-./ml-debug/install.sh ~/.claude/skills   # or your agent's skills directory
+cd ml-debug
+just install ~/.claude/skills   # or your agent's skills directory
 ```
 
-`install.sh` links the skills into your agent. Rerun it once after upgrading from the old layout. `ml-debug-setup` is for setting up an ML project, not installing the skills.
+This links the skills into your agent and updates links made by the old installer. `ml-debug-setup` is for setting up an ML project, not installing skills.
 
 ## What's here
 
@@ -742,7 +745,7 @@ Folklore sources (the quotes above trace to these):
 [^ppo37]: Huang, Dossa, Raffin, Kanervisto, Wang, "The 37 Implementation Details of Proximal Policy Optimization" (ICLR Blog Track, 2022) -- https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/ ([cache](docs/sources/full/training/cleanrl_37_ppo_details.md): 400-return-in-breakout rule of thumb)
 [^lones]: Michael A. Lones, "How to avoid machine learning pitfalls" (2021, updated annually) — https://arxiv.org/pdf/2108.02497 ([cache](docs/sources/full/papers/lones_2021_ml_pitfalls.md): full do/don't TOC, leakage, look-ahead bias). Aimed at beginners but the most exhaustive checklist here: 36 do/don'ts across data prep, training, evaluation, comparison, and reporting.
 
-For modern transformer pretraining specifically (most sources above predate it), see [Karpathy's recipe](https://karpathy.github.io/2019/04/25/recipe/) and the [nanochat experiment log](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md) (320+ empirical HP sweeps for a GPT-2-scale run). For LLM-as-judge eval debugging workflow more broadly, Hamel Husain's ["Your AI Product Needs Evals"](https://hamel.dev/blog/posts/evals/) covers the error-analysis-first approach for LLM products. Most multi-source claims trace to quotes in [docs/ml_debug_folklore.argdown](docs/ml_debug_folklore.argdown) (vargdown); the local copies are in [docs/sources/](docs/sources/).
+For modern transformer pretraining specifically (most sources above predate it), see [Karpathy's recipe](https://karpathy.github.io/2019/04/25/recipe/) and the [nanochat experiment log](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md) (320+ empirical HP sweeps for a GPT-2-scale run). For LLM-as-judge eval debugging workflow more broadly, Hamel Husain's ["Your AI Product Needs Evals"](https://hamel.dev/blog/posts/evals/) covers the error-analysis-first approach for LLM products. See the [source archive](docs/sources/README.md) for local copies.
 
 ## Does it help?
 

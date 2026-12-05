@@ -5,7 +5,7 @@ description: "Set up or audit an ML research repository so that every run is che
 
 # Repository setup for ML research
 
-Do these once per ML research project. To install the agent skills, run the toolkit’s `install.sh` instead.
+Do these once per ML research project. To install the agent skills, use the toolkit’s `just install` recipe instead.
 <!-- CLAUDE (PI, Fable) with wassname, 2026-11-15. The practices are wassname's, from his repository-setup skill; the wording and the examples are Claude's unless quoted. Example values are illustrative, not measurements. -->
 
 ## Smoke test
