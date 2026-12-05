@@ -118,7 +118,7 @@ ones that map most directly onto agent debugging:
 > - Fix the cause. Tear out the useless eight-track deck before you burn out another transformer.
 > - Fix the process. Don't settle for just cleaning up the oil. Fix the way you design machines.
 
-The local copy contains [Chapter 1: Introduction](docs/sources/full/agans_ch01_introduction.md). The nine rules quoted above are from Chapter 2.
+The local copies are [ch. 2, which lists the nine rules](docs/sources/full/agans/02_the_rules.md), and [ch. 5](docs/sources/full/agans/05_quit_thinking_and_look.md), [ch. 7](docs/sources/full/agans/07_change_one_thing_at_a_time.md) and [ch. 11](docs/sources/full/agans/11_if_you_didnt_fix_it.md), which hold the Remember summaries quoted above.
 
 
 ### Think more, experiment less
@@ -735,7 +735,7 @@ Folklore sources (the quotes above trace to these):
 [^sanh]: Victor Sanh, "Simple considerations for simple people building fancy neural networks" (HF, 2021) -- https://huggingface.co/blog/simple-considerations ([cache](docs/sources/full/training/sanh_simple_considerations_hf_2021.md): decent-performance-without-crashing, read-the-tokenizer-output, 4e2-is-a-symptom, pre-training questions)
 [^steinhardt]: Jacob Steinhardt, "Research as a Stochastic Decision Process" -- https://cs.stanford.edu/~jsteinhardt/ResearchasaStochasticDecisionProcess.html ([cache](docs/sources/full/research-practice/steinhardt_research_stochastic_decision_process.md): 0.1%-of-implementations, high-standard-for-ruling-out, months-of-approaches-one-cause)
 [^miller]: Evan Miller (Anthropic), "Adding Error Bars to Evals" (2024), [full paper](docs/sources/full/papers/miller_2024_error_bars_evals.md) and [five recommendations](docs/sources/full/papers/miller_2024_error_bars_evals.md#1-introduction). arXiv preprint, not peer reviewed.
-[^agans]: David J. Agans, *Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*, AMACOM, 2002 ([local copy of Chapter 1](docs/sources/full/agans_ch01_introduction.md))
+[^agans]: David J. Agans, *Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*, AMACOM, 2002 ([local copy of chapters 2, 5, 7 and 11](docs/sources/full/agans/))
 [^fsdl]: Josh Tobin, Full Stack Deep Learning Spring 2021 lecture 7, "Troubleshooting Deep Neural Networks", notes by James Le and Vishnu Rachakonda -- https://fullstackdeeplearning.com/spring2021/lecture-7/ ([cache](docs/sources/full/course-material/fsdl_spring2021_lecture7.md): error up/explodes/oscillates/plateaus table)
 [^olsson]: Catherine Olsson and the 80,000 Hours team, "ML Engineering for AI Safety and Robustness" -- https://80000hours.org/articles/ml-engineering-career-transition-guide/ ([cache](docs/sources/full/research-practice/olsson_80000hours_ml_engineering_ai_safety.md): bug-hunting-with-diagnostics-over-tuning). Reports Daniel Ziegler's self-study second-hand.
 [^reddit-rl]: u/GrundleMoof, "How to more intelligently debug RL roadblocks?" -- https://old.reddit.com/r/reinforcementlearning/comments/bzg3l2/ ([cache](docs/sources/full/discussions/reddit_rl_roadblocks_bzg3l2.md): nine-knobs list, terminal-flag and broadcast bugs in the replies). Anonymous self-report from a self-described non-expert; quoted as a specimen of the failure mode, not as authority.

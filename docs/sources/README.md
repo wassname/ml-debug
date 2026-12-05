@@ -6,6 +6,10 @@ Original material behind the [folklore quotes](../../README.md#folklore) and [de
 - [Excerpts and notes](excerpts/): selected source text, with notes clearly distinguished from quotations.
 
 Keep the original URL and version with each copy. Confirm that the copy covers the named work before filing it under `full/`.
+
+Store the complete chapter, article or report that a claim depends on, and no more. Never store a summary here: a summary cannot be checked against the original, and a later reader will mistake it for the source. Guidance and summaries belong in the [skill references](../../skills/ml-debug/references/).
+
+A book is stored by chapter, chosen by which chapters a quote or claim depends on. A chapter can be compared with the original; a whole book costs far more for the same evidence. Books that no claim depends on are linked below and not copied.
 <!-- Drafted by PI/OpenAI. -->
 
 ## Start here
@@ -19,7 +23,7 @@ Keep the original URL and version with each copy. Confirm that the copy covers t
 
 For a procedure, use the [debugging playbook](../../skills/ml-debug/references/playbook.md), [diagnostics](../../skills/ml-debug/references/debugging/diagnostics.md), or the [checklist](../../skills/ml-debug/references/debugging/checklist.md).
 
-- [Agans, *Debugging*, Chapter 1: Introduction](full/agans_ch01_introduction.md): the introduction and the book's table of contents, not the chapters on the nine rules.
+- [Agans, *Debugging*](full/agans/): the [contents](full/agans/00_contents.md) and the chapters the folklore quotes come from: [ch. 1 Introduction](full/agans/01_introduction.md), [ch. 2 the nine rules](full/agans/02_the_rules.md), [ch. 5 Quit Thinking and Look](full/agans/05_quit_thinking_and_look.md), [ch. 7 Change One Thing at a Time](full/agans/07_change_one_thing_at_a_time.md), and [ch. 11 If You Didn't Fix It, It Ain't Fixed](full/agans/11_if_you_didnt_fix_it.md). The other ten chapters are not copied.
 - [Goodfellow, Bengio and Courville, ch. 11](full/course-material/goodfellow_ch11_practical_methodology.md): practical methodology; interacting components can compensate for bugs. [Ch. 15](full/course-material/goodfellow_ch15_representation_learning.md) covers representation learning.
 - [Stanford CS231n](full/course-material/cs231n_neural_networks_3.md), [CS229 advice](full/course-material/cs229_ml_advice.md), and [Full Stack Deep Learning lecture 7](full/course-material/fsdl_spring2021_lecture7.md): training checks and troubleshooting.
 - [Victor Sanh](full/training/sanh_simple_considerations_hf_2021.md), [Karpathy's common mistakes](full/discussions/karpathy_common_mistakes_tweet_2018.md), and [Karpathy's diagnostics notebook](full/training/karpathy_nn_zero_to_hero_lec4_diagnostics.md): silent implementation errors and inspecting training internals. See the separate [reading notes](../../skills/ml-debug/references/debugging/source_notes.md).
@@ -95,3 +99,15 @@ Use [time-series guidance](../../skills/ml-debug/references/debugging/time_serie
 - [The forecaster's toolbox](full/fpp3/05-forecasters-toolbox.md): baselines, accuracy measures, and rolling-origin evaluation.
 - [Regression](full/fpp3/07-time-series-regression.md), [exponential smoothing](full/fpp3/08-exponential-smoothing.md), [ARIMA](full/fpp3/09-arima-models.md), and [dynamic regression](full/fpp3/10-dynamic-regression.md): reference methods.
 - [Practical issues](full/fpp3/13-practical-issues.md): missing data and other complications; distinguish retrospective repair from information available at forecast time.
+
+## Books not copied
+
+These are linked, not stored, because no quote or claim here depends on them. The local Markdown conversions, with their own conversion scripts, are outside this repository.
+
+- Sutton and Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (2020): [incompleteideas.net/book/the-book.html](http://incompleteideas.net/book/the-book.html)
+- Bishop, *Pattern Recognition and Machine Learning* (2006): [microsoft.com/en-us/research/publication/pattern-recognition-machine-learning](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)
+- Murphy, *Probabilistic Machine Learning* (2022): [probml.github.io/pml-book](https://probml.github.io/pml-book/)
+- Axler, *Linear Algebra Done Right*, 4th ed. (2024): [linear.axler.net](https://linear.axler.net/)
+- Nocedal and Wright, *Numerical Optimization*, 2nd ed. (2006): [link.springer.com/book/10.1007/978-0-387-40065-5](https://link.springer.com/book/10.1007/978-0-387-40065-5)
+
+The Goodfellow, Bengio and Courville book is the exception: its [ch. 11](full/course-material/goodfellow_ch11_practical_methodology.md) and [ch. 15](full/course-material/goodfellow_ch15_representation_learning.md) carry claims in the [playbook](../../skills/ml-debug/references/playbook.md), so those two chapters are stored. The full book is at [deeplearningbook.org](https://www.deeplearningbook.org/).
