@@ -75,4 +75,4 @@ Then read the whole of `run.md`, not its tail, before you report (the LOOK step)
 One entry in `RESEARCH_JOURNAL.md` per run that changes a belief, appended at the end; a
 correction is a new entry. The format, with the competing explanations and the prediction
 written before the run, is the [ml-debug-journal](../../../ml-debug-journal/SKILL.md) skill. Full example:
-[examples/toolkit/lab_report.md](../../../ml-debug-journal/references/lab_report.md).
+[ml-debug-journal/references/lab_report.md](../../../ml-debug-journal/references/lab_report.md).

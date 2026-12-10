@@ -68,7 +68,11 @@ Attach the logger before anything that can fail, so that a startup error reaches
 
 ## A table that streams one row per step
 
-Use this in place of `tqdm` only when every row is a result you will read. Print a legend once, build the legend, header and rows from one column list, and repeat the header about every 50 rows so that a tail of the log can still be read.
+Use this in place of `tqdm` only for short runs (up to ~60 logged rows) where every row is a result
+you will read; for longer runs, decimate to 30 to 60 rows so stdout stays readable under `tail -40`,
+or write the stream to `logger.debug` inside a fenced `text` block so `run.md` remains valid Markdown.
+Print a legend once, build the legend, header and rows from one column list, and repeat the header
+about every 50 rows so that a tail of the log can still be read.
 
 ```python
 COLUMNS = [

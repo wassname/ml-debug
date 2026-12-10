@@ -19,10 +19,13 @@ detects runtime errors, shape errors and dtype errors.
   [wassname/qwen3-5lyr-tiny-random](https://huggingface.co/wassname/qwen3-5lyr-tiny-random).
 - Size: 2 batches and 2 updates for every stage (train, extract, evaluate).
 - Device: the GPU, in the foreground, so that the real dtype (for example bf16) is tested. A tiny
-  model uses a small fraction of the GPU, so it can run beside a queued job. Do not put it in
-  the queue.
+  model uses a small fraction of the GPU, so it can run beside a queued job (use CPU only if the GPU
+  has no room). Do not put it in the queue.
 - Harness: the same entry point and the same code as the real run, with a smaller config (a
-  `--fast-dev-run` flag or preset on the dataclass config). Do not write a second, "lite" harness.
+  `--fast-dev-run` flag or preset on the dataclass config). Keep gradient checkpointing and any
+  forward/backward hooks enabled in the smoke run whenever the real run uses them—recompute runs
+  forward hooks twice and the first pass can run under `no_grad`, so skipping them hides real bugs.
+  Do not write a second, "lite" harness.
 - Coverage: enough steps to trigger each periodic action (checkpoint save, scheduler step,
   evaluation). If the pipeline has a disk cache, run it twice, so that the cache-read path executes.
 - Time: under 3 minutes. Read its last 40 lines.
@@ -126,7 +129,7 @@ EVAL_VERSION = "v3"   # v3: new judge model, held-out split added
 ## Q1. Does the answer-only loss mask raise exact match?
 <!-- runs: outputs/20260301T1140_answer_mask_s0, outputs/20260301T1010_full_seq_s0; commit 3f2a91c; jobs 37, 41 -->
 
-| run | exact match ↑ | n | argv |
+| run | exact match↑ | n | argv |
 |:---|---:|---:|:---|
 | answer-only mask | **0.470** | 200 | `train.py --mask answer` |
 | *full-sequence loss* | *0.445* | 200 | `train.py --mask none` |

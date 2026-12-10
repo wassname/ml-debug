@@ -1,6 +1,6 @@
 ---
 name: ml-debug-scout
-description: "Choose and debug end-to-end ML experiments until a method works. Aim for 10-minute to 2-hour runs, strongly preferring 10 minutes even with a noisier evaluation."
+description: "Scout and iterate 10m-2h ML runs until a method works. Strongly prefers 10-minute end-to-end runs even with a noisier evaluation."
 ---
 
 # Find a working method
@@ -8,7 +8,7 @@ description: "Choose and debug end-to-end ML experiments until a method works. A
 1. [Clarify](#clarify) the goal and budget. Ask questions that could change the experiment. Show a mock result and revise it until the user agrees it would count as success.
 2. **While** a promising attempt fits the remaining budget:
    1. [Brainstorm](#brainstorm) methods that could produce the approved result. Choose the most promising one.
-   2. Write one named training script with the evaluation, examples, probes and diagnostic metrics inside it. Use [ml-debug-logging](../ml-debug-logging/SKILL.md) to write `run.md`; do not launch separate checks.
+   2. Write one named training script with the evaluation, examples, probes and diagnostic metrics inside it. Use [ml-debug-logging](../ml-debug-logging/SKILL.md) to write `run.md`; do not launch separate checks. Smoke-test the script in the foreground first (usually on a fast GPU if there is room, or CPU) before queuing a real run.
    3. **While** this method has a promising attempt within budget:
       1. Choose the run size: **10 minutes to 2 hours**, including evaluation. Strongly prefer 10 minutes if a subset or simpler formulation still informs the next decision, even if noisier. Two hours allows up to 12 shorter attempts, each informed by the last. Go longer only if you expect more progress.
       2. Record predictions beside their metrics: `SHOULD [basis]:` or `TODO validate:`. **If** the design is new or materially changed and the run is expensive, [Review](#review) the design before launch. For a cheap run, just run it.
@@ -17,13 +17,13 @@ description: "Choose and debug end-to-end ML experiments until a method works. A
       5. Otherwise, [diagnose](../ml-debug/SKILL.md#the-steps) the failure from the saved records. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
 3. [Report](#report) what the evidence shows and why no useful attempt fits the remaining budget.
 
-For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design); for inline steering measurements, see [causal screens](references/causal-screens.md).
+For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design).
 
 ## Appendix: how to do each step
 
 ### Clarify
 
-Even if the goal seems clear, ask questions whose answers could change the experiment. Show one real input, its current output, and a mock result. Ask: “Would this count as success? What’s missing?” Revise until the user agrees. A grilling skill can help choose the questions. In an active `pi-goals` plan, use its Ready step; otherwise get approval in chat.
+Even if the goal seems clear, ask questions whose answers could change the experiment. Show one real input, its current output, and a mock result. Ask: “Would this count as success? What’s missing?” Revise until the user agrees. A grilling skill can help choose the questions. In an active `pi-goals` plan, use its Ready step; otherwise get approval in chat. If a mock result is already approved or the user is AFK, quote the approved target and proceed without pausing.
 
 ### Brainstorm
 

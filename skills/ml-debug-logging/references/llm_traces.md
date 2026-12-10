@@ -71,6 +71,6 @@ def crop(text, keywords, head=40, tail=25, win=12, n_mid=2):
     return " ".join(out + [f"[…{len(w) - tail - pos} words…]", " ".join(w[-tail:])])
 
 # one line per reply, all samples, every condition:
-# - **c=+4** (407 words, [jsonl#L73](../data/demos/dose.jsonl#L73)): However, thisis not something ... […284 words…] ... but **the '6-year-old' ...
+# - **c=+4** (407 words, `data/demos/dose.jsonl#L73`): However, this is not something ... […284 words…] ... but **the '6-year-old' ...
 ```
 

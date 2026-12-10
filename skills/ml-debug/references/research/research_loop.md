@@ -154,46 +154,12 @@ and weird correlational measurements, and have nothing to show for it. If we wor
 script we watch it get better, we reuse the same code, we understand it better, and we squash the
 bugs. - wassname
 
-`train.py`. One file. The novel part is written as a readable narrative with tensor shapes in
-comments, so a reviewer can follow it top to bottom without opening other files.
-
-Each long run owns `outputs/<date>_<slug>_<seed>/`: resolved config, commit and argv provenance,
-`run.md`, rectangular metrics, ragged demos/generations, and checkpoints. A detached reader must
-be able to reconstruct and sanity-check the run from that directory.
-
-`run.md`, written by the training entry point, is valid Markdown and the result page. Start each
-stage with a heading and breadcrumb, then close it with elapsed time and peak GPU memory when
-relevant. Include the resolved config actually used; a decimated (about 30 to 60 row) metrics table;
-the first train and evaluation examples in raw form and as the model consumes them (for a
-transformer, special tokens and loss mask visible); and one full normal-path demo for every
-LLM-facing stage that exists. Each demo starts with its full setup (task, input as the model reads it,
-intervention, judge question, column meanings), then the results; read the demos before the metrics, as
-the first sanity check (wassname 2026-10-04: "the most important part"). Keep stdout sparse and print the log path. Re-emit a compact final
-result block: headline metric, full copyable result table, output path, and run identity.
-
-Keep `TODO validate:`, `FIXME:`, or `SHOULD:` beside the evidence it interprets. `SHOULD:` needs a
-mechanism, derivation, paper, or validated prior run; otherwise use `TODO validate:`
-([diagnostic_statements.md](../../../ml-debug-logging/references/diagnostic_statements.md) has the forms and examples). It carries a
-number only after the scale exercise (ex H) has been done.
-
-For a comparative result table: first column is an index linked to source, then short metadata,
-then the headline score and its inputs. Sort by the headline score; put an arrow on every header;
-bold meaningful per-column best cells; italicize controls and baselines; include floors; and use
-one table for each comparable group. Put the headline result and output path at the end of `run.md`.
-
-The raw event trace is the source of truth. Keep JSONL or Inspect records verbatim and link from
-`run.md` with a project-relative path and line where possible. Do not summarize away a failed,
-truncated, incoherent, refusing, saturated, or confounded output.
-
-For repository setup, not as a separate exploratory experiment: execute the real pipeline end to end on a tiny random model
-and small slice of every train, extract, and evaluation stage (2 batches, 2 updates). It is one
-command, takes a minute or two, and runs in the foreground; do not queue it behind real jobs. Use real loaders, I/O, LLM calls,
-and evaluation; reduce scale only. Annotate function inputs and outputs with `jaxtyping`, and
-activate `beartype` only for this smoke run (for example, `BEARTYPE=1`). Garbage scores are fine:
-it checks code paths, shapes, and dtypes, not scientific validity. A flipped sign, label leakage,
-an all-`-100` mask, or a bad metric can pass it.
-<!-- CLAUDE: direct compact integration of token-efficient-logging, markdown-tables, setup-repo,
-and jaxtyping. -->
+`train.py`, run directories, `run.md`, `SHOULD`/`TODO validate` statements, comparative result
+tables, raw JSONL/Inspect records, and the foreground smoke test (`BEARTYPE=1`) are defined in
+[ml-debug-setup](../../../ml-debug-setup/SKILL.md) and
+[ml-debug-logging](../../../ml-debug-logging/SKILL.md). Keep demos inside the training script and
+read them before the metrics as the first sanity check (wassname 2026-10-04: "the most important
+part").
 
 The timing pilot and the job label: [running.md](running.md).
 

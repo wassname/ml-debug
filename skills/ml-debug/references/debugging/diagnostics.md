@@ -72,6 +72,15 @@ for name, p in model.named_parameters():
 # no huge grads (explosion), reasonable magnitude across layers.
 ```
 
+**Clipping saturation & penalty-to-main gradient ratio**
+- Log the fraction of steps hitting `max_grad_norm` (`% clipped`). If ~100% of steps are clipped,
+  the optimizer is taking fixed-magnitude noisy steps rather than following gradient scale (check
+  batch size, LR, or per-group gradient norms).
+- With any auxiliary penalty or regularizer, log `||∇penalty|| / ||∇main||` over time per parameter
+  group. Auto-calibrating a penalty weight at initialization when the penalty sits near a flat
+  point (`||∇penalty|| ≈ 0`) can lock in a huge multiplier that creates positive feedback once the
+  parameter moves.
+
 **NaN/Inf detector hooks**
 ```python
 def nan_hook(module, input, output):
@@ -168,6 +177,9 @@ assert (x.grad[0, t+1:] == 0).all(), "leak: position t sees the future"
 ```
 
 ### Screening candidate control signals with gradients
+
+For the full procedure (lagged replay, gain control, and transfer checks), see
+[causal_screens.md](causal_screens.md).
 
 1. Name the supplied instruction, the unknown signal, and the later quantity used to measure its effect. If the target is *selection*, search upstream of execution: rewriting the measured activation can pass the readout test without selecting anything.
 2. Vary one command attribute in matched replays, keeping the later token IDs fixed. At each candidate's native interface capture the observed difference `delta = (donor - recipient).detach()`. On the recipient run, hook `live + gate[s] * delta` with scalar gates initially zero. Differentiate the signed later readout with respect to all gates together. The score is `grad_readout · delta`: sensitivity in a direction the model actually moved, not generic leverage. Preserve the gradient path through any intervening cache.

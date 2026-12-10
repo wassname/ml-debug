@@ -73,8 +73,10 @@ yourself. Without the script: `wc -l F; grep -n '' F | shuf -n 5 | cut -c1-800`.
 
 Then read one sampled record in full, in the form the model receives: special tokens, loss mask,
 label. Read the log from its first line to its last, not with `tail`. Read the generated samples
-before the metrics. For a spike or a collapse, quote the rows before it and state which column
-changed first.
+before the metrics, placing the target or reference output beside the model output when one exists
+so you do not grade against an unstated prior. For a spike or a collapse, quote the rows before it,
+state which column changed first, and check per-group breakdowns (parameter groups or module types)
+and auxiliary-to-main gradient ratios (`||∇penalty|| / ||∇main||`) before hypothesizing.
 
 ### PREDICT
 
@@ -86,8 +88,6 @@ changed first.
 2. In `run.md`, name the target behavior, what you measure, and a control that would expose a misleading score. For example, could repeating a keyword fool the judge?
 3. Record your current belief, what observations would raise or lower it, and what you would do next. Put each expected observation beside its measurement in the training script's log.
 <!-- PI/OpenAI: the scout loop owns the exploratory procedure. -->
-
-For control discovery, state whether the unknown is **what selects a command, what carries it, or what executes it**. Do not substitute a gain estimate that already assumes the manipulated variable is known. Use a gradient to shortlist candidates in their native activation spaces, not to declare an MV or discard every low scorer. See [the matched-replay screen and finite-swap checks](references/debugging/diagnostics.md#screening-candidate-control-signals-with-gradients).
 
 
 ### NULL
@@ -102,7 +102,7 @@ For a claim that compares A with B ("beats", "equal to", "worse than"), also sta
 
 1. Measured against. For each of the two numbers: the target or label it is an error against, its
    denominator, and the evaluation rows. This is the construct-validity question of PREDICT item
-   4, asked of a comparison. When the three differ, the numbers do not rank the two models
+   2, asked of a comparison. When the three differ, the numbers do not rank the two models
    (an error against an easier target is lower for that reason alone), with one exception: when
    you know which side the difference favours, a result against that side still holds. Say which
    side is the conservative one.
@@ -134,8 +134,13 @@ the conservative case and compare in one dir". -->
 List three or more explanations of the observation, each with a %. Include a bug in the training
 code, a bug in the evaluation or the metric, and a confound or shortcut. Assign a % to an unknown
 cause. For each explanation, quote the strongest evidence for it and against it. An explanation
-with no evidence against it is untested. State the cheapest test that separates the two most
-probable explanations, and the result that each predicts. While exploring, check the saved records first; if a measurement is missing, add it to the next goal-capable training run. Do not queue a diagnostic-only job. In confirming mode, run the test or state its cost.
+with no evidence against it is untested. Next step depends on whether a working method already
+exists:
+- **Exploring (no working method yet):** check saved records first, then combine all plausible
+  fixes into the next goal-capable run with per-cause diagnostics logged inline (scout mode). Do
+  not propose a single-variable control or diagnostic-only job unless two fixes directly conflict.
+- **Confirming (a working method exists):** state the cheapest test that separates the two most
+  probable explanations, the result each predicts, and run it or state its cost.
 
 ### REFERENCE
 
@@ -158,7 +163,7 @@ the tested mechanism. Add a logged metric for each point you accept.
 
 ## Run-time practices
 
-See [references/running.md](references/research/running.md) for the order of work.
+See [references/research/running.md](references/research/running.md) for the order of work.
 
 - Timing estimate in the job label (prior run or confirmation pilot): `50 steps in 5.5 s = 0.11 s/step; 5,000 steps = 9.2 min`.
 - Job label: `why: unsure whether the answer-only loss mask raises exact match vs job 37; resolve:
@@ -188,12 +193,13 @@ See [references/running.md](references/research/running.md) for the order of wor
 | read | when |
 |---|---|
 | [Exercises](references/research/exercises.md) | A step gives a result you cannot explain. For a complete audit, use [ml-debug-audit](../ml-debug-audit/SKILL.md). PREDICT is ex A and B, NULL is G and H, CAUSES is C, I and J, REFERENCE is E, FRESH EYES is F. |
-| [references/research_loop.md](references/research/research_loop.md) | Runs of an hour or more, a novel method, or an overnight agent: the two modes, choosing experiments, turning evidence into a decision, `MENTAL_MODEL.md`. |
+| [references/research/research_loop.md](references/research/research_loop.md) | Runs of an hour or more, a novel method, or an overnight agent: the two modes, choosing experiments, turning evidence into a decision, `MENTAL_MODEL.md`. |
 | [Debugging playbook](references/playbook.md) | Mental models, component isolation, baseline ladder, what to log, symptom tables. |
-| [references/diagnostics.md](references/debugging/diagnostics.md), [references/static_analysis.md](references/debugging/static_analysis.md) | Initial loss, overfit one batch, gradient flow, NaN hooks, leakage tracer; grep patterns for silent bugs. |
-| [references/engineering_lit_review.md](references/research/engineering_lit_review.md) | Before you copy a method from a paper, or when it works for the authors and not for you: papers as markdown, vendored code, `jargon.md`, and the implementation details that papers omit. |
-| [references/sweeps.md](references/research/sweeps.md) | Confirming mode: paired comparison and cross-seed reliability. |
-| [references/llm_judges.md](references/judges/llm_judges.md) | Before you report any LLM-judged number. Papers: [llm_judge_litreview.md](references/judges/llm_judge_litreview.md). Choosing or configuring a judge: [llm_judge_notes.md](references/judges/llm_judge_notes.md), including [many cheap questions plus one larger-model review](references/judges/llm_judge_notes.md#combining-jev-questions-with-one-larger-model-review). |
+| [references/debugging/diagnostics.md](references/debugging/diagnostics.md), [references/debugging/static_analysis.md](references/debugging/static_analysis.md) | Initial loss, overfit one batch, gradient flow, clipping and penalty ratios, NaN hooks, leakage tracer; grep patterns for silent bugs. |
+| [references/debugging/causal_screens.md](references/debugging/causal_screens.md) | Discovering an internal control signal or steering MV: state whether the unknown is what selects, carries, or executes a command, then run matched-replay screens and finite-swap checks (also summarized in [diagnostics.md](references/debugging/diagnostics.md#screening-candidate-control-signals-with-gradients)). |
+| [references/research/engineering_lit_review.md](references/research/engineering_lit_review.md) | Before you copy a method from a paper, or when it works for the authors and not for you: papers as markdown, vendored code, `jargon.md`, and the implementation details that papers omit. |
+| [references/research/sweeps.md](references/research/sweeps.md) | Confirming mode: paired comparison and cross-seed reliability. |
+| [references/judges/llm_judges.md](references/judges/llm_judges.md) | Before you report any LLM-judged number. Papers: [llm_judge_litreview.md](references/judges/llm_judge_litreview.md). Choosing or configuring a judge: [llm_judge_notes.md](references/judges/llm_judge_notes.md), including [many cheap questions plus one larger-model review](references/judges/llm_judge_notes.md#combining-jev-questions-with-one-larger-model-review). |
 | [metric_stuck.md](references/debugging/metric_stuck.md), [loss_surface.md](references/debugging/loss_surface.md), [time_series.md](references/debugging/time_series.md), [transformers.md](references/debugging/transformers.md), [research_taste.md](references/research/research_taste.md), [checklist.md](references/debugging/checklist.md) | By symptom or domain. `transformers.md` lists known-good LoRA and fine-tune configs (Axolotl, Unsloth, Tinker). |
 
 ## Your reply
@@ -225,7 +231,7 @@ NULL        <metric> <value>, and <value> at chance | for the base model | shuff
             noise: A - B = <value> over <n> items [<low>, <high>]; credence <NN>% -> <NN>%; excludes <what>, does not exclude <what>
 CAUSES      <NN>% <cause>. For: "<quote>" (<file:line>). Against: "<quote>" | untested
               (three or more; one is a bug in your own code or metric; a % on unknown)
-            test of the top two: <command> gave <output> | queued as <job> | not run: needs <GPU hours or $>
+            next (exploring: combined fix shot | confirming: test of top two): <command> gave <output> | queued as <job> | not run: needs <GPU hours or $>
 REFERENCE   <feature>: theirs <file:line> | mine <file:line> | same?   | no reference exists, searched <where>
 FRESH EYES  "<the first finding in its list>"
 ```

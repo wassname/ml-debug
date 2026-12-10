@@ -49,15 +49,16 @@ base model's. ELSE the adapter path is not an identity at initialisation.
 
 ## train -> metrics (every 100 steps)
 
-| step | answer loss ↓ | held-out exact match ↑ | grad norm | adapter movement |
+| step | answer loss↓ | held-out exact match↑ | grad norm | adapter movement |
 |---:|---:|---:|---:|---:|
 | 0 | 2.41 | 0.215 | 1.8 | 0.00 |
 | 100 | 1.02 | 0.340 | 1.1 | 0.61 |
 | 300 | 0.55 | 0.455 | 0.7 | 1.34 |
 | 600 | 0.41 | 0.470 | 0.6 | 1.71 |
 
-TODO validate: exact match is still rising at step 600 (0.455 to 0.470), so the run has not
-converged; compare with a 1,200-step run before reading the final value as the method's limit.
+TODO validate (60%): held-out exact match rises above the full-sequence run (`0.445`) by step 600
+while answer loss falls; if it is still climbing steeply at step 600, check a longer schedule
+before reading the final value as the method's limit.
 
 
 ## eval -> held-out demo 1 of 3 (sampled with seed 0, not selected by score)
@@ -80,7 +81,7 @@ Question: does a loss on answer tokens only raise exact match, compared with a l
 
 Table: held-out exact match after 600 steps, 200 problems, seed 0. Higher is better.
 
-| run | exact match ↑ | answer loss ↓ |
+| run | exact match↑ | answer loss↓ |
 |:---|---:|---:|
 | answer-only mask (this run) | **0.470** | 0.41 |
 | *full-sequence loss (stored run)* | *0.445* | 0.48 |

@@ -1,6 +1,6 @@
 ---
 name: ml-debug-logging
-description: "Write the run log of an ML training or evaluation script: one Markdown file, run.md, that states the question, shows each metric beside the expectation written for it, and ends with the result table. Use when you write or change logging code, when a log cannot be understood from its last 40 lines, when a table does not render, or when you write SHOULD, TODO validate or FIXME statements, when you set up loguru or tqdm, or when you log LLM prompts and generations. Replaces token-efficient-logging. Sub-skill of ml-debug."
+description: "Write run.md logs, result tables, and SHOULD checks. One Markdown file per ML training or evaluation run, stating the question, each metric beside its expectation, and the result table in the last 40 lines. Use when writing or changing logging code, fixing unreadable tables or tails, writing SHOULD, TODO validate or FIXME statements, setting up loguru or tqdm, or logging LLM prompts and generations. Replaces token-efficient-logging. Sub-skill of ml-debug."
 ---
 
 # The run log
@@ -19,7 +19,8 @@ Markdown. Full example: [example_run.md](references/example_run.md).
   (`↑`, `↓`). The best value in bold, baselines and floors in italics, one number per cell.
 - Each diagnostic statement directly under the metric it interprets.
 - One full demo per LLM-facing stage, as the model receives it: special tokens visible, not
-  truncated. Use the same prompt at each evaluation, so that a change in behaviour is visible.
+  truncated. Use the same prompt at each evaluation, so that a change in behaviour is visible,
+  and show the target or reference output beside the model output when one exists.
 - Final 40 lines: status, the question again, the complete result table, a link to the raw
   records, and the path of `run.md` as the last line. Nothing prints after it.
 - Print the numbers that bear on the question. Do not print a conclusion that the script cannot
@@ -29,7 +30,7 @@ Markdown. Full example: [example_run.md](references/example_run.md).
   processed) unless the count is the result.
 
 ```markdown
-| run | exact match ↑ | answer loss ↓ |
+| run | exact match↑ | answer loss↓ |
 |:---|---:|---:|
 | answer-only mask (this run) | **0.470** | 0.41 |
 | *full-sequence loss (stored run)* | *0.445* | 0.48 |
@@ -64,7 +65,9 @@ The rules below are the short form; the `markdown-tables` skill has the full rul
 - Progress bars go to stderr, outside both sinks: ASCII `tqdm` with `mininterval=120` and
   `maxinterval=120`. Do not print one line per step.
 - Close each stage with its elapsed time, and its peak GPU memory when relevant.
-- Compose one section as one f-string. Build tables with `tabulate(rows, headers, tablefmt="pipe")`.
+- Compose one section as one f-string. Build tables with
+  `tabulate(rows, headers, tablefmt="pipe", disable_numparse=True)` (without `disable_numparse`,
+  `tabulate` mangles commit hashes such as `3e41000` and formatted strings like `0.47 ±0.03`).
   Show a symmetric uncertainty as `value ±half-width`.
 
 ```python
