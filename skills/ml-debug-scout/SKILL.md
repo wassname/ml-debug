@@ -1,6 +1,6 @@
 ---
 name: ml-debug-scout
-description: "Scout and iterate 10m-2h ML runs until a method works. Strongly prefers 10-minute end-to-end runs even with a noisier evaluation."
+description: "Default workflow for iterative ML research and experiment loops before a working method exists: fast end-to-end moon-shot runs (10m-2h, strongly preferring ~10m informative runs even with noisier evals), manual raw-output debugging, and deferring extra seeds, sweeps, and ablations until a method works. Use for most ML research goals, open-ended method searches, and overnight autonomous runs."
 ---
 
 # Find a working method
