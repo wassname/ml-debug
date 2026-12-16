@@ -14,7 +14,7 @@ description: "Scout and iterate 10m-2h ML runs until a method works. Strongly pr
       2. Record predictions beside their metrics: `SHOULD [basis]:` or `TODO validate:`. **If** the design is new or materially changed and the run is expensive, [Review](#review) the design before launch. For a cheap run, just run it.
       3. Run the script. Read actual outputs before scores. Update your beliefs against the predictions.
       4. **If** the result appears to meet the goal, [Review](#review) the evidence with a fresh subagent from another model family. If the evidence holds, [Report](#report) the result beside the mock-up, check with the user, and **return**.
-      5. Otherwise, [diagnose](../ml-debug/SKILL.md#the-steps) the failure from the saved records. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
+      5. Otherwise, [diagnose](../ml-debug/SKILL.md#the-steps) the failure by manually reading raw outputs, logs, and code with your strongest judgement — not writing extra tests, audits, or paperwork. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
 3. [Report](#report) what the evidence shows and why no useful attempt fits the remaining budget.
 
 For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design).
