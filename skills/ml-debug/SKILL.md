@@ -15,7 +15,7 @@ Start with the skill that answers your question.
 |---|---|
 | Set up a research repo, including its smoke test | [ml-debug-setup](../ml-debug-setup/SKILL.md) |
 | Write or change the script that produces `run.md` | [ml-debug-logging](../ml-debug-logging/SKILL.md) |
-| Set up, calibrate, or debug an LLM as judge | [LLM-as-judge guide](references/judges/llm_judges.md) for measurement design; [wassname/llm-judge](https://github.com/wassname/llm-judge#install-and-try-without-a-key) for maintained code and a no-key smoke test |
+| Design, debug, or iterate on an LLM eval or LLM-as-judge (`%` vs bool, 4-stage signal check) | [ml-debug-eval](../ml-debug-eval/SKILL.md) (routes to [LLM-as-judge guide](references/judges/llm_judges.md) and [wassname/llm-judge](https://github.com/wassname/llm-judge#install-and-try-without-a-key)) |
 | Inspect new data, plan a run, diagnose it, or decide what to try next | `ml-debug`: [use the situation table below](#what-to-do-now) |
 | Scout, debug, and iterate an exploratory run toward the real goal | [ml-debug-scout](../ml-debug-scout/SKILL.md) |
 | Verify a finished run’s headline number from the records that produced it | [ml-debug-audit](../ml-debug-audit/SKILL.md) |
