@@ -2,6 +2,15 @@
 
 Appendix to the [ML Debugging skill](../../SKILL.md). This collects transformer-specific quotes, primary sources, and technical reports; start with the general debugging folklore first.
 
+## Stage-specific LLM R&D guides (quote-first)
+
+| Lifecycle stage | Guide | Primary scope |
+|---|---|---|
+| **Pre-training & architecture** | [llm_pretraining.md](llm_pretraining.md) | QK-Norm + post-sublayer norm, z-loss kernel parity, embedding WD, FP8/Hopper precision, MoE balancing, μP coordinate check, Power Lines (`τ_EMA`, `B_opt`/`B_crit`), WSD, Muon, FineWeb dedup & BPB evals |
+| **Mid-training & long-context** | [llm_midtraining.md](llm_midtraining.md) | WSD branching & LR floor for RL, microanneals, curriculum/memorization caps, special-token traps, model souping, YaRN NTK-by-parts & SWA layer rule, best-fit packing, intra-doc masking, replay ratios |
+| **Post-training & RLVR** | [llm_posttraining_rl.md](llm_posttraining_rl.md) | SFT `-100`/EOS/template parity, DeepSeek-R1 rule rewards & failed PRM/MCTS, DAPO (clip-higher, dynamic sampling, token-level loss, overlong), Dr.GRPO biases, OlmoRL/`open-instruct`, `verl` train-vs-inference mismatch & entropy, Tinker numerics check, MoE router replay, `</think>` masking |
+| **Distillation & synthetic data** | [llm_distillation.md](llm_distillation.md) | Gemma 2 pretraining logit KD, Qwen3 strong-to-weak on-policy distillation, GKD exposure bias & forward/reverse KL, `verl` OPD bugs (`forward_kl_topk_tail`, stop-grad), Megatron offline top-k KD, model collapse, execution feedback & judge separation |
+
 ## Start from a known-good config for the exact model
 
 Before writing a fine-tuning or LoRA config for a model family, copy one that already runs on it, and record any deliberate change and why. Look in this order:
@@ -131,7 +140,7 @@ For experiment design, keep the [Google Deep Learning Tuning Playbook](https://d
 [^unsloth]: Unsloth, ["Troubleshooting & FAQs"](https://docs.unsloth.ai/basics/troubleshooting-and-faqs) ([cache](../../../../docs/sources/full/training/documentation/unsloth_troubleshooting_faqs.md))
 [^goyal]: Goyal et al., ["Accurate, Large Minibatch SGD"](https://arxiv.org/pdf/1706.02677)
 [^super-convergence]: Smith and Topin, ["Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates"](https://arxiv.org/pdf/1708.07120)
-[^wsd]: Wen et al., ["Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective"](https://arxiv.org/pdf/2410.05192)
+[^wsd]: Wen et al., ["Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective"](https://arxiv.org/pdf/2410.05192) ([cache](../../../../docs/sources/full/papers/wen_2024_wsd_river_valley.md))
 [^nanochat]: Karpathy, [nanochat experiment log](https://github.com/karpathy/nanochat/blob/master/dev/LOG.md) ([cache](../../../../docs/sources/full/training/karpathy_nanochat_experiments.md))
 [^karpathy-recipe]: Karpathy, ["A Recipe for Training Neural Networks"](https://karpathy.github.io/2019/04/25/recipe/) ([cache](../../../../docs/sources/full/training/karpathy_recipe_training_nn_2019.md))
 [^nanochat-optimizer]: Karpathy, [`nanochat`](https://github.com/karpathy/nanochat) (`optim.py`: AdamW + Muon)
@@ -147,5 +156,5 @@ For experiment design, keep the [Google Deep Learning Tuning Playbook](https://d
 [^qwen3-report]: Qwen Team, ["Qwen3 Technical Report"](https://arxiv.org/pdf/2505.09388) ([cache](../../../../docs/sources/full/reports/qwen3_technical_report.md))
 [^llama3-report]: Meta AI, ["The Llama 3 Herd of Models"](https://arxiv.org/pdf/2407.21783) ([cache](../../../../docs/sources/full/reports/llama3_herd_technical_report.md))
 [^opt175b-report]: Zhang et al., ["OPT: Open Pre-trained Transformer Language Models"](https://arxiv.org/pdf/2205.01068) ([cache](../../../../docs/sources/full/reports/opt175b_technical_report.md))
-[^tinker-dpo]: Thinking Machines, [tinker-cookbook recipes/preference/dpo README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/dpo)
-[^tinker-rlhf]: Thinking Machines, [tinker-cookbook recipes/preference/rlhf README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/rlhf)
+[^tinker-dpo]: Thinking Machines, [tinker-cookbook recipes/preference/dpo README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/dpo) ([cache](../../../../docs/sources/full/training/documentation/tinker_dpo_readme.md))
+[^tinker-rlhf]: Thinking Machines, [tinker-cookbook recipes/preference/rlhf README](https://github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes/preference/rlhf) ([cache](../../../../docs/sources/full/training/documentation/tinker_rlhf_readme.md))

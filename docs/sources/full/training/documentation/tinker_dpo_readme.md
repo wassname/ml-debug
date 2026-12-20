@@ -1,0 +1,48 @@
+Source: https://github.com/thinking-machines-lab/tinker-cookbook/blob/b5432cbdc486b0e5615905331cdb80f0fabdb369/tinker_cookbook/recipes/preference/dpo/README.md
+Title: Tinker Cookbook: DPO Recipe
+Commit: b5432cbdc486b0e5615905331cdb80f0fabdb369
+Fetched-via: gh api repos/thinking-machines-lab/tinker-cookbook/contents/tinker_cookbook/recipes/preference/dpo/README.md?ref=b5432cbdc486b0e5615905331cdb80f0fabdb369 (raw), 2026-12-20
+Fetch-status: verbatim, full file verified against pinned GitHub commit
+
+# Direct Preference Optimization
+
+Please check our [doc](https://tinker-docs.thinkingmachines.ai/cookbook/preferences/dpo-guide/) for background on DPO.
+
+Here is an example command:
+```
+python -m tinker_cookbook.recipes.preference.dpo.train \
+    model_name=thinkingmachines/Inkling-2-Mini-Base \
+    dataset=hhh \
+    renderer_name=inkling2_role_colon \
+    learning_rate=1e-5 \
+    dpo_beta=0.1
+```
+
+After 50 training steps, the final logged step should look like:
+```
+             Step 49 (0-indexed)
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ Metric                ┃ Value          ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ accuracy              │ 0.484252       │
+│ batch_time            │ 53.474869      │
+│ chosen_reward         │ 0.001966       │
+│ clock_cycle:unique    │ 4615136.000000 │
+│ dpo_loss              │ 0.704496       │
+│ epoch                 │ 0              │
+│ learning_rate         │ 0.000000       │
+│ loss:sum              │ 0.704496       │
+│ margin                │ -0.016232      │
+│ num_pairs             │ 254            │
+│ num_tokens            │ 113633         │
+│ progress              │ 0.980000       │
+│ rejected_reward       │ 0.018199       │
+│ test/nll              │ 1.655777       │
+│ time/evals            │ 23.823420      │
+│ time/get_batch        │ 0.114482       │
+│ time/get_ref_logprobs │ 2.959605       │
+│ time/run_evaluator    │ 23.819492      │
+│ time/step             │ 26.576518      │
+│ time/total            │ 53.474869      │
+└───────────────────────┴────────────────┘
+```

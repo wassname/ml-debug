@@ -54,24 +54,51 @@ Use [ml-debug-rl](../../skills/ml-debug-rl/SKILL.md) for probe environments, pol
 
 ## Transformers, fine-tuning, and steering
 
-Start with [transformer/LLM guidance](../../skills/ml-debug/references/debugging/transformers.md), including its activation-steering section. The cache is stronger on training failures than on steering: some steering papers are linked from that reference but are not stored here.
+Start with [transformer/LLM guidance](../../skills/ml-debug/references/debugging/transformers.md) and its four stage-specific reference guides: [pre-training and architecture](../../skills/ml-debug/references/debugging/llm_pretraining.md), [mid-training and long-context](../../skills/ml-debug/references/debugging/llm_midtraining.md), [post-training and RLVR](../../skills/ml-debug/references/debugging/llm_posttraining_rl.md), and [distillation and synthetic data](../../skills/ml-debug/references/debugging/llm_distillation.md). The cache is stronger on training failures than on steering: some steering papers are linked from `transformers.md` but are not stored here.
+
+### Pre-training, scaling laws, optimizers, and data
+
+- [Yang et al., *Tensor Programs V* (μP)](full/papers/yang_2022_mup_tp5.md): zero-shot hyperparameter transfer and the coordinate-check diagnostic.
+- [Wen et al., *Understanding Warmup-Stable-Decay Learning Rates*](full/papers/wen_2024_wsd_river_valley.md): river-valley loss geometry, why loss drops during decay, and checkpoint branching.
+- [Bergsma et al., *Power Lines*](full/papers/bergsma_2025_power_lines.md): scaling laws for AdamW EMA timescale, weight decay with tokens-per-parameter and batch size, and optimal/critical batch size scaling strictly with dataset size.
+- [Penedo et al., *The FineWeb Datasets*](full/papers/penedo_2024_fineweb.md): web filtering, global vs per-dump fuzzy deduplication pitfalls, FineWeb-Edu, and informative small-scale evals.
+- [Karpathy's nanochat experiment log](full/training/karpathy_nanochat_experiments.md) and [Keller Jordan's modded-nanogpt README](full/project-readmes/kellerjordan_modded_nanogpt_readme.md): real experiment logs, architecture/optimizer ablations (Muon, QK-norm, value embeddings, logit softcapping), and distributed/dataloader bugs.
+- [Bekman's underflow/overflow debugger](full/training/documentation/bekman_debug_utils_transformers.md), [ML Engineering instability notes](full/debugging/bekman_ml_engineering_instabilities.md), and [NVIDIA Megatron-LM low-precision training guide](full/training/documentation/megatron_lm_low_precision_training.md): numerical precision (FP8/BF16), activation/gradient overflow, and the frames preceding a loss spike.
+- [Phil Wang's x-transformers README](full/project-readmes/lucidrains_x_transformers_readme.md): implementation recipes, normalization, and stability techniques. [His issue replies](excerpts/lucidrains_issue_replies.md) are the only place he says whether a surprising line is a bug, a constraint, or a scale artefact.
+
+### Mid-training and long-context extension
+
+- [Peng et al., *YaRN*](full/papers/peng_2023_yarn.md): NTK-by-parts RoPE frequency interpolation and attention temperature scaling vs naive position interpolation.
+- Disclosed mid-training recipes (annealing mixes, repacking, long-context RoPE/YaRN, and replay ratios) live in the technical reports below: [OLMo 2](full/reports/olmo2_technical_report.md), [OLMo 3](full/reports/olmo3_technical_report.md), [MAI-Thinking-1](full/reports/mai_thinking_1_technical_report.md), [Qwen3](full/reports/qwen3_technical_report.md), [Llama 3](full/reports/llama3_herd_technical_report.md), and [SmolLM2](full/reports/smollm2_technical_report.md).
+
+### SFT, preference tuning, and reasoning RL (GRPO / RLVR)
 
 - [Hugging Face, debugging the training pipeline](full/training/documentation/hf_llm_course_ch8_4_debugging_pipeline.md): walk through data, tokenization, batches, and the training loop.
-- [Unsloth troubleshooting](full/training/documentation/unsloth_troubleshooting_faqs.md), [Axolotl debugging](full/training/documentation/axolotl_debugging.md), and [Axolotl stability](full/training/documentation/axolotl_training_stability.md): chat templates, label masks, caches, learning rate, and training diagnostics. Version-dependent practitioner documentation.
-- [Karpathy's nanochat experiment log](full/training/karpathy_nanochat_experiments.md): actual changes, comparisons, and failures while developing a transformer. A development log, not a controlled benchmark of every choice.
-- [Bekman's underflow/overflow debugger](full/training/documentation/bekman_debug_utils_transformers.md) and [ML Engineering instability notes](full/debugging/bekman_ml_engineering_instabilities.md): numerical failures and the steps preceding a loss spike.
-- [Phil Wang's x-transformers README](full/project-readmes/lucidrains_x_transformers_readme.md): implementation recipes, normalization, and stability techniques. [His issue replies](excerpts/lucidrains_issue_replies.md) are the only place he says whether a surprising line is a bug, a constraint, or a scale artefact.
+- [Unsloth troubleshooting](full/training/documentation/unsloth_troubleshooting_faqs.md), [Axolotl debugging](full/training/documentation/axolotl_debugging.md), and [Axolotl stability](full/training/documentation/axolotl_training_stability.md): chat templates, label masks (`-100`), EOS/BOS parity, caches, learning rate, and SFT/GRPO diagnostics. Version-dependent practitioner documentation.
+- [Yu et al., *DAPO*](full/papers/yu_2025_dapo.md) and [Liu et al., *Dr. GRPO*](full/papers/liu_2025_dr_grpo.md): GRPO failure modes and fixes (clip-higher against entropy collapse, dynamic sampling for zero-variance groups, token-level loss, overlong reward shaping, and removing length and difficulty-std biases).
+- [verl rollout correction](full/training/documentation/verl_rollout_corr.md), [verl RL kernel zero-mismatch](full/training/documentation/verl_rl_kernel_zero_mismatch.md), and [verl entropy collapse](full/training/documentation/verl_entropy.md): diagnosing and fixing train-vs-inference logprob mismatch (TIS/MIS/RS, mismatch metrics, kernel alignment) and entropy collapse.
+- [AllenAI open-instruct GRPO](full/training/documentation/open_instruct_grpo.md), [Hugging Face Open-R1 README](full/project-readmes/huggingface_open_r1_readme.md), and [NVIDIA Megatron-LM MoE router replay](full/training/documentation/megatron_lm_router_replay.md): production GRPO/RLVR implementations and MoE routing consistency in RL.
+- [Tinker Cookbook RL numerics check](full/training/documentation/tinker_rl_numerics_check.md), [Tinker DPO README](full/training/documentation/tinker_dpo_readme.md), and [Tinker RLHF README](full/training/documentation/tinker_rlhf_readme.md): testing sampler-vs-trainer logprob divergence and comparing offline DPO against online RLHF.
+
+### Distillation and synthetic data
+
+- [Agarwal et al., *On-Policy Distillation of Language Models* (GKD)](full/papers/agarwal_2023_gkd_on_policy_distillation.md): exposure bias of sequence-level KD, student-generated rollouts, and forward KL vs reverse KL vs JSD.
+- [verl on-policy distillation](full/training/documentation/verl_opd.md), [Tinker Cookbook distillation README](full/training/documentation/tinker_distillation_readme.md), and [NVIDIA Megatron-LM offline logits distillation](full/training/documentation/megatron_lm_offline_logits_distillation.md): dense token-level reverse KL advantage, tokenizer alignment, and offline top-k logit caching.
+- [Shumailov et al., *The Curse of Recursion* (Model Collapse)](full/papers/shumailov_2023_model_collapse.md): early vs late collapse, tail truncation on recursively generated data, and retaining real human data.
+- Production distillation and synthetic-data filtering reports live below: [Gemma 2](full/reports/gemma2_technical_report.md), [Qwen3](full/reports/qwen3_technical_report.md), [DeepSeek-R1](full/reports/deepseek_r1_technical_report.md), [Hermes 4](full/reports/hermes4_technical_report.md), and [MAI-Thinking-1](full/reports/mai_thinking_1_technical_report.md).
 
 ## Disclosed model-training recipes
 
 Use model-team reports to recover training recipes and compare implementations; their benchmark scores do not validate a recipe for a different model or budget.
 
-- [OLMo 3](full/reports/olmo3_technical_report.md): model stages, data, evaluation, and the released training flow. [OLMo-core README](full/project-readmes/olmo_core_readme.md) describes its implementation project.
-- [MAI-Thinking-1](full/reports/mai_thinking_1_technical_report.md): reasoning-model development, RL, infrastructure, and system-level trade-offs.
-- [Hermes 4](full/reports/hermes4_technical_report.md): data curation, reasoning control, and evaluation. [Atropos README](full/project-readmes/nous_atropos_readme.md) describes the LLM RL framework.
-- [DeepSeek-V3](full/reports/deepseek_v3_technical_report.md): architecture, numerical precision, infrastructure, and the training schedule.
-- [Qwen3](full/reports/qwen3_technical_report.md): pretraining/post-training, thinking modes, data filtering, and on-policy distillation.
-- [Llama 3](full/reports/llama3_herd_technical_report.md) and [OPT-175B](full/reports/opt175b_technical_report.md): large-run engineering, interruptions, and instability/recovery experience.
+- [OLMo 2](full/reports/olmo2_technical_report.md) and [OLMo 3](full/reports/olmo3_technical_report.md): stability architecture (QK-norm, post-norm, z-loss), Dolmino mid-training, model souping, OlmoRL, and the released training flow. [OLMo-core README](full/project-readmes/olmo_core_readme.md) describes its implementation project.
+- [DeepSeek-V3](full/reports/deepseek_v3_technical_report.md) and [DeepSeek-R1](full/reports/deepseek_r1_technical_report.md): FP8/MoE architecture and schedule (V3); GRPO, R1-Zero failure modes, cold-start SFT, failed PRM/MCTS attempts, and reasoning distillation (R1).
+- [Qwen3](full/reports/qwen3_technical_report.md): pretraining/mid-training stages, long-context ABF/YaRN/DCA, thinking modes, synthetic data filtering, and strong-to-weak on-policy distillation.
+- [Gemma 2](full/reports/gemma2_technical_report.md): logit-level knowledge distillation replacing next-token prediction for 2B/9B pretraining, logit soft-capping, and local-global attention.
+- [SmolLM2](full/reports/smollm2_technical_report.md): 11T-token multi-stage data-centric pretraining and mid-training curriculum (FineMath, Stack-Edu, FineWeb-Edu) with live bottleneck debugging.
+- [MAI-Thinking-1](full/reports/mai_thinking_1_technical_report.md): reasoning-model development, zero-synthetic pretraining, 256K context repacking, RL climbs, infrastructure, and system-level trade-offs.
+- [Hermes 4](full/reports/hermes4_technical_report.md): data curation, reasoning control (`</think>` termination), judge separation, and evaluation parity. [Atropos README](full/project-readmes/nous_atropos_readme.md) describes the LLM RL framework.
+- [Llama 3](full/reports/llama3_herd_technical_report.md) and [OPT-175B](full/reports/opt175b_technical_report.md): large-run engineering, 6-stage long-context extension, annealing replay, interruptions, and instability/recovery experience.
 
 The [project READMEs](full/project-readmes/) describe implementations; they do not contain the code.
 
