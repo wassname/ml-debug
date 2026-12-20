@@ -81,5 +81,5 @@ Close with a hand-drawn 2–4 line `cowsay -f cat` outside-view punchline callin
 | Exploratory scout loop | [ml-debug-scout](../ml-debug-scout/SKILL.md) |
 | Verify a finished run's headline number / log to journal | [ml-debug-audit](../ml-debug-audit/SKILL.md) / [ml-debug-journal](../ml-debug-journal/SKILL.md) |
 | RL or derivative/PINN losses | [ml-debug-rl](../ml-debug-rl/SKILL.md) / [ml-debug-pinn](../ml-debug-pinn/SKILL.md) |
-| LLM pre/mid/post-training, RLVR, distillation & configs | [transformers.md](references/debugging/transformers.md) (pre/mid/post-training, RLVR, distillation, Axolotl/Unsloth/Tinker) |
+| LLM pre/mid/post-training, RLVR, distillation & configs | [transformers.md](references/debugging/transformers.md): [pre-training](references/debugging/llm_pretraining.md), [mid-training](references/debugging/llm_midtraining.md), [post-training/RLVR](references/debugging/llm_posttraining_rl.md), [distillation](references/debugging/llm_distillation.md) |
 | Playbook, diagnostics, static analysis, causal screens | [playbook.md](references/playbook.md), [diagnostics.md](references/debugging/diagnostics.md), [static_analysis.md](references/debugging/static_analysis.md), [causal_screens.md](references/debugging/causal_screens.md) |
