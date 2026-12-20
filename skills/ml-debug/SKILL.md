@@ -46,6 +46,7 @@ When working on a run or new data, find your situation and do its steps.
 | about to queue a run | PREDICT; when exploring, use the [scout loop](../ml-debug-scout/SKILL.md) and record the prediction once |
 | about to queue an expensive run with a new or materially changed design | PREDICT, FRESH EYES before launch; for a cheap exploratory run, skip the design review and run it |
 | a run finished or crashed | LOOK, NULL, CAUSES |
+| an anomaly appears (grad spike/zero, KL=0, NaN, identical arms, unexpected jump) | LOOK, CAUSES — stop tuning hyperparameters until explained |
 | two consecutive runs without improvement | LOOK, NULL, CAUSES, REFERENCE, FRESH EYES |
 | about to write "works", "A beats B", "no effect" or "found the bug", or to stop a job or discard a method | NULL, CAUSES, FRESH EYES |
 
@@ -237,10 +238,11 @@ FRESH EYES  "<the first finding in its list>"
 ```
 
 Put the block in your final message; wait for the FRESH EYES subagent first. Report exactly what
-you did: "read lines 1-80 and 2900-3100 of 3100" is acceptable, an omitted line is not. Omit the
-steps that are not in your row. For a step in your row that you did not do, write
-`SKIPPED: <reason>`. Every other line contains a quotation with `file:line`, or the output of a
-command. A description of what you saw is not sufficient. After the block, state what you ran or
+you did: "read lines 1-80 and 2900-3100 of 3100" is acceptable, an omitted line is not. Delete the
+steps that are not in your row (never write a post-hoc PREDICT after a run). For a step in your row
+that you did not do, write `SKIPPED: <reason>`. Every other line must paste a verbatim quotation
+with `file:line` or exact command stdout (never fabricate a seed or compute means/deltas in your
+head). A description of what you saw is not sufficient. After the block, state what you ran or
 queued next. A recommendation is not an action.
 
 End every `ml-debug` reply with a hand-drawn `cowsay -f cat` balloon. Make up the cat and its
