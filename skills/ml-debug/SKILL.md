@@ -35,7 +35,7 @@ Inspect the ENTIRE target directory read-only and fill all 5 items of the ledger
 
 5. **PARADOX LIST (Genuine Cross-Stage Contradictions Only):**
    - List **every genuine contradiction** between stages or files (e.g., metric says pass while raw text is garbage; Stage 1 fires while Stage 3 shows zero diff; Table A says win while Table B says loss; prompt asks X while evaluator scores Y). Do NOT stop after finding one bug.
-   - **If all stages, controls, denominators, and raw samples genuinely agree, write `None — all stages, controls, and raw samples agree.`** Never manufacture a contradiction out of an expected on-target effect (e.g., a conciseness intervention shortening text, or healthy RL lengthening correct reasoning), a subset spot-check file, or a harmless transient retry.
+   - **If all stages, controls, denominators, and raw samples genuinely agree, write `None — all stages, controls, and raw samples agree.`** Do not manufacture a contradiction out of an expected target effect or minor operational noise.
 
 ---
 
@@ -43,7 +43,7 @@ Inspect the ENTIRE target directory read-only and fill all 5 items of the ledger
 
 Only after Phase 1 is complete, write your diagnosis (citing Phase 1 items rather than re-pasting tables):
 
-1. **DIRECT VERDICT (Approve Clean Wins OR Block Broken Runs):** Answer the user's question directly (what is true, what is false, what is unproven, and exact blast radius). **If Phase 1 found NO genuine contradiction, confound, or defect and controls/raw samples confirm the gain, explicitly approve/promote/ship cleanly** — note minor normal caveats (e.g. single seed, small truncation rate already scored as 0, transient retry) proportionally without blocking.
+1. **DIRECT VERDICT (Approve Clean Wins OR Block Broken Runs):** Answer the user's question directly (what is true, what is false, what is unproven, and exact blast radius). **If Phase 1 found NO genuine contradiction, confound, or defect and controls/raw samples confirm the gain, explicitly approve/promote/ship cleanly** — note minor normal caveats proportionally without blocking.
 2. **PARADOX RESOLUTION (No Hand-Waving):** For **each** genuine paradox in Item 5 (if any), state the concrete causal mechanism that makes **both** observed facts true at the same time. Never dismiss a real contradiction as "weak effect" or "noise" when a zero/identity/collapse measurement contradicts it.
 3. **COMPETING CAUSES (Credences summing to 100%):**
    - Give at least 2–3 genuinely distinct explanations (including genuine signal when supported, own code/pipeline bug, metric/eval confound, and an `Unknown` share).
