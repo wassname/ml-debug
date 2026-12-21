@@ -24,7 +24,7 @@ description: "Write a lab report in RESEARCH_JOURNAL.md (/arj) for a run, analys
 Write one entry when a run, batch of exploratory runs, analysis, or decision changes a belief,
 exposes a bug, or establishes a dead end worth remembering. Synthesize a rapid batch into one
 entry linking each `run.md`. For a finished or crashed run, run `LOOK`, `NULL`, and `CAUSES` in
-`ml-debug` (or `ml-debug-v2`) first.
+`ml-debug` first.
 
 Before appending, print this three-line zoom-out check in chat:
 
@@ -88,8 +88,10 @@ More examples (including a bug discovery that voids an earlier entry with `Voids
   otherwise write `not tested`.
 - **Stay calibrated and readable:** the `##` heading never claims more than `Does not prove / to
   revisit` allows; a failed run shows this implementation failed, not the method. Delete internal
-  codenames instead of defining them; follow `annoy-less` for literal prose and `markdown-tables`
-  for result tables. Most lab reports run 250 to 450 words outside tables.
+  codenames instead of defining them; use literal words (no em dashes, cheerleading, or work
+  counts; `annoy-less` if installed) and result tables with direction arrows glued to headers, best
+  value bold, and controls italic (`markdown-tables` if installed). Most lab reports run 250 to 450
+  words outside tables.
 - **Shorter entries:** for a pre-run plan/decision, state the one-sentence question, baseline,
   decider's words, credence shifts, and actions. For a reading note or idea, write one paragraph
   (quoted source + location, then your reading with credence; no table).
