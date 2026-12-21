@@ -88,8 +88,8 @@ More examples (including a bug discovery that voids an earlier entry with `Voids
   otherwise write `not tested`.
 - **Stay calibrated and readable:** the `##` heading never claims more than `Does not prove / to
   revisit` allows; a failed run shows this implementation failed, not the method. Delete internal
-  codenames instead of defining them; use literal prose (`annoy-less`) and clean tables
-  (`markdown-tables`). Most lab reports run 250 to 450 words outside tables.
+  codenames instead of defining them; follow `annoy-less` for literal prose and `markdown-tables`
+  for result tables. Most lab reports run 250 to 450 words outside tables.
 - **Shorter entries:** for a pre-run plan/decision, state the one-sentence question, baseline,
   decider's words, credence shifts, and actions. For a reading note or idea, write one paragraph
   (quoted source + location, then your reading with credence; no table).
