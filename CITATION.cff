@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use ml-debug in your research or agent workflow, please cite it as below."
+type: software
+title: "ML Debugging Folklore: A Practitioner Debugging Skill for LLM Agents"
+authors:
+  - family-names: Clark
+    given-names: Michael J.
+    alias: wassname
+    affiliation: "AI Safety ANZ"
+    orcid: "https://orcid.org/0009-0008-9023-8720"
+repository-code: "https://github.com/wassname/ml-debug"
+license: MIT
+abstract: "A practitioner ML debugging and research-setup skill suite for LLM agents and researchers."
+keywords:
+  - machine-learning
+  - debugging
+  - agent-skills
+  - research-engineering
