@@ -31,7 +31,7 @@ If the gradient is nonzero and the parameter *can* change the metric:
 - Optimizer state: AdamW momentum from earlier training can resist a direction change. Try resetting optimizer state or a warmup.
 - Conditioning: if the metric needs coordinated changes across many parameters (rotating several layers at once), the per-parameter gradient may be too small even when the aggregate signal is large.
 
-## A rough map (a guide, not a verdict)
+## A rough map (a guide, not a conclusion)
 
 | d(loss)/d(metric) | d(metric)/d(param) | Same value with the term off? | Reading |
 |---|---|---|---|

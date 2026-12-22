@@ -23,8 +23,8 @@ detects runtime errors, shape errors and dtype errors.
   has no room). Do not put it in the queue.
 - Harness: the same entry point and the same code as the real run, with a smaller config (a
   `--fast-dev-run` flag or preset on the dataclass config). Keep gradient checkpointing and any
-  forward/backward hooks enabled in the smoke run whenever the real run uses them—recompute runs
-  forward hooks twice and the first pass can run under `no_grad`, so skipping them hides real bugs.
+  forward/backward hooks enabled in the smoke run whenever the real run uses them (recompute runs
+  forward hooks twice and the first pass can run under `no_grad`, so skipping them hides real bugs).
   Do not write a second, "lite" harness.
 - Coverage: enough steps to trigger each periodic action (checkpoint save, scheduler step,
   evaluation). If the pipeline has a disk cache, run it twice, so that the cache-read path executes.
@@ -55,8 +55,7 @@ if os.environ.get("BEARTYPE"):
 
 ## The training script reads like pseudocode
 
-One file. The new logic (forward pass, loss, update) is linear, top to bottom, with shapes in the
-signatures. Diagnostics are inline, not in a second script.
+One file, named `scripts/main.py` (or `train.py`, `<400` lines), not a temporary experiment codename like `run_scout.py` or `run_moonshot.py`. Structure it as a **Composed Method** over **Deep Modules**: expand the active training/research steps linearly top to bottom with shapes in the signatures (no callback-framework inversion of control like `Trainer`/Lightning), and keep diagnostics inline rather than in a second script.
 
 ```python
 from jaxtyping import Float, Int
@@ -77,7 +76,7 @@ for step, batch in enumerate(loader):
 
 ## Config and command line
 
-One dataclass holds the config; the command line is generated from it (`tyro.cli(Cfg)`). The
+One dataclass holds the config; the command line is generated from it (`tyro.cli(Cfg)`). Bind parameters to the verb or method that uses them (typed subconfigs, per-method tagged configs, or Python factory presets via `tyro.extras.overridable_config_cli(PRESETS)`) rather than multi-layer YAML inheritance or a flat God-config. The
 `argv` then describes a variant completely, so log it and put it in every result row. Defaults
 are the current best settings, so that a run with no flags is the current best method.
 
@@ -106,9 +105,11 @@ outputs/20260301T1140_answer_mask_s0/
   ckpt_0600.safetensors  # zero-padded step, so that files sort in order
 ```
 
-Name files so that the path states the purpose: `docs/specs/20260301_answer_mask.md`, not
-`SPEC_4.md`; `scripts/data/01_fetch.py`, not `get_data_monday.py`. Agents do not edit a path that
-contains `human`.
+Name files so that `ls` shows the primary entry point and groups scripts by action:
+
+- Primary entry point: `scripts/main.py` (or `train.py`), not an experiment codename (`run_scout.py`, `run_moonshot.py`).
+- Distinguishing verb/stage first in flat folders (`eval_olmo.py`, `plot_scaling.py`, `prepare_dolma.py`, not `olmo_eval.py`, `flagship_demos.py`, or `get_data_monday.py`). Because `ls` sorts left to right, putting the role first lets a reader scan the left edge and immediately see the inventory (e.g. 2 `plot_*` scripts, an `eval/` folder of 4 evals, a `scratch/` folder of temporary scripts). A subfolder does the same grouping once 3+ scripts share a stage, dropping the repeated verb (`scripts/plot/scaling.py`, `scripts/eval/demos.py`, `scripts/data/01_fetch.py`).
+- Date or stage number first where order matters: `docs/specs/20260301_answer_mask.md` (not `SPEC_4.md`), `scripts/data/01_fetch.py`. Agents do not edit a path that contains `human`.
 
 ## Results across runs
 
@@ -166,7 +167,7 @@ and their code. A coined name is unique and long enough to signpost: "token-edit
 
 - `docs/papers/`: the papers the work builds on, as Markdown, so that an agent can grep and quote
   them with a line number.
-- `docs/vendor/`: the reference implementation, as a pinned submodule, for the REFERENCE step of
+- `docs/vendor/`: the reference implementation, as a pinned submodule, for the `REFERENCE + BISECT` step of
   `ml-debug`: compare `feature | theirs (file:line) | mine`.
 
 ## Outlets for throwaway work

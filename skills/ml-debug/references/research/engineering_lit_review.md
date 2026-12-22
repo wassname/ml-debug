@@ -31,7 +31,7 @@ Search in this order: links inside the paper markdown (`grep -o 'github.com/[^ )
 abstract page, HF collections named in the paper, `gh search repos "<title>"` and by arXiv id and
 author handles (see the `gh` skill), then web search for "<title> replication" / "reproduction".
 
-Judge each repo before you trust it, and record the verdict in `VENDOR.md`:
+Judge each repo before you trust it, and record the assessment in `VENDOR.md`:
 
 | Question | Evidence to look at |
 |:--|:--|

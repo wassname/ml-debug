@@ -68,7 +68,7 @@ pueue follow <id> | tail -n 40      # for a job that is still queued: pueue wait
 
 The wake-up means that the job ended, not that it succeeded: the pipe returns the exit status of
 `tail`. Read the 40 lines, and check the result with `pueue status`. Do not poll with `sleep`.
-Then read the whole of `run.md`, not its tail, before you report (the LOOK step).
+Then read the whole of `run.md`, not its tail, before you report (Phase 1: Evidence ledger).
 
 ## Lab report
 

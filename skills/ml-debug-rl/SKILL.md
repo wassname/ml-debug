@@ -3,7 +3,7 @@ name: ml-debug-rl
 description: "RL-specific debugging: probe environments, reward engineering, diagnostics, hyperparameter defaults, and reference implementations. Sub-skill of the ml-debug skill. Use when debugging reinforcement learning systems."
 ---
 
-# RL-Specific Debugging
+# RL-specific debugging
 
 Everything in [ml-debug](../ml-debug/SKILL.md) applies, plus RL has unique challenges:
 
@@ -48,7 +48,7 @@ These are deterministic, easy to factor out, fast to test.
 
 Schulman: "as a rule of thumb, usually want everything to be mean 0 and standard deviation 1 for observations."
 
-For rewards: hand-scale so that value targets land in [-10, +10], ideally [-3, +3] [Jones 2021]. The hyperparameters from papers are tuned for this range.
+For rewards: hand-scale so that value targets fall in [-10, +10], ideally [-3, +3] [Jones 2021]. The hyperparameters from papers are tuned for this range.
 
 > Don't be tempted to write an adaptive reward scaling scheme. It's extra nonstationarity. Just hand-scale. -- Andy Jones
 
@@ -87,7 +87,7 @@ For reward normalization: rescale but DON'T shift the mean [Schulman 2017]. Shif
 **7. Reward engineering.** [Irpan 2018, Schulman 2017]
 
 - Rewards must have *variance*. If all rewards are equal, there's nothing to learn.
-- Rescaling rewards from [-1, 1] to [0, 1] was the game-changer for at least one practitioner stuck on Pendulum.
+- Rescaling rewards from [-1, 1] to [0, 1] made the method learn for at least one practitioner stuck on Pendulum.
 - Shaping rewards (e.g., distance to target instead of sparse success/fail) gives much faster learning but changes the problem.
 - Don't shift reward mean (changes the MDP).
 

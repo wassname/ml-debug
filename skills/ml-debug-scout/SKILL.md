@@ -1,6 +1,6 @@
 ---
 name: ml-debug-scout
-description: "Default workflow for iterative ML research and experiment loops before a working method exists: fast end-to-end moon-shot runs (10m-2h, strongly preferring ~10m informative runs even with noisier evals), manual raw-output debugging, and deferring extra seeds, sweeps, and ablations until a method works. Use for most ML research goals, open-ended method searches, and overnight autonomous runs."
+description: "Default workflow for iterative ML research and experiment loops before a working method exists: fast end-to-end exploratory runs (10m-2h, strongly preferring ~10m informative runs even with noisier evals), manual raw-output debugging, and deferring extra seeds, sweeps, and ablations until a method works. Use for most ML research goals, open-ended method searches, and overnight autonomous runs."
 ---
 
 # Find a working method
@@ -14,7 +14,7 @@ description: "Default workflow for iterative ML research and experiment loops be
       2. Record predictions beside their metrics: `SHOULD [basis]:` or `TODO validate:`. **If** the design is new or materially changed and the run is expensive, [Review](#review) the design before launch. For a cheap run, just run it.
       3. Run the script. Read actual outputs before scores. Update your beliefs against the predictions.
       4. **If** the result appears to meet the goal, [Review](#review) the evidence with a fresh subagent from another model family. If the evidence holds, [Report](#report) the result beside the mock-up, check with the user, and **return**.
-      5. Otherwise, [diagnose](../ml-debug/SKILL.md#the-steps) the failure by manually reading raw outputs, logs, and code with your strongest judgement — not writing extra tests, audits, or paperwork. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
+      5. Otherwise, [diagnose](../ml-debug/SKILL.md#phase-1-blind-evidence-ledger) the failure by manually reading raw outputs, logs, and code with your strongest judgement, instead of writing extra tests, audits, or paperwork. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
 3. [Report](#report) what the evidence shows and why no useful attempt fits the remaining budget.
 
 For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design).
@@ -31,7 +31,7 @@ For an independent perspective, use an oracle skill if available or give fresh s
 
 ### Review
 
-Use a fresh subagent from another model family. Give it the approved goal and mock-up, not your verdict. Before an expensive run, give it the proposed training script and evaluation: “Could this run produce the requested result? What else could look like success?” Before reporting success, even on a cheap run, give a new reviewer the script, `run.md` and raw evaluation outputs: “What do these examples establish against the mock-up? What do they fail to show?” Check objections against the records and fix material problems before claiming success. If no cross-family review is available, label the result unreviewed.
+Use a fresh subagent from another model family. Give it the approved goal and mock-up, not your conclusion. Before an expensive run, give it the proposed training script and evaluation: “Could this run produce the requested result? What else could look like success?” Before reporting success, even on a cheap run, give a new reviewer the script, `run.md` and raw evaluation outputs: “What do these examples establish against the mock-up? What do they fail to show?” Check objections against the records and fix material problems before claiming success. If no cross-family review is available, label the result unreviewed.
 
 ### Report
 

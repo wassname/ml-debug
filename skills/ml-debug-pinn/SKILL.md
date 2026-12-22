@@ -4,7 +4,7 @@ description: "PINN (Physics-Informed Neural Network) training and debugging, and
 ---
 
 
-# PINN Training Best Practices
+# PINN training best practices
 
 Consolidated from: NeuralPDE.jl tests/docs, ConFIG repo, Wang et al. 2021, Rathore et al. 2024 (ICML), ml_debug folklore, and practical experience. Heat-exchanger-specific notes in [references/heat_exchanger.md](references/heat_exchanger.md).
 
@@ -17,7 +17,7 @@ Epistemic status: Patterns confirmed across multiple sources. Where sources disa
 A loss on a derivative fails silently more often than a loss on a value: the derivative can be wrong,
 unreachable for the architecture, or untrained, while the total loss still falls. So do the steps of
 your row and show them in the block under [Your reply](#your-reply). These are added to the steps of
-the main `ml-debug` skill (LOOK, PREDICT, NULL, CAUSES), not a replacement for them.
+the main `ml-debug` skill (Evidence ledger, `PREDICT`, Complete table audit, Competing causes), not a replacement for them.
 
 | when | steps |
 |---|---|
@@ -25,7 +25,7 @@ the main `ml-debug` skill (LOOK, PREDICT, NULL, CAUSES), not a replacement for t
 | a run finished | TERMS |
 | one loss term does not fall, or the loss falls and the solution is wrong | DERIVATIVE, TERMS, then Section 4 |
 | the derivative is fitted to labels (a teacher's gradient or Jacobian), not to an equation | DERIVATIVE, TERMS, [Section 11](#11-derivative-labels-sobolev-training) |
-| about to write that the method works, or that it fails | TERMS item 1 and item 6, then NULL and CAUSES of `ml-debug` |
+| about to write that the method works, or that it fails | TERMS item 1 and item 6, then Complete table audit and Competing causes of `ml-debug` |
 
 ### DERIVATIVE
 
@@ -71,8 +71,7 @@ Do this after each run. Put the numbers in the run report, not in a side script.
    its relative error sits at 1.0 and the other terms look healthy.
 5. Held-out error for each term beside its training error. They overfit at different times.
 6. The use. Compare the solution with a classical solver, or run the task that the model is for.
-   A lower residual or derivative error is a proxy; see NULL in `ml-debug` for when two such errors
-   can be compared at all.
+   A lower residual or derivative error is a proxy; see Complete table audit (Phase 1 item 2) in `ml-debug` for comparing against baselines and controls.
 
 ### Your reply
 
@@ -98,7 +97,7 @@ is a failure that cost hours there or is a standard PINN failure in the sections
 
 ---
 
-## 0. Before You PINN: Complexity Ladder and Baselines
+## 0. Before you PINN: complexity ladder and baselines
 
 PINNs are complex. Before trusting a PINN, work up the complexity ladder and compare against simpler baselines at each level. Each level should beat the previous one or you're adding complexity for nothing.
 
@@ -132,7 +131,7 @@ Nondimensionalize the governing equations *before* feeding them to the network. 
 
 This also makes the input domain ~[0,1] naturally, which is what NeuralPDE.jl examples assume but never say why.
 
-If you can't nondimensionalize cleanly (unknown material properties, mixed units), at minimum z-score each input/output channel so the network sees zero-mean unit-variance data.
+If you can't nondimensionalize directly (unknown material properties, mixed units), at minimum z-score each input/output channel so the network sees zero-mean unit-variance data.
 
 > Rathore et al. 2024: "the estimate of the κ grows polynomially with nres" -- but this is in raw units. Nondimensionalization reduces the effective condition number by making all PDE coefficients O(1).
 > Source: https://arxiv.org/pdf/2402.01868, Section 8.2 (Theorem 8.4), empirical check in Appendix F.5
@@ -222,7 +221,7 @@ Adam(0.1) -> Adam(0.01) -> Adam(0.001)
 
 ---
 
-## 4. Loss Design and Gradient Pathologies
+## 4. Loss design and gradient pathologies
 
 ### The core problem
 
@@ -326,13 +325,13 @@ For 2D problems with radial integrals: use a regular grid in r (including r=0 an
 
 ---
 
-## 6. Property Mappings & Multi-Episode Training
+## 6. Property mappings and multi-episode training
 
 > Domain-specific: differentiable EoS wrapping (REFPROP/PCHIP), IC handling for plant data, multi-episode training. See [references/heat_exchanger.md](references/heat_exchanger.md).
 
 ---
 
-## 7. Validation and General ML Debugging
+## 7. Validation and general ML debugging
 
 ### PINN-specific checks
 
@@ -381,7 +380,7 @@ This takes 5 minutes and saves hours.
 
 ---
 
-## 8. Multi-Loss Training Details
+## 8. Multi-loss training details
 
 If you must use multiple loss terms (and in PINNs you usually must):
 
@@ -436,7 +435,7 @@ For large or geometrically complex domains, split into subdomains each with a lo
 
 **Physics reparameterization**: Instead of learning u(x,t) from scratch, solve for the deviation from a known approximate solution: u(x,t) = u_approx(x,t) + delta(x,t), where the NN learns delta. If u_approx is good, delta is small and the landscape is smoother. The approximate solution can be the steady-state solution, a linearization, or a coarse numerical solution.
 
-## 10. PIKANs (Kolmogorov-Arnold Networks for PINNs)
+## 10. PIKANs (Kolmogorov-Arnold networks for PINNs)
 
 > Toscano et al. 2024: PIKANs "lead to smaller models and may also contribute to lowering computational cost while maintaining good accuracy."
 > Source: https://arxiv.org/pdf/2410.13228
@@ -487,7 +486,7 @@ failure of the optimiser.
 - A derivative label at one point is noisier than a value label. The mean of the labels over
   neighbouring points of the same trajectory was an easier target, and its fit served the
   downstream use better. Errors against the raw and the averaged labels are not comparable
-  (NULL in `ml-debug`, "measured against").
+  (Complete table audit in `ml-debug`: compare only metrics measured against the same target).
 - An error on the derivative did not order models as the downstream use did. Decide by the use.
 - A model tied to one function (output = value, own derivative = slope) should be compared with
   a two-head model on the same inputs and the same two targets. The difference is the cost of the

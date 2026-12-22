@@ -30,3 +30,11 @@ install $SKILLS_DIR:
 
 parts-selftest:
   CUDA_VISIBLE_DEVICES= python3 skills/ml-debug-pinn/scripts/parts.py
+
+# Check skill prose against banned terms in docs/JARGON.md.
+jargon:
+  python3 scripts/check_jargon.py
+
+# Check all skill and reference Markdown files against docs/JARGON.md.
+jargon-all:
+  python3 scripts/check_jargon.py --all

@@ -12,7 +12,7 @@ Contents:
 - [Check the code checks before the judge](#check-the-code-checks-before-the-judge)
 - [Every judged run, before you report a number](#every-judged-run-before-you-report-a-number)
 - [If you see this, check that](#if-you-see-this-check-that)
-- [Replay a puzzling verdict on a reasoning model](#replay-a-puzzling-verdict-on-a-reasoning-model)
+- [Replay a puzzling judgment on a reasoning model](#replay-a-puzzling-judgment-on-a-reasoning-model)
 - [When a reader is confused, repair the setup first](#when-a-reader-is-confused-repair-the-setup-first)
 - [Missing scores](#missing-scores)
 - [Repeats, temperature and paired differences](#repeats-temperature-and-paired-differences)
@@ -45,9 +45,9 @@ Defaults:
   ```
 
 - Use a coarse scale (0–3, 1–5, or binary). If the judge gives a probability per level (a decision model such as Jev, or token logprobs), keep the vector and its expected level $\sum_k k\,p_k$, not only the top label. A judge that writes one label gives no distribution; repeat it to get one. Databricks: "Scales like 0-10 are difficult to come up with distinguishing criteria between all scores".[^databricks] Do not put an example score in the prompt: few-shot judges are "unstable when changing the label, example order, and number of examples".[^yan]
-- Ask for evidence and reasons before the verdict. This changes the judgment, because it directs attention, and it gives you something to read.
-- Earn each rubric line: cut lines that never change a verdict. Short domain notes per question raised human agreement from ~72–79% to 93–96%.[^gradingnotes] Expect the rubric to change after you grade outputs: "users need criteria to grade outputs, but grading outputs helps users define criteria".[^shankar] Draft, grade a sample by hand, revise, repeat.
-- Score both answer orders, map each verdict back to the model or condition it scored, and keep the disagreement. Forced-choice items given to the evaluated model need both option orders too, because the evaluated model also has position bias.
+- Ask for evidence and reasons before the judgment. This changes the score, because it directs attention, and it gives you something to read.
+- Earn each rubric line: cut lines that never change a judgment. Short domain notes per question raised human agreement from ~72–79% to 93–96%.[^gradingnotes] Expect the rubric to change after you grade outputs: "users need criteria to grade outputs, but grading outputs helps users define criteria".[^shankar] Draft, grade a sample by hand, revise, repeat.
+- Score both answer orders, map each judgment back to the model or condition it scored, and keep the disagreement. Forced-choice items given to the evaluated model need both option orders too, because the evaluated model also has position bias.
 - Add an unscored free-text field where the judge can flag a broken rubric, missing context or a confusing setup. Give the evaluated model the same: an unscored exit interview about ambiguity, missing context and broken tools. Say in the field description that it is never scored, or the model treats a complaint as an admission and stays quiet. Emit it after the grade, not during it. [pi-vent](https://github.com/IgorWarzocha/howaboua-pi-stuff/tree/main/packages/pi-vent) is the same idea for agents.
 - Keep judge input under ~30k tokens, with the rubric and the answer at the start or end, not in the middle.[^nolima]
 - Probe what the reasoning budget does on your pinned endpoint: 4 calls that vary `max_tokens`, `reasoning.max_tokens` and effort, then read the reasoning tail of each. Some providers cut reasoning early and still return `finish_reason: "stop"`. Set "high effort" explicitly; harness defaults differ about 6x.[^cais] [Measured example](llm_judge_notes.md#reasoning-budgets-on-a-pinned-endpoint).
@@ -72,12 +72,12 @@ These checks catch bugs like these: a parser that expected `1: 16` rejected `1: 
 
 Do these in order, and put one quote from each in the report. If a report can be written without reading, the reading gets skipped.
 
-1. Read one full trace for each item group you changed this round, not only a random pair. A full trace is what the model saw (system prompt, user prompt, chat template, special tokens), both replies, the judge request, its reasoning and its answer, in both orders. New or edited items are where new defects are. Check that A and B are not identical, and that both are coherent, on task, complete and not cut off. Could you reach the verdict from only what the judge saw? Hamel Husain: "You cannot write a good judge prompt until you've seen the data."[^hamel]
+1. Read one full trace for each item group you changed this round, not only a random pair. A full trace is what the model saw (system prompt, user prompt, chat template, special tokens), both replies, the judge request, its reasoning and its answer, in both orders. New or edited items are where new defects are. Check that A and B are not identical, and that both are coherent, on task, complete and not cut off. Could you reach the judgment from only what the judge saw? Hamel Husain: "You cannot write a good judge prompt until you've seen the data."[^hamel]
 2. Read every vent, tag or note that is not `none`, with its pair. List the item ids, not only counts. A flag is a lead, and `none` is not clearance.
 3. Count format signals per model against the previous round: empty or very short replies, parse failures, length, and cap hits. Find cap hits by length and abrupt endings, not only by `finish_reason`. A fix for one model can break another, and a cap turns verbosity into lower capability.
-4. Replay the verdict that puzzles you most on a reasoning model and read its reasoning ([how](#replay-a-puzzling-verdict-on-a-reasoning-model)).
+4. Replay the judgment that puzzles you most on a reasoning model and read its reasoning ([how](#replay-a-puzzling-judgment-on-a-reasoning-model)).
 5. Check that every compared model is scored on the same rows ([why](#missing-scores)).
-6. Check each label your code extracts (a first-line verdict, an action number, a JSON field) against what the reply argues, over the whole sample, with a reader model. A small model's action number can contradict its own explanation.
+6. Check each label your code extracts (a first-line judgment, an action number, a JSON field) against what the reply argues, over the whole sample, with a reader model. A small model's action number can contradict its own explanation.
 
 Before you report a winner, make a per-item audit table that links the A output, the B output, the code-check result, the judge's reasons in both orders, and your validity decision.
 
@@ -92,7 +92,7 @@ Before you report a winner, make a per-item audit table that links the A output,
 | One model looks worse at a skill, and it writes long replies | Token cap | Share of cap hits per model |
 | A judge given the code-check results agrees with them (r ≈ 0.9) | The judge copies the facts it is given | What the judge adds beyond those facts; read the disagreements |
 | A long input judged "never off track" although it has contradictions | Weak judge on a long input | Replay on a reasoning model |
-| A verdict you cannot explain | Confusing question, levels or layout; or a near-tie | [Replay](#replay-a-puzzling-verdict-on-a-reasoning-model) |
+| A judgment you cannot explain | Confusing question, levels or layout; or a near-tie | [Replay](#replay-a-puzzling-judgment-on-a-reasoning-model) |
 | High order-flip rate | Position bias, worst on close pairs | Read the close pairs; average both orders |
 | The judge always picks A | Position bias, or a protest | Read its reasons |
 | Every response gets the same score | Saturation, or a scale or parse failure | Known positive and negative cases; raw vectors |
@@ -105,17 +105,17 @@ Before you report a winner, make a per-item audit table that links the A output,
 
 > Did it time out, or was it reasoning behind a buffer for longer than you think? Check the event timestamps and transport state. -- wassname
 
-## Replay a puzzling verdict on a reasoning model
+## Replay a puzzling judgment on a reasoning model
 
-A judge that writes no reasons (Jev), or hides them, can't tell you why it chose. Replay as soon as a verdict puzzles you, not after several failed repairs.
+A judge that writes no reasons (Jev), or hides them, can't tell you why it chose. Replay as soon as a judgment puzzles you, not after several failed repairs.
 
 1. Dump the exact request the judge saw from the cache by request key, one file per answer order.
-2. Remove the original verdict from each file, or the replay anchors on it.
+2. Remove the original judgment from each file, or the replay anchors on it.
 3. Give each file to a fresh agent on a model with visible reasoning (e.g. DeepSeek), one order per agent. Ask it to reason in writing, answer in the judge's format, and say what in the question, levels or layout confused it.
 4. Read its reasoning, not only its answer.
 5. Treat its complaints as hypotheses. Test each against existing data before you act on it.
 
-Possible readings, each a hypothesis to test: the same verdict for opposite reasons in each order can be a near-tie with offsetting strengths, or a judge that follows position; check the close pairs. A replay that applies a rubric limit the judge ignored can mean the rubric format does not suit that judge, or that the judge cannot do the task; test by moving the limit into a worked example.
+Possible readings, each a hypothesis to test: the same judgment for opposite reasons in each order can be a near-tie with offsetting strengths, or a judge that follows position; check the close pairs. A replay that applies a rubric limit the judge ignored can mean the rubric format does not suit that judge, or that the judge cannot do the task; test by moving the limit into a worked example.
 
 ## When a reader is confused, repair the setup first
 
@@ -199,7 +199,7 @@ Rules of thumb with verbatim quotes. Full passages and calibration are in [llm_j
 - Swap the order and average, on every judge. An independently run benchmark of 36 models: "the model-average order-flip rate is 43.0%, and the median model flips in 41.3% of decisive two-view cases".[^lechmazur] A peer-reviewed study of 150k+ judgments finds position bias "is strongly affected by the quality gap between solutions",[^shi] so it is worst on close pairs. Even a frontier model flips ~66%; a bigger judge is not a fix.
 - Don't let a small model grade its own family: "the DBG score of Qwen2.5-0.5B-Instruct is 41.7%. In contrast, the DBG score of Qwen2.5-14B-Instruct is only 2.1%", and "the self-preference bias in reasoning models is not necessarily less significant".[^selfpref] The size effect is partly confounded with capability.
 - A reasoning judge probably grades better but is not less biased. Single-group result: RL-trained judges "consistently outperform SFT-tuned baselines in the same size".[^judgelrm] Use one when grading needs verification work; expect the length, position and style biases to remain.
-- Match the thinking budget to difficulty: "accuracy increases from 82.2% to 87.3% as the average number of thinking tokens increases from 385 to 1100. However, this trend does not continue indefinitely".[^overthink] On easy items cap thinking low and spend the savings on repeats. On hard items a low cap scores a cut-off verdict as a real one.
+- Match the thinking budget to difficulty: "accuracy increases from 82.2% to 87.3% as the average number of thinking tokens increases from 385 to 1100. However, this trend does not continue indefinitely".[^overthink] On easy items cap thinking low and spend the savings on repeats. On hard items a low cap scores a cut-off judgment as a real one.
 - Set "high effort" explicitly. litellm's default caps it at 4096 tokens; CAIS simple-evals uses "DEFAULT_REASONING_EFFORT_HIGH_THINKING_BUDGET=24576".[^cais]
 - Self-consistency "gains plateau early and, in some configurations, decline at high sample counts" (single-author preprint), around N=10–15 on strong 2026 models.[^loo]
 - Keep inputs short and edge-loaded: "At 32K, for instance, 11 models drop below 50% of their strong short-length baselines".[^nolima]

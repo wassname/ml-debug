@@ -8,7 +8,7 @@ Appendix to the [ML Debugging skill](../../SKILL.md). The general idea behind a 
 2. Vary one parameter per sweep when you can (all-else-equal). If you vary two, effects confound and you can't attribute the result.
 3. Within each (group, seed), z-score the metric across the parameter values. This removes the per-seed baseline offset so you compare *shapes*, not absolute levels.
 4. Aggregate the z-scores across seeds per value, then take a t-stat: `mean_z / (std_z / sqrt(n_seeds))`. `|t| > 2` with 4+ seeds is a real, reliable effect; `t ~ 0` is no consistent effect.
-5. For numeric parameters, also fit a linear trend (Pearson r) and t-test it: a clean dose-response is `r` near +/-1 with a significant t-stat.
+5. For numeric parameters, also fit a linear trend (Pearson r) and t-test it: a monotonic dose-response is `r` near +/-1 with a significant t-stat.
 
 ```py
 for group in groups:

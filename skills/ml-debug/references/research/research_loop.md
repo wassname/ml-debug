@@ -96,7 +96,7 @@ of debugging rounds alone is not enough. For a brief update, use `busy`'s resear
 Missing evidence blocks the next experiment only when it could invalidate that experiment,
 make it uninterpretable, or create an unacceptable cost or risk. Explain that connection.
 Otherwise investigate it alongside useful authorized work. Reporting defects are not
-automatic training gates. Keep the full checks below; use them to choose what to do next.
+automatic training checks. Keep the full checks below; use them to choose what to do next.
 <!-- Codex: addresses audits that listed checks but hid decisive evidence and delayed experiments. -->
 
 ## How ML debugging differs
@@ -144,7 +144,7 @@ find a reason", side-cars, hyperparameter obsession); my wording. -->
 Defaults for a long research loop (runs of an hour or more, a novel method, an agent working
 overnight). A short debugging call on an existing script creates none of these.
 
-Do not write a side-car probe script. Build up the one training script so it has all the metrics
+Do not write a separate probe script. Build up the one training script so it has all the metrics
 you need inline as you go, with short interpretable demos at many stages: init, mid train, post
 train, eval, then one long unclipped demo at the end. Demos and probes should not be separate
 runs, they should be quick sanity checks inside the main train script, and the script should write
@@ -209,8 +209,8 @@ Keep the list in `docs/JARGON.md` when working in a long loop.
 
 Take the names from the latest one or two papers the work builds on, and from their code, before
 any name of your own. A name you must coin is unique in the project, says what the thing is, and
-is long enough to signpost: "token-edit pair", not "twin"; "latent classes", not "classes"; "the
-state-dependent part of the slope", not "the gates" on first use. A coined short term requires every
+is long enough to signpost: "token-edit pair", not "twin"; "latent classes", not "classes";
+"the state-dependent part of the slope", not "the gates" on first use. A coined short term requires every
 later reader to look up its definition. Agents do not open `JARGON.md` before they coin a term, so
 enforce the banned terms with a lint on the files that agents write.
 <!-- CLAUDE (PI, Fable), 2026-11-15: wassname had to correct "code", "slot" and "twin" in one

@@ -49,7 +49,7 @@ def analyze_component(loss_fn, x_range, y_range, n=80):
 
 | Pattern | Meaning | Action |
 |---------|---------|--------|
-| Gradient arrows point toward desired region | Loss is well-shaped | Ship it |
+| Gradient arrows point toward desired region | Loss is well-shaped | Keep this loss |
 | Large flat region (zero gradient) | Dead zone: optimizer stuck if it lands here | Add curvature, change init, or reparameterize |
 | Gradient magnitude 1000x in one axis vs another | Imbalanced: one axis dominates | Rescale, use log-space, or normalize |
 | Saddle point at origin | Common with product-form losses (A*B) | Switch to additive (log A + log B) for independent gradients |

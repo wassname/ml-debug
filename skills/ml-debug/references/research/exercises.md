@@ -53,7 +53,7 @@ A job is stopped, or an idea dropped, only after the audit (the ml-debug-audit s
 
 > Build it up as you go, don't think you can build it ahead of time. Be focused on a strong mental model of what options you have (including architectural changes and losses) that you think should affect what metrics in the logs. -- wassname
 
-The table lives in `MENTAL_MODEL.md` (or in your reply, for a short call). Correct it before each
+The table is in `MENTAL_MODEL.md` (or in your reply, for a short call). Correct it before each
 run and show it.
 
 | option | metric it should affect | direction and order | possible outcomes and model updates | GPU / elapsed time |
@@ -130,7 +130,7 @@ when they match the method, `←` for conceptual assignment, shapes in trailing 
 parameter counts per module. Omit imports, device moves, error handling, and other boilerplate.
 Add a Mermaid forward/backward diagram when it clarifies the design. Give this material, and no
 diagnosis, to a fresh reviewer from a different model family where one is available. Ask for its
-assumptions, likely bugs, and first test. Show its verdict; if no reviewer is available, say so in
+assumptions, likely bugs, and first test. Show its diagnosis; if no reviewer is available, say so in
 the report.
 
 ### ex G: what else could score well (small)

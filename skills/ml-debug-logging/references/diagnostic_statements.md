@@ -4,7 +4,7 @@ Read this when writing or auditing the lines that tell a later reader what a met
 
 ## Preserve epistemic status
 
-Most first-pass expectations are hypotheses. Label them honestly:
+Most first-pass expectations are hypotheses. Label them accurately:
 
 ```text
 TODO validate: NLL should fall below the base model after the cosine LR starts dropping; compare with the base trajectory and two prior runs.
@@ -64,4 +64,4 @@ Do not collect a wall of statements far from their evidence. Do not repeat them 
 
 Describe what an observation discriminates before prescribing a fix. Include a diagnosis or repair only when the causal link has been validated repeatedly or the user has explicitly recorded it as institutional knowledge.
 
-When designing a training diagnostic that you cannot justify mechanistically, do the PREDICT and CAUSES steps of the `ml-debug` skill. If it still lacks support, leave it as `TODO validate:` instead of filling the gap with a plausible threshold.
+When designing a training diagnostic that you cannot justify mechanistically, do `PREDICT` and Competing causes in the `ml-debug` skill. If it still lacks support, leave it as `TODO validate:` instead of filling the gap with a plausible threshold.

@@ -25,3 +25,20 @@ Quoting them is grounding data; rewording them injects assistant bias.
 - `skills/<installed-name>/SKILL.md` is the entry point for each skill.
 - Put scripts an agent runs and references or examples it reads under the skill that uses them. Put copyable templates in that skill’s `assets/`.
 - `docs/sources/` separates full texts, excerpts, and unchecked copies; `examples/` holds standalone demos; root `scripts/` is for repository-wide maintenance.
+
+## Names
+
+Prefer standard terms from each field's canonical references (Goodfellow ch. 11, Agans, Ng, Miller, Cover & Thomas, Nocedal & Wright, Sutton & Barto, PyTorch/Hugging Face docs, Transformer Circuits, DAPO/GKD, and LessWrong epistemics) over coined project words or informal LLM metaphors. Full field glossary, toolkit names, and allowed domain exceptions: [docs/JARGON.md](docs/JARGON.md). Run `just jargon` after editing any `SKILL.md` (and `just jargon-all` to check references too). Rows below mix canonical terms with actions rather than literal find-and-replace.
+
+| write instead | not | context |
+|---|---|---|
+| condition, treatment, control (experimental design) | `arm`, `leg` | experimental variants |
+| parameter or threshold (name the exact one) | `knob`, `dial` | configurable settings |
+| check, filter, or milestone condition | `gate` (except NN gates) | workflow checks |
+| conclusion, decision, or judgment | `verdict` | post-evidence judgment |
+| release, merge, or promote | `ship` | advancing verified work |
+| state what passed or was absent (e.g. verified, defect-free) | `clean`, `cleanly` | avoid vague quality labels |
+| Evidence ledger / Complete table audit / Competing causes | `LOOK`, `NULL`, `CAUSES` | `ml-debug` Phase 1 and Phase 2 names |
+| precondition / fail-fast assertion | `fail-loud guard` | runtime invariant checks |
+| separate probe script | `side-car probe` | standalone diagnostic script |
+| exploratory run | `moon-shot` | fast end-to-end attempt |

@@ -108,7 +108,7 @@ for f in files:
             print(t if n is None else f"{f.name}:{n}: {t[:200]}")
 
 print("""
-Now show under LOOK in your reply:
+Now record in Phase 1 (Evidence ledger) of your reply:
 - for each data file: the seed and the sampled line numbers, then each record that surprised you
   with its file:line, a short quote, and the one thing you did not expect. The script picked the
   records, so do not swap them for better examples. If none surprised you, say so.
