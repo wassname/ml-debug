@@ -21,11 +21,10 @@ Within the agreed budget, stop **only** when the target is met and verified by b
 
 Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restricted) before run 1. **Re-read and update it at the start of every turn and after every run** so the loop survives context compaction and job wake-ups.
 
-Keep it to **one compact table** for the current target evaluation (follow the `markdown-tables` and `tufte-viz` skills):
+Keep it to **two compact tables** for the current target evaluation (follow the `markdown-tables` and `tufte-viz` skills):
 
-- Do **not** split "Ideas tracker" and "Score history" into separate tables or repeat methods per run. Each idea (with indented `&nbsp;&nbsp;↳` sub-ideas under its parent) gets one row carrying `best↑`, `prospect↑`, `iters`, and `climb`.
-- Erase redundant columns (`Status`, `Run #`): `iters = 0` already marks untried ideas, `climb` shows chronological score history, and `notes` marks `running`/`queued` plus the latest defect or next fix. Add at most one gating constraint column (such as `dmg↓`) beside `best↑` if the target requires it; fold secondary eval splits into `<details>` or link them.
-- Once a search exceeds ~20 plotted points, pair the table with one minimal `tufte-viz` climb plot (iteration on x, score on y, target and baseline lines).
+1. **Ideas board (one table for both ideas and score climb):** do **not** split "Ideas tracker" and "Score history" into separate tables or repeat methods per run. Each idea (with indented `&nbsp;&nbsp;↳` sub-ideas under its parent) gets one row carrying `best↑`, `prospect↑`, `iters`, `climb`, and brief `notes`. Erase redundant columns (`Status`, `Run #`): `iters = 0` marks untried ideas, `climb` shows chronological history, and `notes` marks `running`/`queued` plus the latest defect or fix. Add at most one gating constraint column (such as `dmg↓`) beside `best↑` if the target requires it; fold secondary eval splits into `<details>` or link them. Once a search exceeds ~20 plotted points, pair the table with one minimal `tufte-viz` climb plot (iteration on x, score on y, target and baseline lines).
+2. **Conceptual learnings, reframings & systemic fixes:** a short companion table right below the Ideas board. Separating this from `notes` keeps `notes` scannable and forces you to operate at the conceptual and systemic level rather than local hyperparameter tweaks. Whenever a systemic fix lifts one idea, list the other tried ideas it applies to and raise their `prospect↑`. If 2–3 iterations add nothing to this table, stop micro-tuning, step back to reframe the problem, or switch ideas.
 
 ```markdown
 # Scout board: Qwen3-0.6B math word problems
@@ -50,9 +49,17 @@ Mode: **AUTONOMOUS SCOUT (NEVER STOP)** — do not pause until target is verifie
 
 <sub>Table: Ideas grouped by parent family (`↳` rows are indented sub-ideas) and ordered by family max `prospect↑` (highest first). `best↑` is dev exact match; `prospect↑` is the estimated probability of reaching `0.65` within remaining budget, leaning toward exploration; `iters` counts completed run-diagnose-revise cycles; `climb` lists chronological scores (`err` if crashed before scoring; compact to `start → … → last` past 5 runs).</sub>
 
+### Conceptual learnings, reframings & systemic fixes
+
+| iter | learning, reframing, or systemic fix | applies to (ideas lifted / re-opened / ruled out) |
+|---:|:---|:---|
+| 2 | Systemic fix: teacher prompts missed the chat system tag, scrambling targets | Lifted `on-policy distillation` (+0.24); applies to `+ reverse KL` |
+| 5 | Reframing: full-sequence SFT spends ~90% of gradient on prompt/filler tokens; focus loss on reasoning and answer tokens | Lifted `answer-only loss` (+0.21) & `+ difficulty curriculum`; parked `LoRA rank 64` |
+| 7 | Conceptual learning: step reward without length cap induces verbose filler instead of solving steps | Blocks raw `GRPO step reward` until length penalty is added |
+
 Scout decision (auto — execute immediately, do not pause for user):
-- Completed: iter #9 on `on-policy distillation` (idea iter 2: 0.24 → 0.48, prompt bug fixed, truncation remains).
-- Explore vs exploit: keep fixing `on-policy distillation` (70% prospect, steep climb); if iter 3 stalls, switch to untried `+ reverse KL` (65%) or `synthetic CoT rewrite` (55%).
+- Completed: iter #9 on `on-policy distillation` (idea iter 2: 0.24 → 0.48, systemic prompt-tag fix landed, decode truncation remains).
+- Explore vs exploit & level check: keep fixing `on-policy distillation` (70% prospect, steep climb); systemic prompt-tag fix carries over to `+ reverse KL` (65%); if iter 3 stalls, switch to untried `synthetic CoT rewrite` (55%) rather than micro-tuning.
 - Next action (launching now): `on-policy distillation` iter 3 (raise max decode length, 15m run, follower attached).
 ```
 
@@ -65,7 +72,7 @@ Scout decision (auto — execute immediately, do not pause for user):
    2. **Build and smoke-test:** Put training, evaluation, inline examples, probes, and diagnostics in one named script (`ml-debug-logging` for `run.md`; no separate probe scripts). Smoke-test in the foreground first (fast GPU if free, or CPU).
    3. **Size and predict:** Choose **10 minutes to 2 hours** including evaluation, strongly preferring ~10 minutes if a smaller run still informs the next decision (two hours buys up to 12 informed iterations). Record `SHOULD [basis]:` or `TODO validate:` predictions beside metrics. [Review](#review) before launch only when the design is new/materially changed and the run is expensive; for cheap runs, run immediately.
    4. **Run and wake automatically:** Launch the script and attach a background follower (`pueue follow <id> | tail -n 40` via the `pueue` skill, or background task). Do not poll with `sleep` and do not wait for the user.
-   5. **Inspect raw outputs, diagnose, and update `SCOUT.md`:** Read raw outputs before scores. Diagnose failures with [Phase 1 (Evidence ledger)](../ml-debug/SKILL.md#phase-1-blind-evidence-ledger) by manually reading raw outputs, logs, and code rather than writing extra tests or audits. Update `SCOUT.md` (`iters`, `climb`, `best↑`, `prospect↑`, `notes`, total progress). Log major belief updates or ruled-out ideas in `RESEARCH_JOURNAL.md` ([ml-debug-journal](../ml-debug-journal/SKILL.md)).
+   5. **Inspect raw outputs, diagnose, and update `SCOUT.md`:** Read raw outputs before scores. Diagnose failures with [Phase 1 (Evidence ledger)](../ml-debug/SKILL.md#phase-1-blind-evidence-ledger) by manually reading raw outputs, logs, and code rather than writing extra tests or audits. Update `SCOUT.md` (`iters`, `climb`, `best↑`, `prospect↑`, `notes`, total progress, and any new conceptual learning, reframing, or systemic fix in Table 2). Log major belief updates or ruled-out ideas in `RESEARCH_JOURNAL.md` ([ml-debug-journal](../ml-debug-journal/SKILL.md)).
    6. **Check stop conditions, else continue automatically:**
       - **If** the result meets the target, run a blind cross-family [Review](#review). If the evidence holds, [Report](#report) and **return**. If review finds a defect, record it in `SCOUT.md`, fix it, and keep looping.
       - **Otherwise**, write the 3-line `Scout decision (auto)` block at the bottom of `SCOUT.md` and immediately launch the next iteration (fix plausible causes together, check if the same bug hit other tried methods, branch a sub-idea, or switch to a higher-`prospect↑` idea). Defer extra seeds, sweeps, and single-change ablations until a method works.
@@ -99,6 +106,6 @@ Use a fresh subagent from another model family (`FRESH EYES`). Give it the appro
 
 ### Report
 
-Catch up a tired reader in one page or less (use the `annoy-less` skill if available). Open with the single `SCOUT.md` table (total iterations, per-idea `iters`, `climb`, `prospect↑`, and indented sub-ideas). Show the best candidate's actual raw output beside the approved mock-up, state what was ruled out and what remains unknown, and link `SCOUT.md` and the latest `run.md`.
+Catch up a tired reader in one page or less (use the `annoy-less` skill if available). Open with the `SCOUT.md` Ideas board and its **Conceptual learnings, reframings & systemic fixes** table (total iterations, per-idea `iters`, `climb`, `prospect↑`, indented sub-ideas, and high-level shifts). Show the best candidate's actual raw output beside the approved mock-up, state what was ruled out and what remains unknown, and link `SCOUT.md` and the latest `run.md`.
 
 <!-- Drafted by PI/OpenAI from wassname's research loop; revised 2026-12-24 (AGY/Gemini) to add Karpathy NEVER STOP autonomy rule, persistent single-table SCOUT.md board, and explore-vs-exploit prospectivity tracking. -->
