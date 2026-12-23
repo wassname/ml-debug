@@ -1,40 +1,104 @@
 ---
 name: ml-debug-scout
-description: "Default workflow for iterative ML research and experiment loops before a working method exists: fast end-to-end exploratory runs (10m-2h, strongly preferring ~10m informative runs even with noisier evals), manual raw-output debugging, and deferring extra seeds, sweeps, and ablations until a method works. Use for most ML research goals, open-ended method searches, and overnight autonomous runs."
+description: "Autonomous ML scout loop + SCOUT.md idea board (explore). Fast 10m-2h runs, raw-output fixes, score-climb and prospectivity tracking, deferring seeds/sweeps until a method works. Use for iterative ML research, method search, idea reports, and overnight autonomous runs."
 ---
 
-# Find a working method
+# Autonomous ML scout loop
 
-1. [Clarify](#clarify) the goal and budget. Ask questions that could change the experiment. Show a mock result and revise it until the user agrees it would count as success.
-2. **While** a promising attempt fits the remaining budget:
-   1. [Brainstorm](#brainstorm) methods that could produce the approved result. Choose the most promising one.
-   2. Write one named training script with the evaluation, examples, probes and diagnostic metrics inside it. Use [ml-debug-logging](../ml-debug-logging/SKILL.md) to write `run.md`; do not launch separate checks. Smoke-test the script in the foreground first (usually on a fast GPU if there is room, or CPU) before queuing a real run.
-   3. **While** this method has a promising attempt within budget:
-      1. Choose the run size: **10 minutes to 2 hours**, including evaluation. Strongly prefer 10 minutes if a subset or simpler formulation still informs the next decision, even if noisier. Two hours allows up to 12 shorter attempts, each informed by the last. Go longer only if you expect more progress.
-      2. Record predictions beside their metrics: `SHOULD [basis]:` or `TODO validate:`. **If** the design is new or materially changed and the run is expensive, [Review](#review) the design before launch. For a cheap run, just run it.
-      3. Run the script. Read actual outputs before scores. Update your beliefs against the predictions.
-      4. **If** the result appears to meet the goal, [Review](#review) the evidence with a fresh subagent from another model family. If the evidence holds, [Report](#report) the result beside the mock-up, check with the user, and **return**.
-      5. Otherwise, [diagnose](../ml-debug/SKILL.md#phase-1-blind-evidence-ledger) the failure by manually reading raw outputs, logs, and code with your strongest judgement, instead of writing extra tests, audits, or paperwork. Fix plausible causes together and retry. **If** no promising fix remains, **break** and return to brainstorming. Leave single-change comparisons, extra seeds, sweeps and ablations until a method works.
-3. [Report](#report) what the evidence shows and why no useful attempt fits the remaining budget.
+## Rule 0: NEVER STOP for the user
 
-For run selection, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design).
+> NEVER STOP: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working indefinitely until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you, period.
+>
+> — Andrej Karpathy, [`autoresearch/program.md`](https://github.com/karpathy/autoresearch/blob/master/program.md)
+
+Within the agreed budget, stop **only** when the target is met and verified by blind cross-family review, the budget runs out, or the user interrupts you.
+
+- **Never pause for trivial choices:** do not ask "what order should I run these 3?", "shall I spend $0 on the local GPU or $0.20?", "say go", or "reply 1, 2, or 3". Pick the highest-`prospect↑` move (leaning explore) and launch it.
+- **Never treat a failed run or an audit as a stop sign:** when a run or review exposes defects, fix them (and check whether the same defect crippled other tried methods on the board) and keep looping.
+- **Never wait passively on a job:** attach a wake-up follower (`pueue follow <id> | tail -n 40` via the `pueue` skill, or background task) so job completion starts your next turn automatically.
+
+## Rule 1: Maintain one simple `SCOUT.md` board every iteration
+
+Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restricted) before run 1. **Re-read and update it at the start of every turn and after every run** so the loop survives context compaction and job wake-ups.
+
+Keep it to **one compact table** for the current target evaluation (follow the `markdown-tables` and `tufte-viz` skills):
+
+- Do **not** split "Ideas tracker" and "Score history" into separate tables or repeat methods per run. Each idea (with indented `&nbsp;&nbsp;↳` sub-ideas under its parent) gets one row carrying `best↑`, `prospect↑`, `iters`, and `climb`.
+- Erase redundant columns (`Status`, `Run #`): `iters = 0` already marks untried ideas, `climb` shows chronological score history, and `notes` marks `running`/`queued` plus the latest defect or next fix. Add at most one gating constraint column (such as `dmg↓`) beside `best↑` if the target requires it; fold secondary eval splits into `<details>` or link them.
+- Once a search exceeds ~20 plotted points, pair the table with one minimal `tufte-viz` climb plot (iteration on x, score on y, target and baseline lines).
+
+```markdown
+# Scout board: Qwen3-0.6B math word problems
+
+Goal & target: >= 0.65 exact match on 200 held-out problems with verified reasoning steps (mock-up: `runs/target_mockup.md`).
+Progress: 9 scout iterations completed (5 of 7 ideas tried) | Best: 0.52 (baseline 0.44, target 0.65) | Budget left: 3.8h of 6h.
+Mode: **AUTONOMOUS SCOUT (NEVER STOP)** — do not pause until target is verified by cross-family review, budget ends, or user interrupts. Re-read and update after every run.
+
+| idea | best↑ | prospect↑ | iters | climb | notes |
+|:---|---:|---:|---:|:---|:---|
+| [on-policy distillation](runs/opd_02/run.md) | 0.48 | **70%** | 2 | 0.24 → 0.48 | Fixed teacher prompt bug (+0.24); next fix decode truncation |
+| &nbsp;&nbsp;↳ + reverse KL | — | 65% | 0 | — | Sub-idea: mode-seeking KL once distillation stops truncating |
+| [answer-only loss](runs/ans_03/run.md) | **0.52** | 50% | 3 | 0.31 → 0.47 → 0.52 | Leading score, gains slowing (+0.16 then +0.05); 1 fix or switch |
+| &nbsp;&nbsp;↳ [+ difficulty curriculum](runs/ans_cur_01/run.md) | 0.49 | 55% | 1 | 0.49 | Solid iter 1; check harder-subset errors before tuning |
+| synthetic CoT rewrite | — | 55% | 0 | — | Untried distinct family; high explore upside if distillation stalls |
+| [GRPO step reward](runs/grpo_01/run.md) | 0.29 | 35% | 1 | 0.29 | Reward hacks verbosity; add length penalty before writing off |
+| [LoRA rank 64 + weight decay](runs/lora_02/run.md) | 0.45 | 10% | 2 | 0.44 → 0.45 | Plateaued at baseline after 2 defect-free runs; parked |
+| | | | | | |
+| *Target (approved mock-up)* | *0.65* | *—* | *—* | *—* | *Exact match with complete reasoning* |
+| *Full-sequence SFT (baseline)* | *0.44* | *—* | *—* | *—* | *Stored run (`runs/base_sft/run.md`)* |
+| *Base model (floor)* | *0.21* | *—* | *—* | *—* | *Unmodified Qwen3-0.6B* |
+
+<sub>Table: Ideas grouped by parent family (`↳` rows are indented sub-ideas) and ordered by family max `prospect↑` (highest first). `best↑` is dev exact match; `prospect↑` is the estimated probability of reaching `0.65` within remaining budget, leaning toward exploration; `iters` counts completed run-diagnose-revise cycles; `climb` lists chronological scores (`err` if crashed before scoring; compact to `start → … → last` past 5 runs).</sub>
+
+Scout decision (auto — execute immediately, do not pause for user):
+- Completed: iter #9 on `on-policy distillation` (idea iter 2: 0.24 → 0.48, prompt bug fixed, truncation remains).
+- Explore vs exploit: keep fixing `on-policy distillation` (70% prospect, steep climb); if iter 3 stalls, switch to untried `+ reverse KL` (65%) or `synthetic CoT rewrite` (55%).
+- Next action (launching now): `on-policy distillation` iter 3 (raise max decode length, 15m run, follower attached).
+```
+
+## The loop
+
+1. **[Clarify](#clarify) once (skip if already clear):** Only pause upfront if the goal, target mock-up, or budget is missing and the user is present. Otherwise write the target and budget into `SCOUT.md` and start immediately without asking permission.
+2. **Initialize `SCOUT.md`:** [Brainstorm](#brainstorm) a diverse portfolio (typically 5–8 ideas, using indented `&nbsp;&nbsp;↳` rows for planned sub-ideas). Record floors, baselines, target, and initial `prospect↑` estimates.
+3. **While** remaining budget allows an informative run (never stop to ask the user):
+   1. **Pick the next move (explore vs exploit, leaning explore):** Re-read `SCOUT.md` and pick the highest-`prospect↑` idea (see [Explore vs exploit](#explore-vs-exploit-leaning-explore)). If all ideas drop to `<= 20%`, [Brainstorm](#brainstorm) new families, re-read papers/code, or combine near-misses instead of stopping.
+   2. **Build and smoke-test:** Put training, evaluation, inline examples, probes, and diagnostics in one named script (`ml-debug-logging` for `run.md`; no separate probe scripts). Smoke-test in the foreground first (fast GPU if free, or CPU).
+   3. **Size and predict:** Choose **10 minutes to 2 hours** including evaluation, strongly preferring ~10 minutes if a smaller run still informs the next decision (two hours buys up to 12 informed iterations). Record `SHOULD [basis]:` or `TODO validate:` predictions beside metrics. [Review](#review) before launch only when the design is new/materially changed and the run is expensive; for cheap runs, run immediately.
+   4. **Run and wake automatically:** Launch the script and attach a background follower (`pueue follow <id> | tail -n 40` via the `pueue` skill, or background task). Do not poll with `sleep` and do not wait for the user.
+   5. **Inspect raw outputs, diagnose, and update `SCOUT.md`:** Read raw outputs before scores. Diagnose failures with [Phase 1 (Evidence ledger)](../ml-debug/SKILL.md#phase-1-blind-evidence-ledger) by manually reading raw outputs, logs, and code rather than writing extra tests or audits. Update `SCOUT.md` (`iters`, `climb`, `best↑`, `prospect↑`, `notes`, total progress). Log major belief updates or ruled-out ideas in `RESEARCH_JOURNAL.md` ([ml-debug-journal](../ml-debug-journal/SKILL.md)).
+   6. **Check stop conditions, else continue automatically:**
+      - **If** the result meets the target, run a blind cross-family [Review](#review). If the evidence holds, [Report](#report) and **return**. If review finds a defect, record it in `SCOUT.md`, fix it, and keep looping.
+      - **Otherwise**, write the 3-line `Scout decision (auto)` block at the bottom of `SCOUT.md` and immediately launch the next iteration (fix plausible causes together, check if the same bug hit other tried methods, branch a sub-idea, or switch to a higher-`prospect↑` idea). Defer extra seeds, sweeps, and single-change ablations until a method works.
+4. **Stop and [Report](#report)** only when: (a) target is met and verified by cross-family review, (b) the agreed budget is exhausted, or (c) an irreversible action outside scope (large extra spend, public release, changing the user's goal) blocks all remaining free/within-budget ideas.
+
+For experiment value and theory building, see [Bayesian experimental design](../ml-debug/references/research/research_taste.md#bayesian-experimental-design).
 
 ## Appendix: how to do each step
 
+### Explore vs exploit (leaning explore)
+
+Before a working method exists, treat idea selection as an Upper Confidence Bound (UCB) explore-vs-exploit decision (Sutton & Barto, *Reinforcement Learning* ch. 2; Neel Nanda's exploration north star of information per unit time): weight untested upside over polishing a plateaued method.
+
+- **Untried distinct idea (`iters = 0`):** starts with high `prospect↑` (typically `45–70%`) because its upside is unmeasured.
+- **Climbing idea (`iters = 1–3`, clear defect found or steep `climb`):** keep `prospect↑` high and fix/reconsider while concrete defects or headroom remain.
+- **Buggy first run (`iters = 1`):** do not drop `prospect↑` to `0%` after one broken implementation (Steinhardt: one attempt tests 0.1% of an idea's implementations). When fixing a systemic defect (dosing, masking, aggregation, layer range) lifts one method, raise `prospect↑` on other tried methods that suffered the same defect and retest them.
+- **Plateaued idea (`iters >= 3` or 2+ defect-free fixes with flat `climb`):** cut `prospect↑` sharply (`5–20%`) and switch to a higher-`prospect↑` untried or lightly tried idea. Do not spend 6 iterations tuning a flat method while untried ideas sit at `iters = 0`.
+- **Reconsidering into a sub-idea:** when diagnosis suggests a distinct variant rather than a bug fix, add it as an indented `&nbsp;&nbsp;↳` row at `iters = 0` with its own `prospect↑` instead of silently changing the parent row.
+
 ### Clarify
 
-Even if the goal seems clear, ask questions whose answers could change the experiment. Show one real input, its current output, and a mock result. Ask: “Would this count as success? What’s missing?” Revise until the user agrees. A grilling skill can help choose the questions. In an active `pi-goals` plan, use its Ready step; otherwise get approval in chat. If a mock result is already approved or the user is AFK, quote the approved target and proceed without pausing.
+Ask questions at most once, only if the goal, mock target, or budget is missing and the user is present. Show one real input, its current output, and a mock target: "Would this count as success? What's missing?" Revise until agreed (a `grilling` skill can help). If the user already stated a concrete target, an active goal file defines it, or the user is AFK, write that target into `SCOUT.md` and proceed without pausing. Never re-run Clarify mid-loop to ask which idea to run first.
 
 ### Brainstorm
 
-For an independent perspective, use an oracle skill if available or give fresh subagents from different model families the same short brief: goal, constraints, observations and contrary evidence. Ask what they would try and why. Withhold your preferred answer and the other replies. If readers misunderstand the task or merely echo your framing, correct the brief and ask fresh readers within budget. Agreement alone isn't a fault. Use your project context to check their ideas and decide; don't count votes.
+For independent ideas, use an oracle skill or give fresh subagents from different model families the same short brief: goal, constraints, current `SCOUT.md` observations, and contrary evidence. Ask what distinct methods they would try and why; withhold your preferred answer and other replies. Populate 5–8 distinct ideas (plus indented `&nbsp;&nbsp;↳` sub-ideas) so the board has exploration breadth rather than one method plus hyperparameter tweaks. Use project context to pick; do not count votes.
 
 ### Review
 
-Use a fresh subagent from another model family. Give it the approved goal and mock-up, not your conclusion. Before an expensive run, give it the proposed training script and evaluation: “Could this run produce the requested result? What else could look like success?” Before reporting success, even on a cheap run, give a new reviewer the script, `run.md` and raw evaluation outputs: “What do these examples establish against the mock-up? What do they fail to show?” Check objections against the records and fix material problems before claiming success. If no cross-family review is available, label the result unreviewed.
+Use a fresh subagent from another model family (`FRESH EYES`). Give it the approved goal and mock-up, not your conclusion. Before an expensive new run, give it the training script and evaluation: "Could this run produce the requested result? What else could look like success?" Before reporting success (even on a cheap run), give a new reviewer the script, `run.md`, and raw outputs: "What do these examples establish against the mock-up? What do they fail to show?" Fix material objections before claiming success; if no cross-family review is available, label the result unreviewed.
 
 ### Report
 
-Catch up a tired reader in one page or less (use `annoy-less` if available). Remind the user what they wanted and show what the model actually did beside the approved mock-up. Say which examples you evaluated, what they establish and what remains unknown. Link the full `run.md` for detail; the reader shouldn't need it to answer your question.
+Catch up a tired reader in one page or less (use the `annoy-less` skill if available). Open with the single `SCOUT.md` table (total iterations, per-idea `iters`, `climb`, `prospect↑`, and indented sub-ideas). Show the best candidate's actual raw output beside the approved mock-up, state what was ruled out and what remains unknown, and link `SCOUT.md` and the latest `run.md`.
 
-<!-- Drafted by PI/OpenAI from wassname's research loop. -->
+<!-- Drafted by PI/OpenAI from wassname's research loop; revised 2026-12-24 (AGY/Gemini) to add Karpathy NEVER STOP autonomy rule, persistent single-table SCOUT.md board, and explore-vs-exploit prospectivity tracking. -->
