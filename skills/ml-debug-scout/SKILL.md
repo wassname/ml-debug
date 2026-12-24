@@ -21,7 +21,7 @@ Within the agreed budget, stop **only** when the user's real goal is met and ver
 
 Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restricted) before run 1. **Re-read and update it at the start of every turn and after every run** so the loop survives compaction and job wake-ups.
 
-- **User goal vs Eval proxy (`user-intent` skill):** quote the user's actual goal verbatim from their request, `AGENTS.md`, or goals file in `User goal:`. Never replace it with a benchmark threshold or invent a target cutoff they did not approve. Put the measuring metric on `Eval proxy (best↑):`; if raw outputs show the proxy drifting from `User goal:`, fix the proxy instead of Goodharting it.
+- **Big picture, User goal, and Eval proxy (`user-intent` and `annoy-less` skills):** open with the project/repo name and 1–2 plain sentences of **Big picture** context (what role this work plays in the wider research program, which model/dataset it uses, and what decision it unlocks) so a reader switching between projects or returning a week later can orient cold. Quote the user's actual goal verbatim from their request, `AGENTS.md`, or goals file in `User goal:` (never replace it with a benchmark threshold or invent a cutoff they did not approve). Put the measuring metric on `Eval proxy (best↑):`; if raw outputs show the proxy drifting from `User goal:`, fix the proxy instead of Goodharting it.
 - **One Ideas table (exactly 6 columns):** `idea | best↑ | est P(goal) | iters | climb | notes` (follow `markdown-tables`). Always carry the italic baseline and floor rows at the bottom (after a blank row) and show best vs baseline in the progress line. Never split "Ideas tracker" and "Score history" into separate tables, repeat methods per run, or append extra columns (`Status`, `Run #`, second metrics).
   - `idea`: short, distinct, non-overlapping name reflecting the core mechanism in the user's terms or standard field jargon (defined on first use); put layer ranges, hyperparameters, and flags in `notes`. Group variants as indented `&nbsp;&nbsp;↳` sub-ideas.
   - `best↑`: one project-specific scalar matching manual raw-output inspection, folding secondary limits in as a satisfiable constraint (hard cap, one-sided hinge/ReLU excess penalty, or ratio) so working runs beat no-ops and collapsed runs sort last. Fix this metric if raw outputs disagree instead of adding columns; fold secondary splits into `<details>` or link them. Past ~20 plotted points, pair the table with one minimal `tufte-viz` climb chart.
@@ -30,8 +30,9 @@ Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restri
 - **Key learnings, reframings & systemic fixes (short plain-English list below the table):** write 1–2 plain sentences per bullet (`annoy-less` style, no cramped table cells or telegraphic jargon) naming what changed conceptually or which systemic bug fix lifts other tried ideas (raise their `est P(goal)`). If 2–3 iterations add nothing here, stop micro-tuning and reframe or switch ideas.
 
 ```markdown
-# Scout board: Qwen3-0.6B math reasoning
+# Scout board: math-distill — Qwen3-0.6B faithful reasoning
 
+Big picture: Testing whether small-model reasoning transfers from distillation before scaling to 7B in `math-distill`; this board covers 0.6B training recipes on GSM-style word problems, not final held-out evaluation.
 User goal: "Make Qwen3-0.6B solve multi-step word problems with faithful reasoning steps, not memorized shortcuts." (from `AGENTS.md`)
 Eval proxy (`best↑`): fraction of 200 held-out problems solved with verified reasoning steps (approved mock-up: `runs/target_mockup.md`).
 Progress: 9 scout iterations (5 of 7 ideas tried) | Best vs baseline: 0.52 vs 0.44 (+0.08; floor 0.21) | Budget left: 3.8h of 6h.
@@ -60,7 +61,7 @@ Mode: **AUTONOMOUS SCOUT (NEVER STOP)** — do not pause until the user goal is 
 
 Scout decision (auto — execute immediately, do not pause for user):
 - Completed: iter #9 on `on-policy distillation` (idea iter 2: 0.24 → 0.48, systemic prompt-tag fix landed, decode truncation remains).
-- Explore vs exploit & level check: keep fixing `on-policy distillation` (70% forecast, steep climb); systemic prompt-tag fix carries over to `+ reverse KL` (65%); if iter 3 stalls, switch to untried `synthetic CoT rewrite` (55%).
+- Big picture & explore/exploit: 0.6B distillation still climbs steeply (70% forecast; not hitting a model-size wall yet) and the prompt-tag fix carries to `+ reverse KL` (65%); if iter 3 stalls, question whether 0.6B capacity or eval difficulty is the bottleneck and test `synthetic CoT rewrite` (55%).
 - Next action (launching now): `on-policy distillation` iter 3 (raise max decode length, 15m run, follower attached).
 ```
 
@@ -69,7 +70,7 @@ Scout decision (auto — execute immediately, do not pause for user):
 1. **[Clarify](#clarify) once (skip if already clear):** Only pause upfront if the user goal, mock-up, or budget is missing and the user is present. Otherwise quote the user goal from their message or `AGENTS.md` into `SCOUT.md` and start immediately.
 2. **Initialize `SCOUT.md`:** [Brainstorm](#brainstorm) 5–8 distinct ideas (plus indented `&nbsp;&nbsp;↳` sub-ideas) with short names, baseline/floor rows, and initial `est P(goal)` forecasts.
 3. **While** remaining budget allows an informative run (never stop to ask the user):
-   1. **Pick next move (explore vs exploit, leaning explore):** Re-read `SCOUT.md` and pick the highest `est P(goal)` idea (see [Explore vs exploit](#explore-vs-exploit-leaning-explore)). If all ideas drop to `<= 20%`, [Brainstorm](#brainstorm) new families, re-read papers/code, or combine near-misses instead of stopping.
+   1. **Pick next move (big picture + explore over exploit):** Re-read `SCOUT.md`. Every ~3 iterations (or when 2–3 iterations add nothing to `Key learnings`), step outside the current table and question the big picture: *Is the eval/proxy measuring the wrong thing? Is the model size, dataset, or setup the bottleneck? Does this whole track still serve `User goal:`?* Then pick the highest `est P(goal)` idea (see [Explore vs exploit](#explore-vs-exploit-leaning-explore)), or [Brainstorm](#brainstorm) fresh families / reframe the problem if all ideas drop to `<= 20%`.
    2. **Build and smoke-test:** Put training, evaluation, inline examples, probes, and diagnostics in one named script (`ml-debug-logging` for `run.md`; no separate probe scripts). Smoke-test in the foreground first (fast GPU if free, or CPU).
    3. **Size and predict:** Run **10 minutes to 2 hours** including evaluation, strongly preferring ~10 minutes if a smaller run informs the next decision. Record `SHOULD [basis]:` or `TODO validate:` predictions beside metrics. [Review](#review) before launch only when a design is new/materially changed and expensive; for cheap runs, run immediately.
    4. **Run and wake automatically:** Launch and attach a background follower (`pueue follow <id> | tail -n 40` via `pueue`, or background task). Never poll with `sleep` or wait for the user.
@@ -107,6 +108,6 @@ Use a fresh subagent from another model family (`FRESH EYES`). Give it `User goa
 
 ### Report
 
-Catch up a tired reader in one page or less (`annoy-less` skill if available). Open with `SCOUT.md` (the Ideas table and Key learnings list). Show the best candidate's actual raw output beside the approved mock-up, state what was ruled out and what remains unknown, and link `SCOUT.md`, `RESEARCH_JOURNAL.md`, and the latest `run.md`. Omit work-count badges ("audited 3 jobs", "read 171 lines"); evidence is the quoted output, control comparison, and defect list.
+Catch up a tired reader juggling several projects in one page or less (`annoy-less` skill if available). Open with the project name, big-picture context, and `SCOUT.md` (the Ideas table and Key learnings list) — never drop a bare context-free table. Show the best candidate's actual raw output beside the approved mock-up, state what was ruled out and what remains unknown, and link `SCOUT.md`, `RESEARCH_JOURNAL.md`, and the latest `run.md`. Omit work-count badges ("audited 3 jobs", "read 171 lines"); evidence is the quoted output, control comparison, and defect list.
 
 <!-- Drafted by PI/OpenAI from wassname's research loop; revised 2026-12-24 (AGY/Gemini) to add Karpathy NEVER STOP autonomy rule, user-intent verbatim User goal vs Eval proxy split, persistent one-table SCOUT.md board + plain-English learnings list, and self-audit requirements. -->
