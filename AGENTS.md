@@ -19,6 +19,10 @@ Quoting them is grounding data; rewording them injects assistant bias.
   narrative around them.
 - In `SKILL.md`, link to focused references instead of copying a long assistant-written summary.
 
+## Forms
+
+> I've tried script and hooks. more reliable is a form to fill and show user in authoritative terms and emphasis -- wassname
+
 ## Where files go
 
 <!-- PI/OpenAI -->
