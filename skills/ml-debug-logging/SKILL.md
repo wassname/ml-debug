@@ -50,9 +50,12 @@ The rules below are the short form; the `markdown-tables` skill has the full rul
   baselines, controls and floors.
 - Always include the floor and the baseline. A number with nothing to compare it with has no
   meaning.
-- One number per cell. A symmetric uncertainty as `0.47 ±0.03`. Right-align numbers.
+- One comparable number per numeric cell, right-aligned (never pack `a / b`, `a ± b`, `a (b%)`,
+  or `a [c, d]` into one cell; put uncertainty or bounds in adjacent follow-up columns such as
+  `score↑ | ±SE` or `score↑ | lo | hi`).
 - Short headers in plain words. Define each unfamiliar term in one caption line under the table.
-- A caveat that changes how to read a score goes in the visible `notes` column, not in a comment.
+- Keep cell notes to short tags (≤4 words) in the final column; move full-sentence caveats or
+  explanations below the table (never hide a score-changing caveat in an HTML comment).
 
 ## Sinks, progress and failure
 
@@ -67,8 +70,8 @@ The rules below are the short form; the `markdown-tables` skill has the full rul
 - Close each stage with its elapsed time, and its peak GPU memory when relevant.
 - Compose one section as one f-string. Build tables with
   `tabulate(rows, headers, tablefmt="pipe", disable_numparse=True)` (without `disable_numparse`,
-  `tabulate` mangles commit hashes such as `3e41000` and formatted strings like `0.47 ±0.03`).
-  Show a symmetric uncertainty as `value ±half-width`.
+  `tabulate` mangles commit hashes such as `3e41000` and pre-formatted values like `**+0.47**`).
+  Put uncertainty in an adjacent `±SE` or `lo | hi` column rather than packing `±` into the score cell.
 
 ```python
 import shlex
