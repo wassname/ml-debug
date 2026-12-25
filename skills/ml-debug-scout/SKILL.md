@@ -22,11 +22,12 @@ Within the agreed budget, stop **only** when the user's real goal is met and ver
 Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restricted) before run 1. **Re-read and update it at the start of every turn and after every run** so the loop survives compaction and job wake-ups.
 
 - **Big picture, User goal, and Eval proxy (`user-intent` and `annoy-less` skills):** open with the project/repo name and 1–2 plain sentences of **Big picture** context (what role this work plays in the wider research program, which model/dataset it uses, and what decision it unlocks) so a reader switching between projects or returning a week later can orient cold. Quote the user's actual goal verbatim from their request, `AGENTS.md`, or goals file in `User goal:` (never replace it with a benchmark threshold or invent a cutoff they did not approve). Put the measuring metric on `Eval proxy (best↑):`; if raw outputs show the proxy drifting from `User goal:`, fix the proxy instead of Goodharting it.
-- **One Ideas table (exactly 6 columns):** `idea | best↑ | est P(goal) | iters | climb | notes` (follow `markdown-tables`). Always carry the italic baseline and floor rows at the bottom (after a blank row) and show best vs baseline in the progress line. Never split "Ideas tracker" and "Score history" into separate tables, repeat methods per run, or append extra columns (`Status`, `Run #`, second metrics).
-  - `idea`: short, distinct, non-overlapping name reflecting the core mechanism in the user's terms or standard field jargon (defined on first use); put layer ranges, hyperparameters, and flags in `notes`. Group variants as indented `&nbsp;&nbsp;↳` sub-ideas.
+- **One Ideas table (exactly 6 columns):** `idea | best (%)↑ | est P(goal) (%) | iters | climb | notes` (follow `markdown-tables`). Put units in the header, one right-aligned number per cell, and the same number of decimals on every row of a column. Always carry the italic baseline and floor rows at the bottom (after a blank row) and show best vs baseline in the progress line. Never split "Ideas tracker" and "Score history" into separate tables, repeat methods per run, or append extra columns (`Status`, `Run #`, second metrics).
+  - `idea`: short, distinct, non-overlapping name reflecting the core mechanism in the user's terms or standard field jargon (defined on first use); put full settings in the linked `run.md`. Group variants as indented `&nbsp;&nbsp;↳` sub-ideas.
   - `best↑`: one project-specific scalar matching manual raw-output inspection, folding secondary limits in as a satisfiable constraint (hard cap, one-sided hinge/ReLU excess penalty, or ratio) so working runs beat no-ops and collapsed runs sort last. Fix this metric if raw outputs disagree instead of adding columns; fold secondary splits into `<details>` or link them. Past ~20 plotted points, pair the table with one minimal `tufte-viz` climb chart.
   - `est P(goal)` (no metric arrow): the agent's own prospective credence of satisfying `User goal:` within remaining budget (leaning explore; not a measured metric).
-  - `iters` / `climb`: completed run-diagnose-revise cycles (`0` = untried) and each iteration's actual score chronologically (`err` on crash; compact to `start → … → last` past 5 runs).
+  - `notes`: at most 4 words: the eval split, one side cost, or `parked` (`virgin160, 29% dmg`). Diagnoses and next steps go in the learnings list or `Scout decision`.
+  - `iters` / `climb`: completed run-diagnose-revise cycles (`0` = untried) and each iteration's actual score chronologically (`err` on crash; compact to `start → … → last` past 5 runs). `best↑` must be the highest score in `climb`; if the eval split or metric changed, say so below the table.
 - **Key learnings, reframings & systemic fixes (short plain-English list below the table):** write 1–2 plain sentences per bullet (`annoy-less` style, no cramped table cells or telegraphic jargon) naming what changed conceptually or which systemic bug fix lifts other tried ideas (raise their `est P(goal)`). If 2–3 iterations add nothing here, stop micro-tuning and reframe or switch ideas.
 
 ```markdown
@@ -34,33 +35,33 @@ Create one `SCOUT.md` (project root, or `slop/SCOUT.md` if root files are restri
 
 Big picture: Testing whether small-model reasoning transfers from distillation before scaling to 7B in `math-distill`; this board covers 0.6B training recipes on GSM-style word problems, not final held-out evaluation.
 User goal: "Make Qwen3-0.6B solve multi-step word problems with faithful reasoning steps, not memorized shortcuts." (from `AGENTS.md`)
-Eval proxy (`best↑`): fraction of 200 held-out problems solved with verified reasoning steps (approved mock-up: `runs/target_mockup.md`).
-Progress: 9 scout iterations (5 of 7 ideas tried) | Best vs baseline: 0.52 vs 0.44 (+0.08; floor 0.21) | Budget left: 3.8h of 6h.
+Eval proxy (`best↑`): % of 200 held-out problems solved with verified reasoning steps (approved mock-up: `runs/target_mockup.md`).
+Progress: 9 scout iterations (5 of 7 ideas tried) | Best vs baseline: 52.0% vs 44.0% (+8.0 points; floor 21.0%) | Budget left: 3.8h of 6h.
 Mode: **AUTONOMOUS SCOUT (NEVER STOP)** — do not pause until the user goal is verified by cross-family review, budget ends, or user interrupts. Re-read and update after every run.
 
-| idea | best↑ | est P(goal) | iters | climb | notes |
+| idea | best (%)↑ | est P(goal) (%) | iters | climb | notes |
 |:---|---:|---:|---:|:---|:---|
-| [on-policy distillation](runs/opd_02/run.md) | 0.48 | **70%** | 2 | 0.24 → 0.48 | Fixed teacher prompt tag (+0.24); next fix decode truncation |
-| &nbsp;&nbsp;↳ + reverse KL | — | 65% | 0 | — | Mode-seeking KL once distillation stops truncating |
-| [answer-only loss](runs/ans_03/run.md) | **0.52** | 50% | 3 | 0.31 → 0.47 → 0.52 | Leading score, gains slowing (+0.16 then +0.05); 1 fix or switch |
-| &nbsp;&nbsp;↳ [+ difficulty curriculum](runs/ans_cur_01/run.md) | 0.49 | 55% | 1 | 0.49 | Solid iter 1; inspect harder-subset errors before tuning |
-| synthetic CoT rewrite | — | 55% | 0 | — | Untried distinct family; high explore upside if distillation stalls |
-| [GRPO step reward](runs/grpo_01/run.md) | 0.29 | 35% | 1 | 0.29 | Verbosity reward hacking; add length cap before writing off |
-| [high-rank LoRA](runs/lora_02/run.md) | 0.45 | 10% | 2 | 0.44 → 0.45 | Rank 64 + weight decay plateaued at baseline after 2 defect-free runs; parked |
+| [On-policy distillation](runs/opd_02/run.md) | 48.0 | **70** | 2 | 24.0 → 48.0 | decode truncated |
+| &nbsp;&nbsp;↳ + reverse KL | — | 65 | 0 | — | untried |
+| [Answer-only loss](runs/ans_03/run.md) | **52.0** | 50 | 3 | 31.0 → 47.0 → 52.0 | gains slowing |
+| &nbsp;&nbsp;↳ [+ difficulty curriculum](runs/ans_cur_01/run.md) | 49.0 | 55 | 1 | 49.0 | harder subset weak |
+| Synthetic CoT rewrite | — | 55 | 0 | — | untried |
+| [GRPO step reward](runs/grpo_01/run.md) | 29.0 | 35 | 1 | 29.0 | verbose reward hacking |
+| [High-rank LoRA](runs/lora_02/run.md) | 45.0 | 10 | 2 | 44.0 → 45.0 | rank 64, parked |
 | | | | | | |
-| *Full-sequence SFT (baseline)* | *0.44* | *—* | *—* | *—* | *Stored baseline (`runs/base_sft/run.md`); current best is +0.08* |
-| *Base model (floor)* | *0.21* | *—* | *—* | *—* | *Unmodified Qwen3-0.6B* |
+| *[Full-sequence SFT](runs/base_sft/run.md) (baseline)* | *44.0* | *—* | *—* | *—* | *stored run* |
+| *Unedited Qwen3-0.6B (floor)* | *21.0* | *—* | *—* | *—* | *no training* |
 
 <sub>Table: Grouped by parent family (`↳` = indented sub-idea), ordered by family max `est P(goal)`. `best↑` is the single qualitatively aligned proxy metric; `est P(goal)` is the agent's prospective credence of satisfying `User goal:` within remaining budget (leaning explore; not a measured metric); `iters` = completed cycles; `climb` = chronological per-iter scores.</sub>
 
 ### Key learnings, reframings & systemic fixes
 
-- Iter 2 (systemic fix): Teacher prompts were missing the chat system tag, which scrambled distillation targets. Fixing the tag lifted `on-policy distillation` by +0.24 and carries straight over to `+ reverse KL`.
-- Iter 5 (reframing): Full-sequence training spent most of its gradient on prompt and filler tokens instead of reasoning. Restricting loss to reasoning and answer tokens lifted `answer-only loss` (+0.21) and `+ difficulty curriculum`, and parked `high-rank LoRA`.
+- Iter 2 (systemic fix): Teacher prompts were missing the chat system tag, which scrambled distillation targets. Fixing the tag lifted `on-policy distillation` by 24 points and carries straight over to `+ reverse KL`.
+- Iter 5 (reframing): Full-sequence training spent most of its gradient on prompt and filler tokens instead of reasoning. Restricting loss to reasoning and answer tokens lifted `answer-only loss` (+21 points) and `+ difficulty curriculum`, and parked `high-rank LoRA`.
 - Iter 7 (learning): Rewarding intermediate steps without a length cap caused verbose filler instead of solving steps. `GRPO step reward` needs a length cap before retrying.
 
 Scout decision (auto — execute immediately, do not pause for user):
-- Completed: iter #9 on `on-policy distillation` (idea iter 2: 0.24 → 0.48, systemic prompt-tag fix landed, decode truncation remains).
+- Completed: iter #9 on `on-policy distillation` (idea iter 2: 24.0 → 48.0, systemic prompt-tag fix landed, decode truncation remains).
 - Big picture & explore/exploit: 0.6B distillation still climbs steeply (70% forecast; not hitting a model-size wall yet) and the prompt-tag fix carries to `+ reverse KL` (65%); if iter 3 stalls, question whether 0.6B capacity or eval difficulty is the bottleneck and test `synthetic CoT rewrite` (55%).
 - Next action (launching now): `on-policy distillation` iter 3 (raise max decode length, 15m run, follower attached).
 ```
