@@ -19,6 +19,7 @@ Sources: Agans, [*Debugging*](sources/full/agans/02_the_rules.md); Zeller, *Why 
 | term | what it means | instead of |
 |---|---|---|
 | defect (bug) vs failure | the error in code or data vs the observable bad behavior it causes | calling every symptom a "bug" |
+| run inspection / debugging | reading raw outputs and the training/eval script yourself to find bugs or flawed assumptions | calling post-run debugging an "audit" (triggers compliance-clerk mode) |
 | minimal reproducing example | smallest input and code path that triggers the failure | ad-hoc guessing on a full run |
 | bisection (delta debugging) | narrowing a mismatch stage by stage on identical inputs and weights | changing several settings at once |
 | precondition / invariant assertion | runtime check that raises immediately when an assumption is violated | silent fallback or "fail-loud guard" |
@@ -148,13 +149,13 @@ ALL-CAPS and `#anchor` tokens) so sibling skills stay aligned.
 
 | say | not | what it is | from |
 |---|---|---|---|
-| Evidence ledger (Phase 1) | `LOOK` | blind read-only inventory, full table audit, condition diff, three verbatim quotes, and paradox list before any diagnosis | `ml-debug/SKILL.md` (v3.1+) |
-| Complete table audit (Phase 1 item 2) | `NULL` | checking every row and column against base, random, zero, or no-op baselines and ceilings | `ml-debug/SKILL.md` (v3.1+) |
+| Direct observations (Phase 1) | `LOOK`, `blind evidence ledger`, `forensic evidence lock`, `forensic ledger` | read-only inventory, full table and controls, condition diff, three verbatim quotes, code-vs-hypothesis check, and contradictions list before any diagnosis | `ml-debug/SKILL.md` (v3.4+) |
+| Full table and controls (Phase 1 item 2) | `NULL`, `Complete table audit` | checking every row and column against base, random, zero, or no-op baselines and ceilings | `ml-debug/SKILL.md` (v3.4+) |
 | Competing causes (Phase 2 item 3) | `CAUSES` | 2 to 3 distinct explanations with credences summing to 100%, including a code/pipeline bug and an `Unknown` share | `ml-debug/SKILL.md` (v3.1+) |
-| `ml-debug/SKILL.md#phase-1-blind-evidence-ledger` | `#the-steps` | anchor for the main diagnostic workflow in `ml-debug/SKILL.md` | `ml-debug/SKILL.md` (v3.1+) |
+| `ml-debug/SKILL.md#phase-1-direct-observations` | `#the-steps`, `#phase-1-blind-evidence-ledger` | anchor for the main diagnostic workflow in `ml-debug/SKILL.md` | `ml-debug/SKILL.md` (v3.4+) |
 | `REFERENCE + BISECT` | | feature diff against a working reference implementation plus 5-stage numerical bisection | `ml-debug/SKILL.md` |
 | `PREDICT` | | pre-run record of target behavior, proxy metric, falsifier, positive control, and prior credence | `ml-debug/SKILL.md` |
-| `FRESH EYES` | | blind review by a fresh subagent from another model family without the author's diagnosis | `ml-debug/SKILL.md` |
+| `FRESH EYES` | | unprimed second-family review before a final claim or expensive spend (never mid-loop debugging) | `ml-debug/SKILL.md` |
 | run log (`run.md`) | | single Markdown log and result page written by the training or evaluation script | `ml-debug-logging/SKILL.md` |
 | raw records (`records.jsonl` or `.eval`) | | verbatim append-only log of prompts, replies, special tokens, judge inputs, and errors | `ml-debug-logging/SKILL.md` |
 | lab report (`RESEARCH_JOURNAL.md`) | | oldest-first journal entry separating observed facts from inferred causes, with a replication receipt | `ml-debug-journal/SKILL.md` |
@@ -196,6 +197,8 @@ test").
 | causally critical, or state what breaks without it | `load-bearing` | metaphor replacing the causal dependency |
 | misleading default or error-prone API (state how it fails) | `foot-gun`, `footgun`, `foot gun` | informal metaphor hiding the failure mode |
 | module interface, integration code, or connect A to B | `seam`, `seams`, `plumbing`, `wire it up` | informal metaphors for software interfaces |
+| read raw data and code yourself (or unprimed second-family review at final claim; label-redacted judge for evals) | `blind-test`, `blind test`, `blind audit`, `blind eyes`, `blind review`, `blind cross-family` | triggers passive checklist mode or outsources debugging to a subagent |
+| inspect the run, read raw data and code, or debug | `run audit`, `full run audit`, `table audit`, `self-audit` | triggers bookkeeper/compliance-clerk mode instead of empirical debugging |
 
 ## Allowed literal contexts
 

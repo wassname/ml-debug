@@ -1,6 +1,6 @@
 ---
 name: ml-debug-setup
-description: "Set up or audit an ML research repository so that every run is cheap to check. A smoke test on a tiny random model with shape checks, one training script that reads like pseudocode, an AGENTS.md with the goal, the names and the mental model, reference papers and code in the repository, and folders for throwaway work. Use when starting a repository, adding a smoke test, or when agents lose the goal, coin their own names, or find runtime errors only inside queued jobs. Sub-skill of ml-debug."
+description: "Set up or check an ML research repository so that every run is cheap to check. A smoke test on a tiny random model with shape checks, one training script that reads like pseudocode, an AGENTS.md with the goal, the names and the mental model, reference papers and code in the repository, and folders for throwaway work. Use when starting a repository, adding a smoke test, or when agents lose the goal, coin their own names, or find runtime errors only inside queued jobs. Sub-skill of ml-debug."
 ---
 
 # Repository setup for ML research
@@ -172,7 +172,7 @@ and their code. A coined name is unique and long enough to signpost: "token-edit
 
 ## Outlets for throwaway work
 
-`slop/` for agent drafts, reviews and audits; `scripts/scratch/` for one-off scripts;
+`slop/` for agent drafts, reviews and notes; `scripts/scratch/` for one-off scripts;
 `tests/tdd/` for one-off tests. All are ignored by git. Promote a file only when a maintained
 entry point needs it.
 

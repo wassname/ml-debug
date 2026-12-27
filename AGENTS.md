@@ -42,7 +42,9 @@ Prefer standard terms from each field's canonical references (Goodfellow ch. 11,
 | conclusion, decision, or judgment | `verdict` | post-evidence judgment |
 | release, merge, or promote | `ship` | advancing verified work |
 | state what passed or was absent (e.g. verified, defect-free) | `clean`, `cleanly` | avoid vague quality labels |
-| Evidence ledger / Complete table audit / Competing causes | `LOOK`, `NULL`, `CAUSES` | `ml-debug` Phase 1 and Phase 2 names |
+| Direct observations / Full table and controls / Competing causes | `LOOK`, `NULL`, `CAUSES`, `Complete table audit`, `blind evidence ledger` | `ml-debug` Phase 1 and Phase 2 names |
+| inspect, debug, read raw data and code | `audit` (except Petri alignment audits / legacy `ml-debug-audit` slug) | post-run debugging (avoid compliance-clerk mode) |
+| read raw data and code yourself / unprimed second-family review | `blind-test`, `blind test`, `blind audit`, `blind eyes`, `forensic evidence lock` | avoid outsourcing debugging or passive checklist mode |
 | precondition / fail-fast assertion | `fail-loud guard` | runtime invariant checks |
 | separate probe script | `side-car probe` | standalone diagnostic script |
 | exploratory run | `moon-shot` | fast end-to-end attempt |

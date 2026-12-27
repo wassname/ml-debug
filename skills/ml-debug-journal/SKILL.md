@@ -23,7 +23,7 @@ description: "Write a lab report in RESEARCH_JOURNAL.md (/arj) for a run, analys
 
 Write one entry when a run, batch of exploratory runs, analysis, or decision changes a belief,
 exposes a bug, or establishes a dead end worth remembering. Synthesize a rapid batch into one
-entry linking each `run.md`. For a finished or crashed run, complete Phase 1 (Evidence ledger)
+entry linking each `run.md`. For a finished or crashed run, complete Phase 1 (Direct observations)
 and Competing causes in `ml-debug` first.
 
 Before appending, print this three-line zoom-out check in chat:
@@ -72,7 +72,7 @@ Next (confirming): run full-sequence at 2x lr for 1,200 steps (`job 42`); adopt 
 Credence that answer-only masking improves converged accuracy: 60% before, 65% now (held: 4/7).
 
 Decision (wassname): "check the 2x lr control before adopting the mask".
-Receipt (replicate and audit): commit `3f2a91c`, script `train.py`, job 41, `train.py --mask answer --lora-r 8 --steps 600 --seed 0`, Qwen3-0.6B, 200 held-out items (seed 0), exploring, `outputs/20260301T1140_answer_mask_s0/run.md`.
+Receipt (replicate and verify): commit `3f2a91c`, script `train.py`, job 41, `train.py --mask answer --lora-r 8 --steps 600 --seed 0`, Qwen3-0.6B, 200 held-out items (seed 0), exploring, `outputs/20260301T1140_answer_mask_s0/run.md`.
 
 -- PI/Claude
 ````

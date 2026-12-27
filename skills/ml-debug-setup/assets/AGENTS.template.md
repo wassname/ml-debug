@@ -63,7 +63,7 @@ facts about the baseline that agents keep getting wrong, each checked against th
 - Smoke test (under 3 minutes, foreground): `<command>`
 - A run and its evaluation (under 30 minutes): `<command>`
 - Queue, GPU and disk rules; files that must not be edited.
-- Outlets for throwaway work, all ignored by git, so that it does not land in maintained paths: agent drafts, reviews and audits in `slop/`; one-off scripts in `scripts/scratch/`; one-off tests in `tests/tdd/`. Promote a file out of them only when a maintained entry point needs it.
+- Outlets for throwaway work, all ignored by git, so that it does not land in maintained paths: agent drafts, reviews and notes in `slop/`; one-off scripts in `scripts/scratch/`; one-off tests in `tests/tdd/`. Promote a file out of them only when a maintained entry point needs it.
 
 ## Read first
 

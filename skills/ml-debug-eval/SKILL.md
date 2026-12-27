@@ -1,6 +1,6 @@
 ---
 name: ml-debug-eval
-description: "Debug LLM evals & judges (0%/100%, % vs bool, full trace): 4-stage check over question -> candidate -> judge -> display. Use when designing, running, or auditing an eval, benchmark, rubric, pairwise compare, or Jev / wassname/llm-judge setup, or before calling 'no effect'. Sub-skill of the ml-debug skill."
+description: "Debug LLM evals & judges (0%/100%, % vs bool, full trace): 4-stage check over question -> candidate -> judge -> display. Use when designing, running, or inspecting an eval, benchmark, rubric, pairwise compare, or Jev / wassname/llm-judge setup, or before calling 'no effect'. Sub-skill of the ml-debug skill."
 ---
 
 # Eval and LLM-as-judge debugging
@@ -54,15 +54,15 @@ SYSTEMATIC FIX      | root-cause class fixed (not symptom patch): <what changed 
 Do not patch one symptom and move on. Run the full loop on a cheap sample (`sample ~= data`) before any wide sweep:
 
 1. Run cheap: small number of items and draws first; include a planted positive control (a small known shift the pipeline must detect) and a control-vs-control null.
-2. Read your data: read the full trace for **both candidate and judge**, including hidden thinking/CoT, exact prompts, special tokens, `vent` flags, and order flips (use the `ml-debug-audit` skill).
+2. Read your data: read the full trace for **both candidate and judge**, including hidden thinking/CoT, exact prompts, special tokens, `vent` flags, and order flips (use the `ml-debug-audit` skill to inspect raw records and code yourself).
 3. Fix systematically: identify the wider class of failure (framing mismatch, impossible or cut-and-dried prompt, unblinded or under-guided judge, boolean display collapse). Step back and rethink framing, assumptions, and instructions when needed instead of stacking hacks.
-4. Stopping rule: you are **not done** until the user stops you or 2 consecutive `ml-debug-audit` rounds finish with zero confusion, bugs, friction, or unexplained mismatches (`defect-free rounds: 2/2`). Any defect resets the counter to `0/2`.
+4. Stopping rule: you are **not done** until the user stops you or 2 consecutive full raw-trace inspection passes (`ml-debug-audit`) finish with zero confusion, bugs, friction, or unexplained mismatches (`defect-free rounds: 2/2`). Any defect resets the counter to `0/2`.
 
 ## References and sibling skills
 
 - Judge design, bias numbers, Jev, Petri, replay, and error bars: read [llm_judges.md](../ml-debug/references/judges/llm_judges.md) before designing a rubric or choosing a judge, and [llm_judge_notes.md](../ml-debug/references/judges/llm_judge_notes.md) for Jev/provider specifics.
 - Maintained judge toolkit (`compare()`, `label()`, `Trace`, no-key smoke test): [wassname/llm-judge](https://github.com/wassname/llm-judge).
-- Full run audit (`look.py`, hand recomputation, Competing causes): use the `ml-debug-audit` skill after every run whose result matters.
+- Full run inspection (`look.py`, hand recomputation, code-vs-hypothesis check, Competing causes): use the `ml-debug-audit` skill after every run whose result matters.
 - Exploratory iteration and cross-family fresh-eyes review: use the `ml-debug-scout` skill and `ml-debug` skill.
 - Interactive results pages (keep data/UI/text separate, never re-binarize): use the `research-html` skill.
 
