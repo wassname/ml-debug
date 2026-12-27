@@ -140,6 +140,14 @@ The first step is just making time to stop and ask yourself: do I endorse what I
 Instability to random seed is like a canary in a coal mine. If pure randomness leads to this much variance between runs, imagine how much an actual difference in code could make. -- Alex Irpan
 Measure samples before the model sees them. Model inputs are the source of truth; upstream plots can lie. -- Andrej Karpathy
 In the long-term exploration should feel like play — be fascinated by a problem, follow your curiosity, try to understand it deeply, zooming out when you get bored. -- Neel Nanda
+For exploration, the key failure mode is not being creative enough when thinking about hypotheses, getting attached to one or two ideas, and missing out on what's actually going on. -- Neel Nanda
+Actively Seek Alternatives: Explicitly brainstorm other ways your observations could be explained. What are the simplest explanations? What known circuits or phenomena could be involved? What would a strong skeptic argue? (Crucial: Avoid getting tunnel vision on just one idea). -- Neel Nanda
+It's not too bad if you end up believing false things for a bit, the key thing is to move fast and reflexively try to falsify any beliefs you form, so you don't get stuck in a rabbit hole based on false premises. -- Neel Nanda
+You should regularly zoom out and look for alternative hypotheses for your observations. -- Neel Nanda
+Flexible tooling tightens feedback loops by shortening the time between an arbitrary creative experiment idea and results, even if it's less efficient for any given idea. -- Neel Nanda
+If you're investing in brainstorming, you'll have tens or hundreds of research ideas for each one you try. -- Chris Olah
+Set aside a week or two to step back and create a list of the other research directions you think would be most promising to work on. Then ask what you'd want to work on if you were starting from scratch. -- Chris Olah
+Troubleshooting books boast dozens of tables, with symptoms, problems, and fixes... But they don't help much with new, unknown problems. And thus they can't help with design problems, because engineers are so creative, they like to make up new bugs, not use the same old ones. -- David J. Agans, *Debugging: The 9 Indispensable Rules*
 Notice Weirdness: This is critical. Pay close attention to results that are surprising, counter-intuitive, inconsistent, or just feel off. Ask "Why?" relentlessly. These anomalies often point towards deeper insights. -- Neel Nanda
 Junior researchers often get stuck in the early stages of a project because they think they are in the understanding stage, but are actually in the exploration stage. -- Neel Nanda
 What's the simplest, truest story that explains your key findings and answers your initial research question? -- Neel Nanda
