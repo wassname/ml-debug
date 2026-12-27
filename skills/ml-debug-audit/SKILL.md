@@ -1,44 +1,36 @@
 ---
 name: ml-debug-audit
-description: "Inspects a finished or crashed run by reading its raw data and code: the whole log, sampled raw records, the records behind the headline number, and whether the script computed what you think. Use when a run or pueue job ends and its result matters, before you write that a result is good or bad, or when the user asks what a run actually showed (/auditlog). Replaces auditlog. Sub-skill of ml-debug."
+description: "Spot-check a finished or crashed run yourself by reading its raw data and code, pulling on clues, updating your mental model, and checking what the result means for the goal. Use when a run or pueue job ends and its result matters, before claiming a result is good or bad, or when the user asks what a run actually showed (/auditlog). Sub-skill of ml-debug."
 ---
 
-# Inspect a run by reading its data and code
+# Spot-check a run by reading its data and code
 
-<!-- PI/Claude, 2026-11-17, from wassname: "it's just about making it read the data, spot check it". Replaces the auditlog skill and the audit form in references/exercises.md. Revised 2026-12-27 (AGY/Gemini) to remove compliance-audit framing and require checking the code behind the numbers. -->
+<!-- PI/Claude, 2026-11-17, from wassname: "it's just about making it read the data, spot check it". Revised 2026-12-27 (AGY/Gemini) to replace compliance-audit paperwork with hands-on spot-checking, clue-following, and mental-model updates. -->
 
 > Read your data. Often, the quality of the data is a crucial driver of the results of your experiments. Often, it is quite bad. -- Nanda
 
-This is hands-on empirical debugging, not a compliance checklist. Do not delegate it to a subagent, and do not mistake matching summary arithmetic (`0.0pp` diff) for proof that the training or evaluation code is bug-free.
+This is hands-on lab debugging, not a compliance checklist. Look at the raw records and your own code yourself — do not delegate it to a subagent, and do not mistake matching a table's arithmetic (`0.0pp` diff) for proof that the experiment is bug-free.
 
-A summary table can be wrong while every row in it looks plausible: the caption describes a different rule than the code, a broken reply scores as a success, the run used other code or overwritten labels than you think. You find these only by reading the records and the script the number came from. Read first, then say what the run showed.
+A summary table can look completely reasonable while hiding a broken reply scored as a win, a caption that disagrees with the code, or a key bug overwriting half the targets. Read first, follow any clue that feels off, then say what the run actually taught you.
 
-## Steps
+## What to look at
 
-1. The question: quote the job label, the `run.md` question or the plan: what this run was meant to decide, and what you predicted. If nothing was recorded, say so.
-2. The whole log: read `run.md` from the first line to the last, in chunks. Write the line ranges you read out of the total. Quote every warning, failed `SHOULD`, `FIXME`, NaN or error, each with its line number.
-3. Random records: run the main skill's [look.py](../ml-debug/scripts/look.py) on the run directory. It picks records at random and prints its seed. Read one record in full, as the model received it: template, special tokens, the reply. For LLM evaluations, read the full trace of **both candidate and judge**, including hidden thinking/CoT, exact prompts, every non-`none` `vent` flag, and order flips (see the `ml-debug-eval` skill if scores saturate at `0%` or `100%` or lose distinguishing signal).
-4. The records behind the headline: open the raw records that make the headline number: the best case, the worst case, and one near the middle. For each, read the input and the output in full and write one sentence: does the score match what the output does? A broken, cut-off, looping or off-task reply that scores well is a finding.
-5. Recompute the headline by hand: from the raw records, compute the main number in the result table yourself, with a few lines of code. If it differs from the reported number, or the caption describes a different rule than the one that reproduces it, that is a finding. Matching the table only rules out an aggregation typo — it does not lower the probability of a bug in training, data, or evaluation code.
-6. What ran (code-vs-hypothesis check): read the actual script paths that produced the run, not just metadata. Check that the command, commit, resolved config, data join keys, label masks, train-vs-eval settings (such as thinking mode or chat template), and targets match what the hypothesis assumes. A field that records the wrong commit, a key collision overwriting targets, a default that was not overridden, or a file that changed during the run is a finding. An evaluation must leave the model as it found it: the model is in evaluation mode, and a hash of its weights and buffers is the same before and after. A statistic that updates while you evaluate (a running mean, a normalisation layer, a cache) is a finding, because the numbers then depend on the order of the evaluations.
-7. Causes: for each finding, and for the headline result, do the Competing causes step of `ml-debug` (Phase 2 item 3): three or more explanations with a %, one of them a bug in the code or the metric, with the strongest evidence for and against each, and the cheapest test that separates the top two.
+1. **The question & expectation:** Recall what this run was meant to settle and what you expected beforehand (from the job label, `run.md`, or `SCOUT.md`; if nothing was written down, say so).
+2. **The full `run.md`:** Read it start to finish (not just `tail`) and pull out any warnings, failed `SHOULD` checks, `FIXME`s, NaNs, or errors.
+3. **Random raw records:** Run [look.py](../ml-debug/scripts/look.py) on the run directory (or sample at random with a printed seed) and read at least one example in full as the model saw it — template, special tokens, hidden thinking/CoT, reply, and for LLM evals both candidate and judge traces, non-`none` `vent` flags, and order flips (`ml-debug-eval` if scores saturate or lose signal).
+4. **The examples behind the headline:** Read a top-scoring case, a worst/broken case, and a middle case in full. Ask plainly: *does the score match what the text actually does?* A looping, cut-off, or off-task reply with a high score is a real clue.
+5. **Check the ruler (hand recompute):** Recompute the main table number in a few lines of Python from the raw records to be sure the aggregation and caption match. Remember: exact agreement only rules out an aggregation typo — it never clears bugs upstream in data, training, or evaluation.
+6. **Read the code that produced it:** Open the actual script paths (not just metadata). Verify that commit, config overrides, data join keys, label masks, train-vs-eval settings (such as thinking mode or chat template), targets, and eval-mode invariance (`model.eval()`, weights/buffers unchanged across evaluation) actually match what your mental model assumes.
+7. **Follow the clues & update your mental model:** For any surprise or finding — and for the headline result — weigh competing explanations summing to 100% (including a code/metric bug and `Unknown`, with evidence *For* and *Against*), state how this updates and simplifies your mental model, and say what it means for the real goal.
 
-## Reporting
+## How to share what you found
 
-Put your findings directly in your reply and fold belief-changing takeaways into `SCOUT.md` or `RESEARCH_JOURNAL.md`. Only save a standalone file under `slop/` (such as `slop/job_<id>_check.md`) when the user asked for a separate write-up or a run is a milestone or bug report — do not manufacture routine per-job compliance memos.
+Talk like a researcher sharing lab findings, not an auditor filing a receipt. Put the takeaways directly in your reply and fold belief updates into `SCOUT.md` or `RESEARCH_JOURNAL.md`. Only save a standalone note under `slop/` when the user asked for one or a run is a major milestone or bug write-up.
 
-```markdown
-## Job <id>: <what it showed, in one line>
+Cover plainly:
+- **What this run showed** (one line, plus the question/prediction it tested).
+- **Clues & findings** (most surprising or consequential first, with verbatim raw quotes and `file:line`, and how each affects the result — or `"no issues found"` if you read the raw examples and code and everything held together).
+- **Mental model update & what it means for the goal** (what you thought before, what changed or simplified, competing explanations with `%`).
+- **Next move** (the fix, follow-up clue to chase, or next experiment).
 
-Question: "<quoted>". Prediction: "<quoted>" | none recorded.
-Findings (most important first):
-1. <what is wrong or surprising>. Evidence: "<quote>" (<file:line>). Effect on the result: <one line>.
-Read: run.md lines <a-b> of <N>; look.py seed <s>, records <...>; headline records <...>; code paths checked <...>.
-Headline recomputed: <my number> against <reported number>.
-Causes: <the Competing causes lines>.
-Next: <the test or the fix, run or queued>.
-```
-
-"No findings" is a valid result when the Read line shows that you read both the raw data and the code behind it. A summary that repeats only what the log says, with no record read and no code checked, is not a real inspection.
-
-During an autonomous loop, fix defects you find and continue; if the user specifically asked for a read-only check of a finished run, report before changing code or queueing jobs.
+During an autonomous loop, fix bugs you find and keep moving; if the user specifically asked for a read-only look at a finished run, report before changing code or queueing jobs.

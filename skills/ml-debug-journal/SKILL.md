@@ -23,8 +23,8 @@ description: "Write a lab report in RESEARCH_JOURNAL.md (/arj) for a run, analys
 
 Write one entry when a run, batch of exploratory runs, analysis, or decision changes a belief,
 exposes a bug, or establishes a dead end worth remembering. Synthesize a rapid batch into one
-entry linking each `run.md`. For a finished or crashed run, complete Phase 1 (Direct observations)
-and Competing causes in `ml-debug` first.
+entry linking each `run.md`. For a finished or crashed run, look at the raw data, controls, and code first
+([ml-debug](../ml-debug/SKILL.md#look-first-what-actually-happened-before-telling-a-story)) and weigh competing explanations.
 
 Before appending, print this three-line zoom-out check in chat:
 

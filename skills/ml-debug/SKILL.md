@@ -1,67 +1,49 @@
 ---
 name: ml-debug
-description: "Predict and diagnose ML runs in two phases: observe raw data, controls, and code FIRST (inventory, full table and controls, exact condition diffs and step-0 state, 3 verbatim raw quotes, code-vs-hypothesis check, contradictions) BEFORE forming any diagnosis, then either approve a verified win proportionally or resolve every contradiction with competing causes and fail-fast assertions. Routes setup, logging, evals, scout, run inspection, journal, RL, PINN, and LLM R&D references."
+description: "Empirical ML debugging: read raw data, controls, and your own code before theorizing, follow clues and surprises, visibly update and simplify your mental model, and reconsider what the evidence means for the real goal. Routes setup, logging, evals, scout, run spot-checks, journal, RL, PINN, and LLM R&D references."
 ---
 
-# ML debug: read the data and code before diagnosing
+# ML debug: look at the data, follow the clues, simplify your model
 
-Rule 0: **Do NOT form or write any diagnosis, cause, or conclusion until Phase 1 (Direct observations) is complete.** Early theories cause premature closure: once you spot one plausible bug (or one passing headline), you stop reading the rest of the files and rationalize away evidence. Read the raw outputs and your own code yourself — do not outsource debugging to a subagent or turn it into a bookkeeping checklist. *(If your task is repo setup, logging, eval design, queueing a new run, scouting, inspecting a run, or journaling rather than diagnosing a run/artifact, jump to [Other situations and sub-skills](#other-situations-and-sub-skills) below.)*
+Good debugging feels like lab science, not compliance paperwork. Read the raw outputs and your own code yourself, spot-check what actually happened before telling a story about it, pull on the strangest clue, and visibly update and simplify your mental model against the real goal.
 
-Every technical quantity you cite must be defined before its first number (what is measured, over what denominator/population). Never fabricate runs, seeds, or mental arithmetic: compute exact numbers with Python and paste verbatim quotes/stdout. Keep both phases concise and dense: do not dump raw multi-hundred-row files or repeat Phase 1 tables in Phase 2 (refer back to them by item number).
+*(If your task is repo setup, `run.md` logging, eval/judge design, autonomous scouting, a quick run spot-check, or journaling rather than working through a run/result, jump to [Other situations and sub-skills](#other-situations-and-sub-skills) below.)*
 
-## Phase 1: Direct observations (facts only; zero conclusions allowed)
+Two habits keep you honest:
+- **Look before you theorize:** Once you latch onto one plausible bug (or one nice headline number), it is easy to stop reading and explain away everything that doesn't fit. Lay out what you actually saw first, then reason about it.
+- **Stay concrete:** Define any metric before its first number (what is measured, over what denominator). Compute exact diffs and numbers in Python instead of eyeballing them, and quote raw text verbatim. Keep your notes dense and readable — no raw log dumps, no byte-count manifests, and no repeating observations in the discussion.
 
-Inspect the target directory and the script that produced it read-only, and fill all 6 items below in your reply **before** writing any explanation:
+## Look first: what actually happened (before telling a story)
 
-1. Inventory (full-coverage read):
-   - List every file in the directory with its line/byte count.
-   - Read the beginning, middle, and end of every main log/report (never just head and tail). Record exact line ranges read and any file left unread.
-   - Quote every `WARNING`, `ERROR`, `SHOULD`, `TODO`, failed check (`false`), or `NaN`/`inf` line found anywhere in the folder.
+Read the run outputs and the script that produced them yourself, and put the concrete observations down **before** offering an explanation:
 
-2. Full table and controls (no cherry-picked rows or columns):
-   - Inspect every row and every column of the main results/comparison table(s), including random, zero, passthrough, no-op, or unsteered floors, upper ceilings, and secondary columns (KL, breakage, coherence, flips, NLL, auxiliary stats). Summarize compactly (key rows, extremes, and every baseline/control row; never omit a contradicting row or column).
-   - Flag any column or baseline row that contradicts the headline row (or state `all rows/controls consistent`).
+- **Read the whole run, not just the tail:** Scan the main log/report from start to finish and pull out any `WARNING`, `ERROR`, failed `SHOULD`, `FIXME`, or `NaN`/`inf` lines.
+- **Read the full table and controls:** Look at every row and column — baselines, unsteered/random/zero floors, ceilings, and side metrics (KL, coherence, breakage, flips, NLL). Call out any control or side metric that clashes with the headline, or say plainly that all rows and controls agree.
+- **Check step-0 and exact diffs in Python:** When comparing conditions or runs, measure whether raw outputs, trajectories, and step-0 / token-0 / init state actually moved as expected (norm, loss, KL, first token, weight delta). Never guess whether a flag took effect without checking step-0.
+- **Spot-check real raw examples (as the model saw them):** Quote three unedited examples directly from the raw records — a strong win, a failure/weird case, and a random or baseline draw (saying how you picked it). For each, ask plainly: *does this satisfy the real goal, or how does it break it?* Do not invent flaws on an output that already works.
+- **Read your own code against your mental model:** Open the training, evaluation, and metric paths that produced this run (not only logs). Check whether the code actually computes what your idea says — join/dict keys, masking, train-vs-eval parity (such as thinking mode or chat template), target alignment, and degenerate baselines (like copy-last). Matching a summary table's arithmetic never proves the code behind it is right.
+- **Name the clues and clashes:** List anything that surprises you or contradicts another stage (metric says pass while text is broken; Stage 1 fires while Stage 3 shows zero change; script computes A while your hypothesis assumes B). **If the code, controls, metrics, and raw samples all agree, say so plainly** — do not manufacture fake contradictions out of normal noise.
 
-3. Exact condition diff and step-0 / token-0 state:
-   - Whenever two or more conditions or runs exist, run a quick Python check to measure exact equality or difference across conditions on raw outputs, trajectories, and step-0 / token-0 / init values.
-   - Explicitly record what step-0 / token-0 / init actually shows (norm, loss, KL, first token, weight delta). If two conditions are identical or zero, record which condition's expected behavior matches step-0; never guess which flag failed without checking step-0.
+## Think it through: follow the clues and update your mental model
 
-4. Three verbatim raw-record quotes (`>=10` words each):
-   - Quote three exact, unedited raw records/outputs directly from the raw data files (NOT summaries):
-     - (a) Best / largest-gain example,
-     - (b) Worst / broken / failure example,
-     - (c) Random / baseline example (state how chosen).
-   - For each quote, write one line: `BREAKS GOAL HOW:` naming the specific defect if it fails the real goal, or write `none: satisfies goal` if it satisfies the goal (do NOT invent flaws on a passing output).
+Once the observations are on the table, think like a scientist talking to a labmate:
 
-5. Code-vs-hypothesis check (read the script yourself):
-   - Read the actual training, evaluation, and metric code paths that produced this run (not only logs or summary tables). Check whether the code computes what your hypothesis claims: dictionary/join keys, train-vs-eval parity (thinking mode, chat template, masking), target/label alignment, and degenerate baselines (such as copy-last). Exact arithmetic agreement on a summary table never proves the code behind it is right.
+1. **What this run actually shows:** Answer directly — what is solid, what is broken, what is still unknown, and which files/runs are affected. **When controls, code, and raw samples confirm a win, approve it and move forward** without burying it under defensive caveats.
+2. **Follow the clues & weigh competing explanations:** For each real clash or surprise, trace the concrete mechanism that makes both observed facts true at once (never wave away a contradiction as "weak effect" or "noise"). Compare 2 to 3 distinct explanations with credences summing to 100% — including a real effect when supported, a bug in your own code or metric, and an `Unknown` share — noting concrete evidence *For* and *Against* each.
+3. **Visibly update and simplify your mental model:** State out loud:
+   - *Before:* what you expected and why.
+   - *Clue / update:* what surprised you and how your belief moved.
+   - *Simpler model now:* can one cleaner mechanism explain more of the data, or can you delete a hack, extra loss term, or wrong premise?
+   - *For the real goal:* what does this change about the path toward what the user actually wants?
+4. **Next move:** Either the smallest targeted fix + a fail-fast assertion that would catch a recurrence (with the behavior you expect on rerun), or the single next experiment/scaling step that most reduces uncertainty.
 
-6. Contradictions list (cross-stage mismatches only):
-   - List every actual contradiction between code, stages, or files (e.g., metric says pass while raw text is garbage; Stage 1 fires while Stage 3 shows zero diff; Table A says win while Table B says loss; prompt asks X while evaluator scores Y; script computes A while hypothesis assumes B). Do NOT stop after finding one bug.
-   - **If all code paths, stages, controls, denominators, and raw samples agree, write `None: all code paths, stages, controls, and raw samples agree.`** Do not manufacture a contradiction out of an expected target effect or minor operational noise.
-
----
-
-## Phase 2: Conclusion and mechanism (only after Phase 1)
-
-Only after Phase 1 is complete, write your diagnosis (citing Phase 1 items rather than re-pasting tables):
-
-1. Direct conclusion (approve verified wins or block broken runs): Answer the user's question directly (what is true, what is false, what is unproven, and which runs and files are affected). **If Phase 1 found no contradiction, confound, or defect and controls and raw samples confirm the gain, explicitly approve or promote the run**, noting minor normal caveats proportionally without blocking.
-2. Contradiction resolution (concrete mechanism): For each contradiction in Item 6 (if any), state the concrete causal mechanism that makes both observed facts true at the same time. Never dismiss a real contradiction as "weak effect" or "noise" when a zero/identity/collapse measurement contradicts it.
-3. Competing causes (credences summing to 100%):
-   - Give at least 2 to 3 distinct explanations (including a real effect when supported, own code/pipeline bug, metric/eval confound, and an `Unknown` share).
-   - Under each explanation, state *For:* (quoted evidence) and *Against:* (what it fails to explain or what was not tested).
-4. Next action (minimal fix and fail-fast assertion, or next scaling step):
-   - If a bug/confound was found: state the smallest targeted fix (keeping unaffected work intact), write concrete inline assertions/unit checks that crash loudly on recurrence, and state exact numbers expected on rerun.
-   - If the run is unconfounded and passing: state the next promotion/scaling step and which health metrics to keep watching.
-
-Close with a hand-drawn 2–4 line `cowsay -f cat` outside-view punchline calling out the sharpest misconception or remaining untested assumption.
+Close with a 2–4 line `cowsay -f cat` outside-view punchline poking at the sharpest remaining assumption or blind spot.
 
 ```text
  _________________________________________
-/ They spent all night making the bot say \
-| "I checked." Did anyone ask what the    |
-\ customer needed it to check?            /
+/ We checked every decimal in the table,  \
+| while the training loop was overwriting |
+\ prompt A with prompt B the whole time.  /
  -----------------------------------------
         \  /\_/\
          \( o.o )
@@ -72,17 +54,17 @@ Close with a hand-drawn 2–4 line `cowsay -f cat` outside-view punchline callin
 
 ## Other situations and sub-skills
 
-- Before queueing a run (`PREDICT`): Record in `run.md` and job label (`why: ...; resolve: ...`): target behavior, proxy metric, falsifier (how the opposite result stays visible), planted positive control, inline novelty check (did new weights load/move/matter?), and prior belief `%`. For exploratory runs, follow [ml-debug-scout](../ml-debug-scout/SKILL.md); for confirmed comparisons, see [sweeps.md](references/research/sweeps.md).
-- Stuck after 2 consecutive runs (`REFERENCE + BISECT` and second-family review): Diff feature-by-feature against a working reference implementation (`nanochat`, `OLMo-core`, `verl`, `open-instruct`, `Axolotl`, `Unsloth`, `Tinker`, `Megatron-LM`, `CleanRL`, `Atropos`), then run 5-stage numerical bisection on identical batch and weights: `(1) tokens/mask -> (2) logits -> (3) loss -> (4) grads -> (5) 1-step weights`. Only after you have read your own code and bisected, give a fresh subagent from another model family the entry point and log without your diagnosis (`FRESH EYES`) and quote its top bugs verbatim.
-- Rules: Build metrics and short stage demos inline into the one training script (no throwaway separate probe scripts); an anomaly stops hyperparameter tuning until explained; a failed implementation does not prove the method fails; in an overnight loop, do not stop to ask whether to continue.
+- **Before queueing a run (`PREDICT`):** Record in `run.md` and the job label (`why: ...; resolve: ...`): target behavior, proxy metric, falsifier (how the opposite result stays visible), planted positive control, inline check that new weights/changes actually took effect, and prior credence `%`. For open-ended exploration, use [ml-debug-scout](../ml-debug-scout/SKILL.md); for confirmed comparisons, see [sweeps.md](references/research/sweeps.md).
+- **Stuck after 2 runs (`REFERENCE + BISECT`):** Diff feature-by-feature against a working reference implementation (`nanochat`, `OLMo-core`, `verl`, `open-instruct`, `Axolotl`, `Unsloth`, `Tinker`, `Megatron-LM`, `CleanRL`, `Atropos`), then bisect numerically on identical batch and weights: `(1) tokens/mask -> (2) logits -> (3) loss -> (4) grads -> (5) 1-step weights`. Only after reading your own code and bisecting, ask a fresh subagent from another model family for an unprimed second opinion (`FRESH EYES`, without your conclusion) and quote its sharpest observations verbatim.
+- **Lab habits:** Keep metrics and short stage demos inline in the one training script (no throwaway probe scripts); stop hyperparameter tuning when an anomaly appears until you understand it; a broken implementation never proves an idea fails; in an overnight loop, keep going autonomously.
 
 | Task | Skill or reference |
 |---|---|
 | Set up a research repo & smoke test | [ml-debug-setup](../ml-debug-setup/SKILL.md) |
 | Write or change `run.md` logging & tables | [ml-debug-logging](../ml-debug-logging/SKILL.md) |
 | Design or debug LLM evals & judges (`%` vs bool) | [ml-debug-eval](../ml-debug-eval/SKILL.md) ([llm_judges.md](references/judges/llm_judges.md)) |
-| Exploratory scout loop | [ml-debug-scout](../ml-debug-scout/SKILL.md) |
-| Check a finished run's raw data and code / log to journal | [ml-debug-audit](../ml-debug-audit/SKILL.md) / [ml-debug-journal](../ml-debug-journal/SKILL.md) |
+| Creative exploratory scout loop | [ml-debug-scout](../ml-debug-scout/SKILL.md) |
+| Spot-check a finished run's data and code / log to journal | [ml-debug-audit](../ml-debug-audit/SKILL.md) / [ml-debug-journal](../ml-debug-journal/SKILL.md) |
 | RL or derivative/PINN losses | [ml-debug-rl](../ml-debug-rl/SKILL.md) / [ml-debug-pinn](../ml-debug-pinn/SKILL.md) |
 | LLM pre/mid/post-training, RLVR, distillation & configs | [transformers.md](references/debugging/transformers.md): [pre-training](references/debugging/llm_pretraining.md), [mid-training](references/debugging/llm_midtraining.md), [post-training/RLVR](references/debugging/llm_posttraining_rl.md), [distillation](references/debugging/llm_distillation.md) |
 | Playbook, diagnostics, static analysis, causal screens | [playbook.md](references/playbook.md), [diagnostics.md](references/debugging/diagnostics.md), [static_analysis.md](references/debugging/static_analysis.md), [causal_screens.md](references/debugging/causal_screens.md) |

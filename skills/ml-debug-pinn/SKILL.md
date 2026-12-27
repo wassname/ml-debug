@@ -17,7 +17,7 @@ Epistemic status: Patterns confirmed across multiple sources. Where sources disa
 A loss on a derivative fails silently more often than a loss on a value: the derivative can be wrong,
 unreachable for the architecture, or untrained, while the total loss still falls. So do the steps of
 your row and show them in the block under [Your reply](#your-reply). These are added to the steps of
-the main `ml-debug` skill (Direct observations, `PREDICT`, Full table and controls, Competing causes), not a replacement for them.
+the main `ml-debug` skill (looking at the data and code first, `PREDICT`, full table and controls, competing explanations), not a replacement for them.
 
 | when | steps |
 |---|---|
@@ -25,7 +25,7 @@ the main `ml-debug` skill (Direct observations, `PREDICT`, Full table and contro
 | a run finished | TERMS |
 | one loss term does not fall, or the loss falls and the solution is wrong | DERIVATIVE, TERMS, then Section 4 |
 | the derivative is fitted to labels (a teacher's gradient or Jacobian), not to an equation | DERIVATIVE, TERMS, [Section 11](#11-derivative-labels-sobolev-training) |
-| about to write that the method works, or that it fails | TERMS item 1 and item 6, then Full table and controls and Competing causes of `ml-debug` |
+| about to write that the method works, or that it fails | TERMS item 1 and item 6, then the full table/controls and competing explanations in `ml-debug` |
 
 ### DERIVATIVE
 
@@ -71,7 +71,7 @@ Do this after each run. Put the numbers in the run report, not in a side script.
    its relative error sits at 1.0 and the other terms look healthy.
 5. Held-out error for each term beside its training error. They overfit at different times.
 6. The use. Compare the solution with a classical solver, or run the task that the model is for.
-   A lower residual or derivative error is a proxy; see Full table and controls (Phase 1 item 2) in `ml-debug` for comparing against baselines and controls.
+   A lower residual or derivative error is a proxy; compare against baselines and controls as in `ml-debug`.
 
 ### Your reply
 
@@ -486,7 +486,7 @@ failure of the optimiser.
 - A derivative label at one point is noisier than a value label. The mean of the labels over
   neighbouring points of the same trajectory was an easier target, and its fit served the
   downstream use better. Errors against the raw and the averaged labels are not comparable
-  (Full table and controls in `ml-debug`: compare only metrics measured against the same target).
+  (as in `ml-debug`: compare only metrics measured against the same target).
 - An error on the derivative did not order models as the downstream use did. Decide by the use.
 - A model tied to one function (output = value, own derivative = slope) should be compared with
   a two-head model on the same inputs and the same two targets. The difference is the cost of the

@@ -149,10 +149,10 @@ ALL-CAPS and `#anchor` tokens) so sibling skills stay aligned.
 
 | say | not | what it is | from |
 |---|---|---|---|
-| Direct observations (Phase 1) | `LOOK`, `blind evidence ledger`, `forensic evidence lock`, `forensic ledger` | read-only inventory, full table and controls, condition diff, three verbatim quotes, code-vs-hypothesis check, and contradictions list before any diagnosis | `ml-debug/SKILL.md` (v3.4+) |
-| Full table and controls (Phase 1 item 2) | `NULL`, `Complete table audit` | checking every row and column against base, random, zero, or no-op baselines and ceilings | `ml-debug/SKILL.md` (v3.4+) |
-| Competing causes (Phase 2 item 3) | `CAUSES` | 2 to 3 distinct explanations with credences summing to 100%, including a code/pipeline bug and an `Unknown` share | `ml-debug/SKILL.md` (v3.1+) |
-| `ml-debug/SKILL.md#phase-1-direct-observations` | `#the-steps`, `#phase-1-blind-evidence-ledger` | anchor for the main diagnostic workflow in `ml-debug/SKILL.md` | `ml-debug/SKILL.md` (v3.4+) |
+| Look first (data, controls, and code) | `LOOK`, `blind evidence ledger`, `forensic evidence lock`, `forensic ledger` | read the full log, full table and controls, step-0/condition diffs, raw examples, and your own code before theorizing | `ml-debug/SKILL.md` (v3.4+) |
+| Full table and controls | `NULL`, `Complete table audit` | checking every row and column against base, random, zero, or no-op baselines and ceilings | `ml-debug/SKILL.md` (v3.4+) |
+| Competing explanations | `CAUSES` | 2 to 3 distinct explanations with credences summing to 100%, including a code/pipeline bug and an `Unknown` share | `ml-debug/SKILL.md` (v3.1+) |
+| `ml-debug/SKILL.md#look-first-what-actually-happened-before-telling-a-story` | `#the-steps`, `#phase-1-blind-evidence-ledger` | anchor for the look-first diagnostic workflow in `ml-debug/SKILL.md` | `ml-debug/SKILL.md` (v3.4+) |
 | `REFERENCE + BISECT` | | feature diff against a working reference implementation plus 5-stage numerical bisection | `ml-debug/SKILL.md` |
 | `PREDICT` | | pre-run record of target behavior, proxy metric, falsifier, positive control, and prior credence | `ml-debug/SKILL.md` |
 | `FRESH EYES` | | unprimed second-family review before a final claim or expensive spend (never mid-loop debugging) | `ml-debug/SKILL.md` |
