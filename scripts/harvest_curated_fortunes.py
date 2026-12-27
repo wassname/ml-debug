@@ -9,6 +9,8 @@ SOURCES = (
     Path("skills/ml-debug/SKILL.md"),
     Path("skills/ml-debug-rl/SKILL.md"),
     Path("skills/ml-debug-pinn/SKILL.md"),
+    Path("skills/ml-debug/references/research/research_taste.md"),
+    Path("skills/ml-debug/references/research/research_loop.md"),
     Path("skills/ml-debug/references/judges/llm_judges.md"),
     Path("skills/ml-debug/references/judges/llm_judge_litreview.md"),
 )

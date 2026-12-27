@@ -82,8 +82,8 @@ The purpose is to advance the user's research goal. Completing a report is suppo
 In the reply, show the decisive observations with their controls and denominators, explain
 what they change about the diagnosis, and identify the next experiment or repair and its
 expected distinguishing result. Separate observations from suspected causes. State what
-you actually executed or queued; a recommendation is not an action. Link the complete
-audit for inspection, but a path alone does not satisfy "show the results".
+you actually executed or queued; a recommendation is not an action. Link the run log and raw
+records for inspection, but a path alone does not satisfy "show the results".
 
 Report progress against research questions, not just completed runs. A buggy or insufficiently
 investigated run leaves the question inconclusive. Work through the data, logs, and code over
@@ -132,10 +132,13 @@ effect of each change given the others, so record it that way in the mental mode
 Nanda's "fail fast" advice is for a human who over-commits to a direction for a year. Agents fail
 the other way: they skim the log until a line looks like a reason to stop, find a reading of the
 task that permits stopping, or change one hyperparameter and call the idea dead. The other habits
-this file is written against: settling on the first hypothesis because it arrived first; treating
-learning rate and batch size as the whole option space; writing a probe script beside the
-training script, which then has its own bugs; reading the last twenty lines of the log; and
-writing a diagnosis in the tone of a fact when a competing explanation fits the same evidence.
+this file is written against: slipping into compliance-auditor mode (recomputing summary tables to
+exact agreement, filing routine per-job memos, or delegating "blind" subagent reviews while never
+reading your own script against your mental model or following clues); settling on the first
+hypothesis because it arrived first; treating learning rate and batch size as the whole option
+space; writing a probe script beside the training script, which then has its own bugs; reading the
+last twenty lines of the log; and writing a diagnosis in the tone of a fact when a competing
+explanation fits the same evidence.
 <!-- CLAUDE: wassname's observations from autoresearch runs ("give up too easy", "skim until they
 find a reason", side-cars, hyperparameter obsession); my wording. -->
 
@@ -171,10 +174,11 @@ The timing pilot and the job label: [running.md](running.md).
   jargon, enough context to identify the stage or condition, and a source log or journal link.
   Keep observations separate from suspected causes.
 
-As clues accumulate, revise the current model to account for them, cite the dated evidence,
-and state which belief changed and why. Remove an absorbed clue from the pending section only
-when its original observation remains in the linked log or journal. Preserve unresolved
-contradictions; do not rewrite observations to fit the explanation.
+As clues accumulate, revise and **simplify** the current model to account for them, cite the dated
+evidence, and state which belief changed and why. When a cleaner mechanism explains several clues,
+collapse the model and drop superseded hacks or premises instead of bolting on caveats. Remove an
+absorbed clue from the pending section only when its original observation remains in the linked log
+or journal. Preserve unresolved contradictions; do not rewrite observations to fit the explanation.
 <!-- PI/OpenAI: wassname's dated clues proposal; keep the model short and the evidence recoverable. -->
 
 - Retrodict: for the last several results, would the model have predicted them? For each miss,

@@ -1,6 +1,6 @@
 # wassname's ML Debugging Toolkit
 
-Before a run: [Preregistration: target, proxy, and belief updates](skills/ml-debug/SKILL.md#preregistration-target-proxy-and-belief-updates) (the **PREDICT** exercise).
+Start here: [Look first: read the data and code before diagnosing](skills/ml-debug/SKILL.md#look-first-what-actually-happened-before-telling-a-story).
 
 ```
    ______________________________________________
@@ -37,7 +37,7 @@ The intent is to:
 | write the logging code that makes `run.md` | [ml-debug-logging](skills/ml-debug-logging/SKILL.md) |
 | read new data, plan a run, or debug one | [ml-debug](skills/ml-debug/SKILL.md) |
 | choose the next exploratory experiment | [ml-debug-scout](skills/ml-debug-scout/SKILL.md) |
-| check a finished run against its raw records | [ml-debug-audit](skills/ml-debug-audit/SKILL.md) |
+| spot-check a finished run against its raw records and code | [ml-debug-audit](skills/ml-debug-audit/SKILL.md) |
 | write up what changed your mind | [ml-debug-journal](skills/ml-debug-journal/SKILL.md) |
 | set up or check an LLM as judge | [LLM-as-judge guide](skills/ml-debug/references/judges/llm_judges.md) and [maintained toolkit](https://github.com/wassname/llm-judge) |
 | work on RL | [ml-debug-rl](skills/ml-debug-rl/SKILL.md) |

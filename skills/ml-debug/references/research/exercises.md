@@ -1,8 +1,8 @@
 # Exercises A to J
 
 The steps in [SKILL.md](../../SKILL.md) are what you do every time. This file is the same work at
-depth: the routing that says which exercise applies, and the exercises. A complete audit of a run
-is the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill.
+depth: the routing that says which exercise applies, and the exercises. A hands-on spot-check of a
+run (raw records and code) is the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill.
 
 ## Routing
 
@@ -15,7 +15,7 @@ Before a run:
   review (ex F, small; the review is delegated)
 
 After a run (finished or crashed):
-- for a complete audit: the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill
+- for a full spot-check of raw data and code: the [ml-debug-audit](../../../ml-debug-audit/SKILL.md) skill
 - always: second cause for the same number (ex C, small)
 - if it failed: reproduce it, same seed then a different seed, before diagnosing. A failure
   that does not reproduce is a different problem; write that down
@@ -36,16 +36,18 @@ improvement you cannot explain means something else is compensating.
 <!-- CLAUDE: Agans (docs/sources/excerpts/agans_remember_summaries.md, ch. 11); the compensation reading is mine,
 via Goodfellow's "other parts can adapt" above. -->
 
-Reference search (ex E), external review (ex F), and the blind reads in ex I are
-subagent jobs, for the same reason each time: the subagent has no diagnosis to defend. The
-diagnosis stays in the main context.
+Reference search (ex E), external review (ex F), and the unprimed second-family read in ex I (only
+before a final claim or after you have read your own data and code) are subagent jobs, for the same
+reason each time: the subagent has no diagnosis to defend. The hands-on debugging and diagnosis
+stay in the main context.
 <!-- CLAUDE: wassname's point that exploring, searching and reviewing suit subagents. -->
 
 In an autoresearch loop, where the human has left and expects the loop to keep running:
 
 > **NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask 'should I keep going?' or 'is this a good stopping point?'. The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you, period. -- Karpathy, [autoresearch/program.md](https://github.com/karpathy/autoresearch/blob/master/program.md)
 
-A job is stopped, or an idea dropped, only after the audit (the ml-debug-audit skill), ex I, and ex J are written out.
+A job is stopped, or an idea dropped, only after spot-checking the raw data and code (the
+`ml-debug-audit` skill), ex I, and ex J are worked through.
 
 ## Exercises
 

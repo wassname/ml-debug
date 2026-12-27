@@ -125,6 +125,14 @@ Exploration should feel different from proof. It is for gaining surface area.
 
 > Goal: Gain understanding of the problem/domain, start to identify and crystallise interesting hypotheses. Your north star is information gained per unit time/effort. Crucially, Exploration is not about testing a specific hypothesis. Exploration is about gaining enough of an understanding of a domain that you know what the interesting hypotheses even are.[^nanda-draft]
 
+> Junior researchers often get stuck in the early stages of a project and don’t know what to do next. In my opinion this is because **they think they are in the understanding stage, but are actually in the exploration stage**. [...] Note: **In the long-term exploration should feel like play** - be fascinated by a problem, follow your curiosity, try to understand it deeply, zooming out when you get bored, etc (though it's still worth checking in on whether you're in a rabbit hole). [...] often most of the work in the exploration was about **discovering the right kinds of questions to be asking**... build a more **gears-level model** of why a certain question may or may not be true.[^nanda-explore]
+
+Michael Nielsen (quoted in Olah's research-taste collection) and Andy Matuschak point to the same lab habit — pulling on a mess until a simpler, deeper unifying concept emerges instead of rushing into the first tractable patch:
+
+> When you identify such a mess, the natural inclination of many people is to shy away, to find something that is easier to understand. But a field that is a mess is really an opportunity. Chances are good that there are deep unifying and simplifying concepts still waiting to be understood and developed by someone - perhaps you.[^olah-taste]
+
+> running to make an idea happen as soon as it seems tractable. It's exciting to have a viable approach—makes me wanna go do it! But if I sit with an idea longer I can often evolve a deeper variant and run with that instead.[^olah-taste]
+
 > It’s OK to be confused: It’s totally normal to spend a large fraction of this stage feeling pretty confused about what’s going on. This is fine and does not mean that you’re failing! The key question is whether you feel like you are learning things and becoming less confused. Reach for a tool that might show you something interesting, and can be employed fast. Don’t hold yourself to the standard of tools that you’re confident are good. Notice Weirdness: This is critical. Pay close attention to results that are surprising, counter-intuitive, inconsistent, or just feel off. Ask "Why?" relentlessly.[^nanda-draft]
 
 This matches the older debugging folklore about confusion and anomalies:
