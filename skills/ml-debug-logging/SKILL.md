@@ -22,12 +22,28 @@ Markdown. Full example: [example_run.md](references/example_run.md).
   truncated. Use the same prompt at each evaluation, so that a change in behaviour is visible,
   and show the target or reference output beside the model output when one exists.
 - Final 40 lines: status, the question again, the complete result table, a link to the raw
-  records, and the path of `run.md` as the last line. Nothing prints after it.
+  records, the **just-in-time agent dashboard** (below), and the path of `run.md` as the last
+  line. Nothing prints after it.
 - Print the numbers that bear on the question. Do not print a conclusion that the script cannot
   check ("the method works"); the reader decides that from the numbers. Interpretation goes in
   the journal.
 - Start the result with behaviour on the task. Leave out counts of work done (tests passed, rows
   processed) unless the count is the result.
+
+## Just-in-time agent dashboard (top 10 and bottom 10 lines)
+
+In long sessions, rules in `AGENTS.md` sit tens of thousands of tokens back and fade under context
+crowding, while identical boilerplate footers trigger banner blindness. Put the right rule, in
+place, in context, right where agents look (`head` and `tail` of stdout and `run.md`):
+
+- **Top 10 lines:** the question, comparison target, resolved key hyperparameters, and any startup
+  `WARN` (such as missing baselines or skipped checks).
+- **Bottom 10–20 lines:** BLUF summary metrics with real denominators (`n_scored/n_total`), every
+  run-specific `⚠️` anomaly that fired on *this* run (changing every run breaks banner blindness),
+  the single skill or rule that governs *this* stage, and an explicit user-facing directive:
+  `IMPORTANT: read <exact raw log/trace path> in full yourself, apply <skill/rule>, and report to the user in chat with 2-3 verbatim quotes (1 win, 1 failure/weird case), every ⚠️ anomaly above, and what changed in your belief.`
+- Keep it authoritative, terse, and specific to the stage that just finished. Never print the same
+  static reminder paragraph without live numbers and anomaly counts.
 
 ```markdown
 | run | exact match↑ | answer loss↓ |
