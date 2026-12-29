@@ -13,11 +13,19 @@ Appendix to the [ML Debugging skill](../../SKILL.md). This collects transformer-
 
 ## Start from a known-good config for the exact model
 
-Before writing a fine-tuning or LoRA config for a model family, copy one that already runs on it, and record any deliberate change and why. Look in this order:
+Before writing a fine-tuning or LoRA config for a model family, compare known-good recipes across at least three primary sources (not just one), record any deliberate change and why, and write a compact comparison table in the repo's training README:
 
-- Axolotl `examples/<family>/` (e.g. `examples/qwen3.5/35b-a3b-moe-qlora.yaml`, `examples/gemma4/`): per-model target modules, MoE expert parameters, needed plugins and installs (the README lists peak VRAM).
-- Unsloth's model guide (`unsloth.ai/docs/models/<family>/fine-tune`): VRAM per size, and warnings such as "It is not recommended to do QLoRA (4-bit) training on the Qwen3.5 models".
-- Tinker cookbook recipes (`github.com/thinking-machines-lab/tinker-cookbook/tree/main/tinker_cookbook/recipes`): SFT, distillation, preference and RL loops.
+- **Model creator / Tinker cookbook** (`github.com/thinking-machines-lab/tinker-cookbook`: `recipes/sl_basic.py`, `recipes/chat_sl/`, `lr_calibration/calibration_data.json`, `skills/<family>/SKILL.md`): calibrated LRs, scaling laws, special tokens, and reference LoRA layout.
+- **Unsloth model guide & source** (`unsloth.ai/docs/models/<family>/fine-tuning.md`, `unsloth/models/<family>*.py`): measured VRAM/throughput, custom kernels, and quantization warnings (e.g., "It is not recommended to do QLoRA (4-bit) training on the Qwen3.5 models").
+- **Axolotl examples & open PRs** (`examples/<family>/` and open PRs for new families): per-model target modules, MoE expert parameters, needed plugins, and known silent kernel incompatibilities.
+- **Serving engine recipe** (`recipes.vllm.ai/` or SGLang docs): reasoning parsers, quantization formats, and whether `--enable-lora` covers MoE experts or attention only.
+
+Check four things before trusting any copied config:
+
+1. **Base vs. Instruct (`-it`) separately:** check each checkpoint's own LR, format, and token rules. Calibrated LRs differ between Base and Instruct (e.g., Tinker 5-seed `calibration_data.json`: `4.64e-4` on `Inkling-2-Mini-Base` vs `5.29e-4` on `Inkling-2-Mini`), Base continual pretraining uses plain text + EOS only (zero chat tags), and Instruct SFT must match the serving chat renderer and reasoning effort.
+2. **MoE LoRA parameterization before copying LRs:** shared-outer broadcast LoRA (Tinker: shared `A`/`B` updated by every token) and per-expert LoRA (PEFT/Unsloth: each expert updated only on `top_k / num_experts` of tokens) have different effective gradient density. Match the parameterization or run a short 50–64-step LR sweep tracking target val NLL drop against off-domain NLL drift.
+3. **Custom architecture kernels & packing safety:** verify fused cross-entropy, MoE activations, fused LoRA kernels, and sequence packing against the model's exact forward math. For example, Axolotl PR `#4312` documented five silent bugs on Inkling 2: `cut_cross_entropy` dropping logit softcap (`30.0`) and `unpadded_vocab_size`, MoE kernels dropping SwiGLU softcaps (`4.0/25.0`), fused LoRA dropping short convs and `wr_du`, and `sample_packing` bleeding short-conv state across documents.
+4. **Separate training and serving environments when needed:** Base docs and Instruct chat SFT can share one training venv, while serving merged checkpoints (e.g. vLLM nightly when `--enable-lora` skips quantized NVFP4/MXFP8 experts) belongs in a separate venv so package pins never conflict.
 
 Vendor the files you use into the repo (e.g. `docs/vendor_snippets/`) so later readers can diff against them. Check that LoRA target names exist in both the training model and the model you merge into (`model.safetensors.index.json` lists them).
 
@@ -50,6 +58,8 @@ Axolotl's SFT stability guide says the learning rate should follow the expected 
 Smith and Topin's Super-Convergence paper gives the key empirical support: neural nets trained with "one learning rate cycle and a large maximum learning rate" can train an order of magnitude faster on the workloads they tested.[^super-convergence] Treat this as strong evidence for trying OneCycle, not a universal proof that it is best for every transformer run.
 
 For modern LLM pretraining, also consider WSD (warmup-stable-decay). Wen et al. contrast it with cosine: cosine requires choosing the total step budget up front, while WSD keeps a stable high-LR branch that can be decayed from different checkpoints when the compute budget is known.[^wsd] Warmup can enable an otherwise healthy transformer run; it does not rescue broken labels, masks, data, or gradients. Log the actual LR at every optimizer step and check scheduler units against gradient accumulation.
+
+For **LoRA fine-tuning**, do not copy full-fine-tuning LRs (`~1e-5–2e-5`): Thinking Machines Lab's *LoRA Without Regret* shows optimal LoRA LR (at `alpha/r = 1`, all attention + MLP/MoE layers) is **~10× higher than FullFT**, roughly rank-independent, and scales with batch size and token budget as `lr_new = lr_tuned * (B_new/B_tuned)^0.5 * (T_new/T_tuned)^-0.25` (Tinker Cookbook `hyperparams.md`). Peak LR also depends on the schedule: linear or cosine decay to `0` has roughly half the LR area of a constant schedule, so its optimal peak is ~1.5–2× higher than a constant LR; when comparing intermediate checkpoints across token scales, use WSD (with short decay branches from each milestone) instead of comparing an un-decayed mid-linear checkpoint against a decayed endpoint. Because LoRA initializes `B = 0` (`ΔW = 0` and `∂L/∂A = 0` at step 0), it tolerates `0%` warmup (Tinker default) unlike random-init pretraining, though a short `3–5%` warmup stays cheap insurance against an outlier first batch.
 
 ## Which optimizer?
 
@@ -125,7 +135,10 @@ When debugging or designing a modern transformer run, read reports that disclose
 - [Olmo 3](https://arxiv.org/pdf/2512.13961) releases the "entire model flow," including stages, checkpoints, data, and dependencies; its code is in [OLMo-core](https://github.com/allenai/OLMo-core).
 - Microsoft's [MAI-Thinking-1](https://microsoft.ai/pdf/mai-thinking-1.pdf) treats model development as a system-level optimization problem and gives a long-form account of scaling and RL decisions.
 - Nous Research's [Hermes 4](https://arxiv.org/pdf/2508.18255) describes failures and solutions across data curation, synthesis, training, and evaluation; Nous also releases open training/evaluation tooling such as [Atropos](https://github.com/NousResearch/atropos).
-- [DeepSeek-V3](https://arxiv.org/pdf/2412.19437) reports architecture, infrastructure, training, and a run with no irrecoverable loss spikes or rollbacks.
+- [DeepSeek-V3](https://arxiv.org/pdf/2412.19437) reports architecture, infrastructure, training, and a run with no irrecoverable loss spikes or rollbacks; [DeepSeek-V4](https://arxiv.org/abs/2606.19348) and [mHC](https://arxiv.org/abs/2512.24880) extend this to 1M-context CSA+HCA, manifold-constrained residuals, and Muon at 1.6T scale.
+- [Kimi K2](https://arxiv.org/abs/2507.20534) documents `MuonClip` (`QK-Clip`) for spike-free 1T MoE pretraining over 15.5T tokens.
+- [Thinking Machines Lab: End-to-End 4-Bit Training](https://thinkingmachines.ai/blog/end-to-end-4-bit-training/) gives the Blackwell `NVFP4` forward + `MXFP8` stochastic-rounding backward recipe; [Wilson et al.](https://arxiv.org/abs/2609.19107) and [Ouro](https://arxiv.org/abs/2510.25741) cover looped / recursive-depth scaling.
+- Reference open-source training stacks for MoE, low precision, and async RL: [TorchTitan](https://github.com/pytorch/torchtitan), [OLMo-core](https://github.com/allenai/OLMo-core), [Megatron-LM](https://github.com/NVIDIA/Megatron-LM), [verl](https://github.com/volcengine/verl), and [THUDM/slime](https://github.com/THUDM/slime).
 - [Qwen3](https://arxiv.org/pdf/2505.09388) documents a dense/MoE family from `0.6B` to `235B`, including pretraining and post-training details.
 - Secondary postmortems: [The Llama 3 Herd](https://arxiv.org/pdf/2407.21783) for large-scale pretraining operations, and [OPT-175B](https://arxiv.org/pdf/2205.01068) for training interruptions, instability, and mid-flight recovery.
 
