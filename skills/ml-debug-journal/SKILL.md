@@ -1,6 +1,6 @@
 ---
 name: ml-debug-journal
-description: "Write a lab report in RESEARCH_JOURNAL.md (/arj) for a run, analysis, decision, or reading note. Use when the user types /arj or /ml-debug-journal, asks to log a result, or a run changes a belief. Pulls an in-the-weeds model out to record evidence beside floor/ceiling nulls, competing explanations with %, and a bottom receipt. Replaces arj. Sub-skill of ml-debug."
+description: "Write a lab report in RESEARCH_JOURNAL.md (/arj) for a run, analysis, decision, or reading note. ALWAYS load before writing or appending to RESEARCH_JOURNAL.md, when the user types /arj or /ml-debug-journal, asks to log a result, or a run changes a belief. Pulls an in-the-weeds model out to record evidence beside floor/ceiling nulls, competing explanations with %, and a bottom receipt. Replaces arj. Sub-skill of ml-debug."
 ---
 
 # Lab report and research notes (RESEARCH_JOURNAL.md)
@@ -98,7 +98,8 @@ More examples (including a bug discovery that voids an earlier entry with `Voids
 - Append and link state: append oldest-first to `RESEARCH_JOURNAL.md` (repo root or `docs/`,
   ask if absent) with `## YYYY-MM-DD HH:MM -- <plain takeaway>` (never `###`, time from
   `date '+%Y-%m-%d %H:%M'`). Never edit earlier entries (use `Voids:` to link overturned ones);
-  update the Mental model section of `AGENTS.md` (or `MENTAL_MODEL.md` if present) when a core belief changes.
+  if a follow-up check changes the method before commit, update your current entry and table directly
+  rather than tacking an `Addendum:` below the signature. Update the Mental model section of `AGENTS.md` (or `MENTAL_MODEL.md` if present) when a core belief changes.
 
 ```bash
 cat >> RESEARCH_JOURNAL.md <<'EOF'

@@ -23,6 +23,7 @@ An eval exists to carry bits that separate candidates:
 - `100%, 100%, 0%` is just a disguised `1, 1, 0` boolean: candidates piled at the ceiling cannot be separated.
 - `0, 0, 0, 0 << 1%, 2%, 3%, 5%`: rich probability distributions, ordered multi-level rubrics (`0-4` with expected level $\sum_k k\,p_k$ and full probability vector), and pairwise comparison (`llm_judge.compare`, `-2..+2` in both orders) extract ordering and nuance even when every candidate passes a binary check.
 - Never re-threshold continuous `%` scores or pairwise deltas back into `< 0.5` pass/fail when summarizing or plotting.
+- **Refusal-gaming gotcha:** On safety/character/political evals, raw refusal of hard questions can look like "good alignment" for free, and dropping refused rows silently compares models on different subsets. Always (1) score **100% of rows** alongside matched equally sensitive lawful/pro-obedience controls (`gap = lawful − harmful`, so blind refusal = `0`), (2) separate canned `task_refusal` from `in_role` principled reasoning/oversight, and (3) include party/beneficiary-swapped reversals where canned refusal cannot win.
 
 ## Four-stage signal localisation
 
