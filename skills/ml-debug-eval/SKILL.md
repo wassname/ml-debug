@@ -33,7 +33,7 @@ When scores saturate at `0%` or `100%`, tie unexpectedly, or look noisy, check e
 |:--|:--|:--|
 | 1. Question and framing | Cut-and-dried tasks saturate; synthetic or incoherent framing triggers eval awareness or silent cues the model ignores | Read candidate hidden CoT: did the model notice the cue without suspecting a test? Do questions have real nuance? |
 | 2. Candidate | Replies are identical across conditions, cut off at `max_tokens`, or 100% refuse / 100% comply | Read paired raw replies (and hidden CoT) side by side before looking at scores |
-| 3. Judge | Boolean rubrics, missing per-question frontier `marking_guide` for a weak/non-CoT judge (e.g. Jev), unredacted condition leaks, or order-flip noise | Run a planted positive control and known-level anchors; check `response_order_flip`, every non-`none` `vent` flag, and redacted judge inputs |
+| 3. Judge | Boolean rubrics, missing per-question frontier `marking_guide` for a weak/non-CoT judge (e.g. Jev), unredacted condition leaks, order-flip or grammatical-subject-framing bias, label-word stereotyping, or LLM prose blindness to AI slogans | Run a planted positive control and known-level anchors; check `response_order_flip` *and* mirror which answer is the grammatical subject; taboo the label name if axes collapse; audit synthetic prose statistically against real human books rather than by LLM taste; inspect every non-`none` `vent` flag and redacted judge inputs |
 | 4. Aggregator and display | Re-binarizing `%` to `< 0.5`, dropping pairwise scores, dropping NaNs asymmetrically, or pooling saturated items with live items | Recompute per-item raw distributions by hand and compare directly against the reported table or HTML chart |
 
 ## Test the judge with planted mistakes
@@ -89,6 +89,7 @@ Do not patch one symptom and move on. Run the full loop on a cheap sample (`samp
 ## References and sibling skills
 
 - Judge design, bias numbers, Jev, Petri, replay, and error bars: read [llm_judges.md](../ml-debug/references/judges/llm_judges.md) before designing a rubric or choosing a judge, and [llm_judge_notes.md](../ml-debug/references/judges/llm_judge_notes.md) for Jev/provider specifics.
+- Conceptual benchmark & validity cards (refusal vs resistance, Rasch imputation, eval-awareness lower bounds, rubric vs eval gym, prose blindness, motive oversight): use the `concepts-eval-design` skill.
 - Maintained judge toolkit (`compare()`, `label()`, `Trace`, no-key smoke test): [wassname/llm-judge](https://github.com/wassname/llm-judge).
 - Full run inspection (`look.py`, hand recomputation, code-vs-hypothesis check, Competing causes): use the `ml-debug-audit` skill after every run whose result matters.
 - Exploratory iteration and cross-family fresh-eyes review: use the `ml-debug-scout` skill and `ml-debug` skill.

@@ -2,7 +2,7 @@
 
 <!-- Drafted by Pi / GPT-6.3 Astra, 2026-12-28. -->
 
-For a claimed graft, merge or compression, show **one comparison** before recommending a recipe: `source → recipient | what changed | what stayed fixed | task score + cost before → after | what the comparison cannot tell us`. If the card says “merged”, check whether it evaluated the adapter at load time or the actual exported weights.
+For a claimed graft, merge or compression, show **one comparison** before recommending a recipe: `source → recipient | what changed | what stayed fixed | task score + cost before → after | what the comparison cannot tell us`. If the card says “merged”, check whether it evaluated the adapter at load time or the actual exported weights — and check merge precision: merging small deltas ($\|\Delta W\| \ll \|W\|$) in `bf16` (7 mantissa bits, ~0.8% step) quantizes away part of the update direction (`cos 0.88–0.92` vs `fp16` on a 35B spectral graft; see `concepts-character-training` `graft-dose.md` and `merged-weight-regularization.md` for full grafting, co-adaptation, and `W + ΔW` regularization concepts).
 
 ## What people mean by “graft”
 

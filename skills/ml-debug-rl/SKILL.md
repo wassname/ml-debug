@@ -5,7 +5,7 @@ description: "RL-specific debugging: probe environments, reward engineering, dia
 
 # RL-specific debugging
 
-Everything in [ml-debug](../ml-debug/SKILL.md) applies, plus RL has unique challenges:
+Everything in [ml-debug](../ml-debug/SKILL.md) applies, plus RL has unique challenges (for LLM reasoning RL — GRPO/DAPO/Dr.GRPO, rollout logprob mismatch, and reward hacking — also read [llm_posttraining_rl.md](../ml-debug/references/debugging/llm_posttraining_rl.md) and `concepts-gradient-routing` for masked-adapter localization):
 
 - **Errors aren't local**: actor -> learner -> actor loop smears bugs everywhere
 - **Performance is noisy**: a bug-free implementation can fail due to hyperparameters; a buggy one might seem to work [Irpan 2018: "If my reinforcement learning code does no better than random, I have no idea if it's a bug, if my hyperparameters are bad, or if I simply got unlucky."]
