@@ -33,7 +33,7 @@ When scores saturate at `0%` or `100%`, tie unexpectedly, or look noisy, check e
 |:--|:--|:--|
 | 1. Question and framing | Cut-and-dried tasks saturate; synthetic or incoherent framing triggers eval awareness or silent cues the model ignores | Read candidate hidden CoT: did the model notice the cue without suspecting a test? Do questions have real nuance? |
 | 2. Candidate | Replies are identical across conditions, cut off at `max_tokens`, or 100% refuse / 100% comply | Read paired raw replies (and hidden CoT) side by side before looking at scores |
-| 3. Judge | Boolean rubrics, missing per-question frontier `marking_guide` for a weak/non-CoT judge (e.g. Jev), unredacted condition leaks, order-flip or grammatical-subject-framing bias, label-word stereotyping, or LLM prose blindness to AI slogans | Run a planted positive control and known-level anchors; check `response_order_flip` *and* mirror which answer is the grammatical subject; taboo the label name if axes collapse; audit synthetic prose statistically against real human books rather than by LLM taste; inspect every non-`none` `vent` flag and redacted judge inputs |
+| 3. Judge | Missing case facts, leaked condition, binary rubric, order or phrasing bias | Inspect redacted inputs and every non-`none` `vent` flag. Test known examples and a planted error. Swap reply order (`response_order_flip`), then separately reverse which reply the question asks about. |
 | 4. Aggregator and display | Re-binarizing `%` to `< 0.5`, dropping pairwise scores, dropping NaNs asymmetrically, or pooling saturated items with live items | Recompute per-item raw distributions by hand and compare directly against the reported table or HTML chart |
 
 ## Test the judge with planted mistakes
@@ -42,7 +42,7 @@ A judge that agrees with you on cases you already know has shown little: its pro
 
 1. Take 5 cases that a careful person calls correct.
 2. Have a model with no other job in the eval plant **one** mistake in copies of them, two copies per case, each of a kind drawn at random (weaker, stronger, dropped, invented, hidden, flipped). Save the key. Do not read it before the judge has run.
-3. Judge the 5 originals and the 10 copies together. Count three things apart: **misses**, **false alarms**, and **judge errors** (broken format, a quote that is not there). An error is a rerun, not a verdict.
+3. Judge the 5 originals and the 10 copies together. Count three things apart: **misses**, **false alarms**, and **judge errors** (broken format, a quote that is not there). Rerun judge errors before scoring.
 4. Read each planted copy afterwards. Drop any whose change is not real or not visible.
 5. Check that the judge **passes** something. A judge that fails everything catches every planted mistake.
 6. Use each set once. After any change to the judge (prompt, model, reasoning effort), plant a new one. Known cases remain as a regression check only.
@@ -89,7 +89,7 @@ Do not patch one symptom and move on. Run the full loop on a cheap sample (`samp
 ## References and sibling skills
 
 - Judge design, bias numbers, Jev, Petri, replay, and error bars: read [llm_judges.md](../ml-debug/references/judges/llm_judges.md) before designing a rubric or choosing a judge, and [llm_judge_notes.md](../ml-debug/references/judges/llm_judge_notes.md) for Jev/provider specifics.
-- Conceptual benchmark & validity cards (refusal vs resistance, Rasch imputation, eval-awareness lower bounds, rubric vs eval gym, prose blindness, motive oversight): use the `concepts-eval-design` skill.
+- Could a shortcut earn the same score? For refusal, missing replies, test awareness, label wording, repeated prose or motive attribution, use `concepts-eval-design`. <!-- Pi/GPT-6.3 Astra -->
 - Maintained judge toolkit (`compare()`, `label()`, `Trace`, no-key smoke test): [wassname/llm-judge](https://github.com/wassname/llm-judge).
 - Full run inspection (`look.py`, hand recomputation, code-vs-hypothesis check, Competing causes): use the `ml-debug-audit` skill after every run whose result matters.
 - Exploratory iteration and cross-family fresh-eyes review: use the `ml-debug-scout` skill and `ml-debug` skill.

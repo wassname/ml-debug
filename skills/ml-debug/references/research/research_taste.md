@@ -47,6 +47,17 @@ Use this when a proposed probe or ablation would give the same apparent support 
 explanations. Ask what different outcomes would change the next research decision.
 <!-- PI/OpenAI: local application; selecting a negative example alone does not guarantee information value. -->
 
+### When does a better system make a worse test?
+
+An agent can repeat the research goal while spending its budget on a different one. As long as both goals favour the same next run, even its choices won’t tell you which it is pursuing. Look for the first decision where they disagree.
+
+Suppose we can verify an answer and retry until one works. If each independent attempt succeeds with probability `p`, the chance of solving the problem in `k` tries is `1 − (1 − p)ᵏ`. Two solvers that succeed half and three quarters of the time are easy to tell apart in one try. In eight tries **both solve over 99%**. The system improved while the score lost most of its sensitivity to the solver. Correlated failures can prevent that convergence.
+
+If the goal is solved problems per dollar, better retry allocation might be the discovery. If the goal is to redirect a failing plan, a fresh start can bypass the very difficulty we want to study. Keep retries as a baseline and find out whether the original plan changes. The same tradeoff arises when a worked example improves answers by supplying the inference we wanted to measure.
+
+[Saebo et al., SPAR working report](https://library.sparai.org/reports/evaluating-goal-drift-in-coding-agents-tyautp/) found that which goal displaced which mattered in coding tasks. The retry calculation is an illustration, not their experiment.
+<!-- Pi/GPT-6.3 Astra -->
+
 ## Patience and process
 
 Research taste is learned under long, noisy feedback loops. This is the quote I would put nearest the main skill.

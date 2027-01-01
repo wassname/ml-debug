@@ -487,8 +487,8 @@ failure of the optimiser.
   neighbouring points of the same trajectory was an easier target, and its fit served the
   downstream use better. Errors against the raw and the averaged labels are not comparable
   (as in `ml-debug`: compare only metrics measured against the same target).
-- An error on the derivative did not order models as the downstream use did (and flat $R^2$ / MSE saturation can hide real tail gains on downstream control, just like the last few nats of NLL). Decide by the use.
-- Check temporal causality in offline derivative scoring: evaluating 2nd-order slopes over whole recorded sequences leaks future tokens unavailable at generation time; score causally on the newest token only.
+- Average derivative error can hide errors on the actions a controller selects. Test those actions directly.
+- Future tokens may define training targets. They must not choose the current action. Change only the recorded suffix and confirm that the proposed action stays fixed. <!-- Pi/GPT-6.3 Astra -->
 - A model tied to one function (output = value, own derivative = slope) should be compared with
   a two-head model on the same inputs and the same two targets. The difference is the cost of the
   tie; see DERIVATIVE item 3 for one cause. For frozen-LLM Sobolev/Dreamer world models, see the `concepts-world-models` skill (`sobolev-tied-models-and-attention-summaries.md` and `observational-vs-causal-subspaces.md`).
