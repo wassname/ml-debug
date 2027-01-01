@@ -84,7 +84,8 @@ Do not patch one symptom and move on. Run the full loop on a cheap sample (`samp
 1. Run cheap: small number of items and draws first; include a planted positive control (a small known shift the pipeline must detect) and a control-vs-control null. Test the judge itself with planted mistakes (above) before trusting it.
 2. Read your data: read the full trace for **both candidate and judge**, including hidden thinking/CoT, exact prompts, special tokens, `vent` flags, and order flips (use the `ml-debug-audit` skill to inspect raw records and code yourself).
 3. Fix systematically: identify the wider class of failure (framing mismatch, impossible or cut-and-dried prompt, unblinded or under-guided judge, boolean display collapse). Step back and rethink framing, assumptions, and instructions when needed instead of stacking hacks.
-4. Stopping rule: you are **not done** until the user stops you or 2 consecutive full raw-trace inspection passes (`ml-debug-audit`) finish with zero confusion, bugs, friction, or unexplained mismatches (`defect-free rounds: 2/2`). Any defect resets the counter to `0/2`.
+    4. If you are stuck, take a step back, brainstorm, and reframe, or search for other ways of doing it, or seeds to generate or rephrase into realistic data
+5. Stopping rule: you are **not done** until the user stops you or 2 consecutive full raw-trace inspection passes (`ml-debug-audit`) finish with zero confusion, bugs, friction, or unexplained mismatches (`defect-free rounds: 2/2`). Any defect resets the counter to `0/2`.
 
 ## References and sibling skills
 
@@ -97,3 +98,8 @@ Do not patch one symptom and move on. Run the full loop on a cheap sample (`samp
 
 <!-- AGY/Gemini, 2026-12-17: promoted eval & judge debugging to a top-level ml-debug sibling skill so discovery works on turn 1; built around wassname's 4-stage information-flow model (% >> bool) and 2 defect-free rounds exhaustion loop. -->
 <!-- PI/Claude, 2026-12-31: planted-mistake test for judges and the one-screen recipe, from p-orwell-bench, at wassname's request. -->
+
+
+## Most importantly
+
+> Always read your bloody data! Read it yourself, and read random ones, and tell the user what you saw and fixed (in a general systematic way). Not just one reply, also the CoT, the system prompt, the judge reply, and add the vent, the exit interview etc. Ideally what both student and judge see, from their PoV. -- wassname
